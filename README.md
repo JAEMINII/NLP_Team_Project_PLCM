@@ -6,6 +6,8 @@
 
 [Google Drive 프로젝트 폴더](https://drive.google.com/drive/folders/1SoxMtWy9KBAVrUR7IgLFanO5ptqPDx7B?hl=ko)
 
+[Team Proposal](docs/team_proposal.md) · [원본 Word 파일](docs/team_proposal.docx)
+
 ## 실험 방향
 
 - AI-Hub 신문기사 원문과 LEDE의 AI 생성 기사를 연결
