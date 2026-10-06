@@ -1,0 +1,91 @@
+{
+  "lede_total_rows": 185272,
+  "lede_missing_id_or_text": 3,
+  "lede_unique_source_ids": 60431,
+  "lede_files": 21,
+  "aihub_train_documents": 243983,
+  "aihub_train_matched_ids": 47051,
+  "aihub_valid_documents": 30122,
+  "aihub_valid_matched_ids": 5768,
+  "aihub_unique_matched_ids": 52819,
+  "ai_too_short": 6614,
+  "length_ratio_outside_0_5_to_2": 36430,
+  "duplicate_ai_within_source": 4656,
+  "ai_identical_to_human": 11,
+  "source_too_short_or_empty": 1,
+  "eligible_ai_rows": 121235,
+  "eligible_source_ids": 45936,
+  "sample_pairs": 5000,
+  "sample_rows": 10000,
+  "sample_split_pairs": {
+    "train": 3500,
+    "validation": 750,
+    "test": 750
+  },
+  "sample_model_counts": {
+    "Claude_Opus_4": 91,
+    "Claude_Opus_4.1": 240,
+    "Claude_Opus_4.6": 238,
+    "Claude_Sonnet_4": 249,
+    "Claude_Sonnet_4.5": 238,
+    "Claude_Sonnet_4.6": 237,
+    "Claude_haiku_3.5": 158,
+    "GPT_4.1": 400,
+    "GPT_4o": 243,
+    "GPT_5": 251,
+    "GPT_5.4": 243,
+    "GPT_5.4_nano": 244,
+    "GPT_5.4_pro": 236,
+    "GPT_5_nano": 240,
+    "GPT_o1": 247,
+    "GPT_o3": 241,
+    "Gemini_2.5_Flash": 243,
+    "Gemini_2.5_Pro": 227,
+    "Gemini_3.1_Flash": 240,
+    "Gemini_3.1_Pro": 251,
+    "Gemma_3_27b": 243
+  },
+  "sample_strategy_counts": {
+    "ib": 1012,
+    "ng": 1329,
+    "sc": 1329,
+    "we": 1330
+  },
+  "selection": "One AI article per unique AI-Hub source ID; original human article retained in full; normalized character length ratio 0.5-2.0; exact article/title duplicates removed.",
+  "preprocessing": "AI headline removed when separated from body by a blank line; short email/byline/copyright lines removed in both classes; email addresses and leading reporter bylines removed in both classes.",
+  "split_method": "Seeded source-pair split, 70/15/15; each human original and its selected AI derivative share a split.",
+  "seed": 20261006,
+  "strategy_panel_sources": 328,
+  "strategy_panel_rows": 1640,
+  "strategy_panel_model_counts": {
+    "Gemini_3.1_Flash": 328
+  },
+  "disjoint_strategy_pairs": {
+    "ib": 11395,
+    "ng": 11398,
+    "we": 11396,
+    "sc": 11397
+  },
+  "disjoint_strategy_split_pairs": {
+    "ib": {
+      "train": 7976,
+      "validation": 1710,
+      "test": 1709
+    },
+    "ng": {
+      "train": 7979,
+      "validation": 1709,
+      "test": 1710
+    },
+    "we": {
+      "train": 7977,
+      "validation": 1710,
+      "test": 1709
+    },
+    "sc": {
+      "train": 7978,
+      "validation": 1709,
+      "test": 1710
+    }
+  }
+}

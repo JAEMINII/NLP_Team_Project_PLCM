@@ -1,0 +1,5 @@
+﻿strategy,panel_pairs,char_ngram_auroc,ai_recall_at_valid_5pct_human_fpr,panel_human_fpr,length_only_auroc,threshold_from_validation,human_false_positives,ai_true_positives,median_human_chars,median_ai_chars,train_pairs_per_strategy,validation_pairs_per_strategy
+ib,328,1.0,1.0,0.061,0.5882,0.157994,20,328,865.0,826.0,2000,500
+ng,328,0.9994,0.997,0.061,0.6789,0.157994,20,327,865.0,781.5,2000,500
+we,328,0.996,0.9848,0.061,0.8551,0.157994,20,323,865.0,693.5,2000,500
+sc,328,0.9994,1.0,0.061,0.9488,0.157994,20,328,865.0,630.0,2000,500

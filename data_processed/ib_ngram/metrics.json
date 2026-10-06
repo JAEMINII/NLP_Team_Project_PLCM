@@ -1,0 +1,36 @@
+{
+  "strategy": "ib",
+  "input_csv": "data_processed/strategies_disjoint/ib_mapped.csv",
+  "input_sha256": "0a62e0115c962c8241e73364be2f9f003df6d133a970d6ad6b65b825f9a320e9",
+  "normalization": "Identical for both labels: Unicode NFC, replace every run of whitespace with one ASCII space, strip ends.",
+  "feature_extraction": "Character 2-4 grams, HashingVectorizer 2^18 features, L2 norm, no IDF, no lowercasing.",
+  "classifier": "SGDClassifier(loss=log_loss, alpha=1e-5, max_iter=20, tol=1e-3, random_state=20261006)",
+  "scikit_learn_version": "1.9.1",
+  "split_rows": {
+    "train": 15952,
+    "validation": 3420,
+    "test": 3418
+  },
+  "split_pairs": {
+    "train": 7976,
+    "validation": 1710,
+    "test": 1709
+  },
+  "threshold_source": "95th percentile of human validation decision scores",
+  "threshold": -1.7865393995853398,
+  "test_auroc": 0.999553186397282,
+  "test_average_precision": 0.9996094355712929,
+  "test_length_only_auroc": 0.7775556454128334,
+  "test_macro_f1": 0.9777549038581757,
+  "test_balanced_accuracy": 0.9777647747220597,
+  "test_ai_precision": 0.9584503088152723,
+  "test_ai_recall": 0.9988297249853716,
+  "test_human_false_positive_rate": 0.04330017554125219,
+  "test_confusion": {
+    "true_human": 1635,
+    "human_as_ai": 74,
+    "ai_as_human": 2,
+    "true_ai": 1707
+  },
+  "note": "The decision score is not a calibrated probability. This is a held-out-source test within the LEDE/AI-Hub data, not an unseen-generator test."
+}
