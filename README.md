@@ -7,6 +7,8 @@
 ## 팀 자료
 
 - [Google Drive 프로젝트 폴더](https://drive.google.com/drive/folders/1SoxMtWy9KBAVrUR7IgLFanO5ptqPDx7B?hl=ko) — 데이터 CSV는 저장소에 올리지 않고 드라이브에서 공유합니다(AI-Hub 데이터 재배포 제한, 파일 크기).
+- [Notion](https://app.notion.com/p/40c4d5cb8a4380be9dcceb612f4c80f0?source=copy_link) — 회의록·일정
+- [미리캔버스 발표 자료](https://www.miricanvas.com/v2/ko/design2/32b0ba0f-cdb5-4175-ac44-95feee51f573?location=design&type=copy_link&access=link&permission=editor)
 - [Team Proposal](docs/team_proposal.md) · [원본 Word 파일](docs/team_proposal.docx) — 초기 제안서(기사 전체 단위 탐지)
 
 ## 일정
