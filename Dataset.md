@@ -194,7 +194,7 @@ AI-Hub 원본 ZIP
 | 재민 (성민 몫 재배정) | Claude Opus 5.5 (`claude-opus-5-5`) | 500 |
 | 재민 (성민 몫 재배정) | GPT-6 Astra (`gpt-6-astra`) | 500 |
 | 세용 | GPT-6 Luna (`gpt-6-luna`) | 2,000 |
-| 재민 | GPT-6 Sol (`gpt-6-sol`) | 2,000 |
+| 재민 | GPT-6 Sol (`gpt-6-sol`, medium) | 2,000 |
 | 민서 | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 2,000 |
 
 > **해결한 문제 — 사용량 한도.** 성민 담당 Gemini가 사용량 한도에 걸려 2,000건을 다 만들 수 없었다. 남은 1,000건을 Opus 500건과 Astra 500건으로 나눴다. 기사·유형·분할은 원래 배정 그대로 두었고, 두 모델 모두 train 350 / validation 75 / test 75, 유형도 고르게 나눴다. 생성 모델이 늘어 탐지기가 특정 모델 하나의 습관에 맞춰지기 어려워졌다.
