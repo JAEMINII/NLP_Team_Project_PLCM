@@ -267,7 +267,7 @@ AI-Hub 원본 ZIP
 | `mask_start_sentence_idx`, `mask_end_sentence_idx_exclusive` | 부분 재작성 구간 위치 |
 | `generator_model_id`, `generation_settings`, `prompt_template_id` | 생성 모델과 설정 (human은 `human`) |
 | `quality_status`, `quality_note` | 생성 검수 상태 |
-| `unchanged_ai_line_indices` | AI 구간 안에서 원문과 글자까지 같은 줄 위치 (전체 1,849줄) |
+| `unchanged_ai_line_indices` | AI 구간 안에서 원문과 글자까지 같은 줄 위치 (전체 1,862줄, 1,272개 기사) |
 | `qc_flags` | 줄 수 또는 직접인용이 원문과 다른 행 표시 (39행). 행은 빼지 않고 표시만 한다 |
 
 전체 약 15.3만 줄, 그중 AI 줄은 31.6%다. 유형 × 분할은 모든 칸이 1,400 / 300 / 300이고, 분할 사이에 같은 제목·본문의 기사는 없다.
