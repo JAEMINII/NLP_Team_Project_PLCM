@@ -1,0 +1,185 @@
+{
+ "threshold": 0.43135526061058044,
+ "f1_by_generator_x_variant": {
+  "claude-opus-5-5": {
+   "front": 0.752,
+   "middle": 0.784,
+   "end": 0.5641,
+   "full": 0.9692
+  },
+  "claude-sonnet-5-5": {
+   "front": 0.7442,
+   "middle": 0.6337,
+   "end": 0.6465,
+   "full": 0.9194
+  },
+  "gemini-4-argon-medium": {
+   "front": 0.686,
+   "middle": 0.6329,
+   "end": 0.7387,
+   "full": 0.9353
+  },
+  "gpt-6-astra": {
+   "front": 0.7107,
+   "middle": 0.6962,
+   "end": 0.7652,
+   "full": 0.9723
+  },
+  "gpt-6-luna": {
+   "front": 0.775,
+   "middle": 0.6933,
+   "end": 0.6801,
+   "full": 0.9281
+  },
+  "gpt-6-sol": {
+   "front": 0.6255,
+   "middle": 0.6008,
+   "end": 0.6245,
+   "full": 0.894
+  }
+ },
+ "false_positive_rate_by_distance_to_ai_span": {
+  "1": {
+   "lines": 1200,
+   "rate": 0.2992
+  },
+  "2": {
+   "lines": 1200,
+   "rate": 0.0958
+  },
+  "3": {
+   "lines": 1200,
+   "rate": 0.1075
+  },
+  "4+": {
+   "lines": 7573,
+   "rate": 0.1046
+  },
+  "human_articles": {
+   "lines": 4591,
+   "rate": 0.1111
+  }
+ },
+ "false_positive_share": {
+  "adjacent_to_span(dist=1)": 0.1885,
+  "elsewhere_in_partial(dist>=2)": 0.5438,
+  "in_human_articles": 0.2677,
+  "total_false_positive_lines": 1905
+ },
+ "human_line_fp_rate_by_feature": {
+  "first_line": {
+   "lines": 900,
+   "rate": 0.1411
+  },
+  "last_line": {
+   "lines": 900,
+   "rate": 0.1156
+  },
+  "other_lines": {
+   "lines": 13964,
+   "rate": 0.1199
+  },
+  "with_quote": {
+   "lines": 2027,
+   "rate": 0.1001
+  },
+  "without_quote": {
+   "lines": 13737,
+   "rate": 0.1239
+  },
+  "short(<45 chars)": {
+   "lines": 3871,
+   "rate": 0.1333
+  },
+  "long(>=88 chars)": {
+   "lines": 3947,
+   "rate": 0.1029
+  }
+ },
+ "ai_line_miss_rate_by_similarity_to_original": {
+  "sim<0.6": {
+   "lines": 1280,
+   "rate": 0.1422
+  },
+  "0.6-0.8": {
+   "lines": 2722,
+   "rate": 0.1253
+  },
+  "0.8-0.95": {
+   "lines": 2534,
+   "rate": 0.176
+  },
+  ">=0.95": {
+   "lines": 704,
+   "rate": 0.3949
+  }
+ },
+ "ai_line_miss_rate_by_feature": {
+  "unchanged_from_original": {
+   "lines": 310,
+   "rate": 0.5032
+  },
+  "changed": {
+   "lines": 6954,
+   "rate": 0.1572
+  },
+  "with_quote": {
+   "lines": 969,
+   "rate": 0.2663
+  },
+  "without_quote": {
+   "lines": 6295,
+   "rate": 0.1574
+  }
+ },
+ "ai_line_mean_similarity_by_generator": {
+  "claude-opus-5-5": 0.732,
+  "claude-sonnet-5-5": 0.7018,
+  "gemini-4-argon-medium": 0.6568,
+  "gpt-6-astra": 0.7179,
+  "gpt-6-luna": 0.752,
+  "gpt-6-sol": 0.7977
+ },
+ "f1_by_length_bin": {
+  "10-14": {
+   "lines": 9692,
+   "f1_ai": 0.8018,
+   "precision_ai": 0.7833,
+   "recall_ai": 0.8213
+  },
+  "15-19": {
+   "lines": 6243,
+   "f1_ai": 0.8035,
+   "precision_ai": 0.7693,
+   "recall_ai": 0.8408
+  },
+  "20+": {
+   "lines": 7093,
+   "f1_ai": 0.7656,
+   "precision_ai": 0.7124,
+   "recall_ai": 0.8273
+  }
+ },
+ "partial_articles_predicted_runs": {
+  "mean_run_length": 2.584,
+  "share_len_1": 0.2633,
+  "share_len_3": 0.2951,
+  "share_len_4plus": 0.2078
+ },
+ "three_line_window_decoding_partial_only": {
+  "exact_span_hit_rate": 0.6922,
+  "line_metrics": {
+   "lines": 13873,
+   "f1_ai": 0.8233,
+   "precision_ai": 0.8233,
+   "recall_ai": 0.8233
+  },
+  "threshold_metrics_same_articles": {
+   "lines": 13873,
+   "f1_ai": 0.6775,
+   "precision_ai": 0.6006,
+   "recall_ai": 0.777
+  },
+  "note": "picks the 3 consecutive lines with the highest score sum; relies on the fixed 3-line span, so it is an upper-bound style check, not a fair model"
+ }
+}
