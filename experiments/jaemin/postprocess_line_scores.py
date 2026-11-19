@@ -73,7 +73,7 @@ def transform(a, method, p):
         return hmm_posterior(s, p)
 
 
-GRID = {"raw": [None], "smooth": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3], "center": [0.25, 0.5, 0.75, 1.0],
+GRID = {"raw": [None], "smooth": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45], "center": [0.25, 0.5, 0.75, 1.0],
         "hmm": [0.2, 0.3, 0.4, 0.5, 0.75, 1.0, 1.25, 1.5]}
 
 
