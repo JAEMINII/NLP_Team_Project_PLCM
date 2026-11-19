@@ -224,6 +224,8 @@ test 결과(실험 1 모델):
 
 ## 파일
 
+지표 계산 방법과 HMM 후처리의 자세한 설명은 [evaluation_and_postprocess.md](evaluation_and_postprocess.md)에 있다.
+
 | 파일 | 내용 |
 |---|---|
 | `klue_roberta_report.json` | Colab 학습 결과 (전체·유형별·모델별 지표) |
