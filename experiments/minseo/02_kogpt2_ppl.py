@@ -26,7 +26,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--model", default="skt/kogpt2-base-v2")
 ap.add_argument("--k", type=int, default=2, help="number of previous lines used as context")
 ap.add_argument("--maxlen", type=int, default=256)
-ap.add_argument("--tokens", type=int, default=6000, help="max (batch size x sequence length) per batch")
+ap.add_argument("--tokens", type=int, default=4000, help="max (batch size x sequence length) per batch")
 args = ap.parse_args()
 
 dev = "cuda"
@@ -74,10 +74,11 @@ def score(seqs, starts):
         ids, att = ids.to(dev), att.to(dev)
         with torch.autocast("cuda", dtype=torch.float16):
             logits = model(input_ids=ids, attention_mask=att).logits.float()
-        logp = torch.log_softmax(logits[:, :-1], -1)
+        logits = logits[:, :-1]
         nxt = ids[:, 1:]
-        lp = logp.gather(-1, nxt[..., None])[..., 0]
-        rank = (logp > lp[..., None]).sum(-1) + 1
+        true_logit = logits.gather(-1, nxt[..., None])[..., 0]
+        lp = true_logit - torch.logsumexp(logits, -1)  # same as log_softmax, without a second full-vocab copy
+        rank = (logits > true_logit[..., None]).sum(-1) + 1
         for r, i in enumerate(idx):
             a, e = starts[i] - 1, len(seqs[i]) - 1  # predictions for target tokens
             v = lp[r, a:e].cpu().numpy(); rk = rank[r, a:e].cpu().numpy()

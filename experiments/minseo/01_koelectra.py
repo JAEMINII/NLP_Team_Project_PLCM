@@ -9,18 +9,26 @@ evaluation uses every line. The threshold is chosen on validation and test is sc
 With --context 1 the trained model is also scored on test with each article's lines shuffled
 (the "shuffled context" test): neighbours are then random lines of the same article.
 
-Outputs in $PLCM_OUT/electra_ctx{0,1}/: val_scores.npy, test_scores.npy,
-test_shuffled_scores.npy (context 1 only), report.json.
-Usage: python 01_koelectra.py --context 1
+2nd-round options (defaults reproduce the 1st round):
+  --ctx_dropout P  in training only, with probability P a line's context is replaced: half of those times
+                   by empty neighbours, the other half by two random lines of the same article.
+                   The model can then not rely on its neighbours alone. Evaluation context is unchanged.
+  --adj_weight W   in training only, the loss of a human line right next to an AI line is multiplied by W
+                   (a direct penalty on the neighbour false positives).
+
+Outputs in $PLCM_OUT/<run>/, run = electra_ctx{0,1}_lr{lr}[_drop{P}][_adj{W}]:
+val_scores.npy, test_scores.npy, test_shuffled_scores.npy (context 1 only), report.json.
+(1st-round folders were named electra_ctx1 / electra_ctx0; 06 reads both kinds.)
+Usage: python 01_koelectra.py --context 1 --lr 3e-5 [--ctx_dropout 0.5] [--adj_weight 2]
 """
 import argparse
 import json
-import os
 import random
 import time
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from torch.utils.data import DataLoader
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
@@ -34,9 +42,15 @@ ap.add_argument("--lr", type=float, default=1e-4)  # small ELECTRA usually needs
 ap.add_argument("--batch", type=int, default=32)
 ap.add_argument("--maxlen", type=int, default=192)
 ap.add_argument("--seed", type=int, default=20261120)
+ap.add_argument("--ctx_dropout", type=float, default=0.0)
+ap.add_argument("--adj_weight", type=float, default=1.0)
 args = ap.parse_args()
+if not args.context and (args.ctx_dropout or args.adj_weight != 1):
+    raise SystemExit("--ctx_dropout / --adj_weight are meant for --context 1 only")
 
-run = f"electra_ctx{args.context}"
+run = f"electra_ctx{args.context}_lr{args.lr:.0e}"
+run += f"_drop{args.ctx_dropout:g}" if args.ctx_dropout else ""
+run += f"_adj{args.adj_weight:g}" if args.adj_weight != 1 else ""
 random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
 common.download()
 data = {s: common.load_articles(s) for s in common.SPLITS}
@@ -46,7 +60,11 @@ model = AutoModelForSequenceClassification.from_pretrained(args.model, num_label
 
 
 def examples(arts, drop_unchanged, perms=None):
-    """(line, context, label) per line in CSV order. With perms, context comes from the shuffled order."""
+    """(line, prev, next, label, loss weight, doc) per line in CSV order.
+
+    With perms, prev/next come from the shuffled line order. The loss weight is args.adj_weight for a
+    human line next to an AI line, 1 otherwise (it only matters in training).
+    """
     ex = []
     for d, a in enumerate(arts):
         lines, labels = a["lines"], a["labels"]
@@ -55,30 +73,41 @@ def examples(arts, drop_unchanged, perms=None):
         for k, y in enumerate(labels):
             if drop_unchanged and k in a["unchanged"]:
                 continue
-            ctx = None
-            if args.context:
-                i = where[k]
-                prev = lines[order[i - 1]] if i > 0 else ""
-                nxt = lines[order[i + 1]] if i + 1 < len(order) else ""
-                ctx = prev + " [SEP] " + nxt
-            ex.append((lines[k], ctx, y))
+            i = where[k]
+            prev = lines[order[i - 1]] if i > 0 else ""
+            nxt = lines[order[i + 1]] if i + 1 < len(order) else ""
+            next_to_ai = y == 0 and any(labels[j] == 1 for j in (k - 1, k + 1) if 0 <= j < len(labels))
+            ex.append((lines[k], prev, nxt, y, args.adj_weight if next_to_ai else 1.0, d))
     return ex
 
 
-def collate(b):
-    if args.context:
-        enc = tok([x[0] for x in b], [x[1] for x in b], truncation="longest_first", max_length=args.maxlen,
-                  padding=True, return_tensors="pt")
-    else:
-        enc = tok([x[0] for x in b], truncation=True, max_length=args.maxlen, padding=True, return_tensors="pt")
-    enc["labels"] = torch.tensor([x[2] for x in b])
-    return enc
+def make_collate(train_mode):
+    def collate(b):
+        firsts, ctxs = [], []
+        for line, prev, nxt, _, _, d in b:
+            if train_mode and args.ctx_dropout and random.random() < args.ctx_dropout:
+                if random.random() < 0.5:
+                    prev, nxt = "", ""
+                else:
+                    pool = data["train"][d]["lines"]
+                    prev, nxt = random.choice(pool), random.choice(pool)
+            firsts.append(line); ctxs.append(prev + " [SEP] " + nxt)
+        if args.context:
+            enc = tok(firsts, ctxs, truncation="longest_first", max_length=args.maxlen,
+                      padding=True, return_tensors="pt")
+        else:
+            enc = tok(firsts, truncation=True, max_length=args.maxlen, padding=True, return_tensors="pt")
+        enc["labels"] = torch.tensor([x[3] for x in b])
+        enc["weights"] = torch.tensor([x[4] for x in b], dtype=torch.float)
+        return enc
+    return collate
 
 
 # ---------------------------------------------------------------- train
 train = examples(data["train"], drop_unchanged=True)
 g = torch.Generator(); g.manual_seed(args.seed)
-dl = DataLoader(train, batch_size=args.batch, shuffle=True, collate_fn=collate, num_workers=2, generator=g)
+dl = DataLoader(train, batch_size=args.batch, shuffle=True, collate_fn=make_collate(True), num_workers=2,
+                generator=g)
 opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
 steps = len(dl) * args.epochs
 sch = get_linear_schedule_with_warmup(opt, int(0.06 * steps), steps)
@@ -89,8 +118,10 @@ for ep in range(args.epochs):
     model.train()
     for b in dl:
         b = {k: v.to(dev) for k, v in b.items()}
+        y, w = b.pop("labels"), b.pop("weights")
         with torch.autocast("cuda", dtype=torch.float16):
-            loss = model(**b).loss
+            logits = model(**b).logits
+        loss = (F.cross_entropy(logits.float(), y, reduction="none") * w).sum() / w.sum()  # weighted mean
         opt.zero_grad(); scaler.scale(loss).backward(); scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(opt); scaler.update(); sch.step(); step += 1
@@ -103,8 +134,8 @@ train_min = round((time.time() - t0) / 60, 1)
 @torch.no_grad()
 def predict(ex):
     model.eval(); out = []
-    for b in DataLoader(ex, batch_size=256, collate_fn=collate):
-        b = {k: v.to(dev) for k, v in b.items()}; b.pop("labels")
+    for b in DataLoader(ex, batch_size=256, collate_fn=make_collate(False)):
+        b = {k: v.to(dev) for k, v in b.items()}; b.pop("labels"); b.pop("weights")
         with torch.autocast("cuda", dtype=torch.float16):
             out.append(torch.softmax(model(**b).logits.float(), -1)[:, 1].cpu().numpy())
     return np.concatenate(out)
@@ -116,7 +147,7 @@ st = predict(examples(data["test"], False))
 np.save(common.out_path(run, "val_scores.npy"), sv)
 np.save(common.out_path(run, "test_scores.npy"), st)
 th = common.pick_threshold(df_val["y"].to_numpy(), sv)
-rep = dict(args=vars(args), train_minutes=train_min,
+rep = dict(args=vars(args), run=run, train_minutes=train_min,
            validation=common.metrics(df_val, sv, th)["overall"], test=common.metrics(df_test, st, th))
 if args.context:
     perms = common.shuffle_perms(data["test"])
@@ -125,5 +156,6 @@ if args.context:
     rep["test_shuffled"] = common.metrics(df_test, ss, th)
 with open(common.out_path(run, "report.json"), "w") as f:
     json.dump(rep, f, indent=1, ensure_ascii=False)
-print("REPORT", json.dumps({k: rep[k] for k in ("validation",)}, ensure_ascii=False),
-      "test", rep["test"]["overall"], flush=True)
+print("REPORT", run, "| validation", rep["validation"], "| test", rep["test"]["overall"], flush=True)
+if args.context:
+    print("REPORT", run, "| test shuffled", rep["test_shuffled"]["overall"], flush=True)

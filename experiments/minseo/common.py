@@ -64,13 +64,22 @@ def load_articles(split):
 
 
 def line_table(arts):
-    """One row per line in CSV order. Columns: doc, pos, n, y, kind, model, unchanged, text."""
+    """One row per line in CSV order.
+
+    Columns: doc, pos, n, y, kind, model, unchanged, text, plus two position flags used only for diagnostics:
+      adj_ai   human line with an AI line directly before or after it
+      ai_edge  AI line with a human line directly before or after it (edge of an AI span)
+    """
     rows = []
     for d, a in enumerate(arts):
-        n = len(a["lines"])
-        for k, (t, y) in enumerate(zip(a["lines"], a["labels"])):
-            rows.append((d, k, n, int(y), a["kind"], a["model"], int(k in a["unchanged"]), t))
-    return pd.DataFrame(rows, columns=["doc", "pos", "n", "y", "kind", "model", "unchanged", "text"])
+        lab = a["labels"]; n = len(lab)
+        for k, (t, y) in enumerate(zip(a["lines"], lab)):
+            nb = [lab[j] for j in (k - 1, k + 1) if 0 <= j < n]
+            adj_ai = int(y == 0 and 1 in nb)
+            ai_edge = int(y == 1 and 0 in nb)
+            rows.append((d, k, n, int(y), a["kind"], a["model"], int(k in a["unchanged"]), t, adj_ai, ai_edge))
+    return pd.DataFrame(rows, columns=["doc", "pos", "n", "y", "kind", "model", "unchanged", "text",
+                                       "adj_ai", "ai_edge"])
 
 
 # ---------------------------------------------------------------- features
@@ -162,4 +171,50 @@ def metrics(df, s, th):
     res["by_kind"] = {k: block((df["kind"] == k).to_numpy()) for k in sorted(df["kind"].unique())}
     res["by_model"] = {m: block(((df["model"] == m) & (df["kind"] != "human")).to_numpy())
                        for m in sorted(df.loc[df["kind"] != "human", "model"].unique())}
+
+    # diagnostics on partial-rewrite articles (front / middle / end), where human and AI lines meet
+    part = df["kind"].isin(["front", "middle", "end"]).to_numpy()
+    pred = s >= th
+    rate = lambda m: round(float(pred[m].mean()), 4) if m.any() else None
+    human, ai = (df["y"] == 0).to_numpy(), (df["y"] == 1).to_numpy()
+    adj, edge = (df["adj_ai"] == 1).to_numpy(), (df["ai_edge"] == 1).to_numpy()
+    res["diagnostics"] = dict(
+        adj_human_fp_rate=rate(part & human & adj),      # human line right next to an AI span, called AI
+        far_human_fp_rate=rate(part & human & ~adj),     # other human lines in the same kind of article
+        ai_edge_recall=rate(part & ai & edge),           # AI line at the edge of its span, found
+        ai_inner_recall=rate(part & ai & ~edge))         # AI line with AI lines on both sides, found
     return res
+
+
+# ---------------------------------------------------------------- ELECTRA runs
+
+def electra_runs():
+    """Every finished ELECTRA run under OUT_DIR, read from its report.json.
+
+    Returns dicts with: name, dir, context, lr, ctx_dropout, adj_weight, val_f1, report.
+    1st-round folders (electra_ctx1, electra_ctx0) have no ctx_dropout / adj_weight in their args,
+    so the defaults (0 and 1) are filled in. Runs with the same settings keep the newest one.
+    """
+    runs = {}
+    if not os.path.isdir(OUT_DIR):
+        return []
+    for name in sorted(os.listdir(OUT_DIR)):
+        p = os.path.join(OUT_DIR, name, "report.json")
+        if not (name.startswith("electra_") and os.path.exists(p)):
+            continue
+        with open(p, encoding="utf-8") as f:
+            rep = json.load(f)
+        a = rep["args"]
+        key = (a["context"], float(a["lr"]), float(a.get("ctx_dropout", 0.0)), float(a.get("adj_weight", 1.0)))
+        info = dict(name=name, dir=os.path.join(OUT_DIR, name), context=key[0], lr=key[1], ctx_dropout=key[2],
+                    adj_weight=key[3], val_f1=rep["validation"]["f1"], report=rep, mtime=os.path.getmtime(p))
+        if key not in runs or info["mtime"] > runs[key]["mtime"]:
+            runs[key] = info
+    return list(runs.values())
+
+
+def best_electra_run(context, ctx_dropout=0.0, adj_weight=1.0):
+    """Run with the highest validation F1 among runs with these settings (any learning rate), or None."""
+    cands = [r for r in electra_runs() if r["context"] == context and r["ctx_dropout"] == ctx_dropout
+             and r["adj_weight"] == adj_weight]
+    return max(cands, key=lambda r: r["val_f1"]) if cands else None
