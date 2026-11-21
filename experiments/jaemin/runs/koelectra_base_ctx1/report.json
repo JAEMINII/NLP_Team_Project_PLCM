@@ -1,0 +1,22 @@
+{
+ "args": {
+  "seed": 20261120,
+  "epochs": 2,
+  "lr": 2e-05,
+  "batch": 32,
+  "model": "monologg/koelectra-base-v3-discriminator",
+  "maxlen": 192,
+  "context": 1,
+  "out": "/content/drive/MyDrive/PLCM_runs/koelectra_base_ctx1"
+ },
+ "threshold_from_validation": 0.634220500290394,
+ "validation_f1_auc": [
+  0.7933,
+  0.9291
+ ],
+ "test_f1_auc": [
+  0.7999,
+  0.9336
+ ],
+ "train_minutes": 33.1
+}
