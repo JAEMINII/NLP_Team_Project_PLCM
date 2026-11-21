@@ -74,7 +74,9 @@
 - **10,000건 생성·검수 완료.** 최종 파일은 드라이브 `DATASET` 폴더의 `plcm_v8_all.csv`와 분할별 `plcm_v8_train.csv` / `plcm_v8_validation.csv` / `plcm_v8_test.csv`입니다.
 - 한 행이 기사 하나이고, `text`(줄바꿈으로 구분한 본문)와 `line_labels`(줄별 0/1)로 바로 줄 단위 학습에 쓸 수 있습니다. 컬럼 설명은 [Dataset.md](Dataset.md) 7.1절에 있습니다.
 
-## 3. 앞으로 할 일: 모델 실험
+## 3. 모델 실험
+
+> 지금까지 팀원 네 명의 실험 결과는 [Experiments.md](Experiments.md)에 모아 두었습니다. 현재 최고는 KLUE-RoBERTa 기사 전체 입력 모델이고, test AI 줄 F1은 0.863입니다.
 
 모든 모델은 **같은 분할, 같은 평가 지표**로 비교합니다. 판정 기준값(threshold)과 하이퍼파라미터는 validation에서만 정하고, test는 마지막에 한 번만 씁니다. 주 지표는 **줄 단위 AI F1**이며, 위치별(초반/중간/끝/전체)·생성 모델별 결과도 함께 봅니다.
 
