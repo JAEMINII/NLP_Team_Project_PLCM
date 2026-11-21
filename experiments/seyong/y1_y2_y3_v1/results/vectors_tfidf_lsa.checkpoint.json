@@ -1,0 +1,35 @@
+{
+  "fingerprint": "2276b48d0e61bca11b499b55f7a22316b049fcfd99fd0460abf6cd3c2a6908f7",
+  "sha256": "ef6c2ee357ee7b72e4d9295e74ee11e64a07676115acafe8af02a6640bc93adc",
+  "settings": {
+    "requested_components": 100,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 1.0,
+    "sublinear_tf": true,
+    "n_iter": 7,
+    "norm": "l2",
+    "actual_components": 100,
+    "n_train": 7000,
+    "n_features": 314258,
+    "explained_variance_ratio_sum": 0.06967479747013774,
+    "fit_seconds": 43.21320359996753,
+    "transform_seconds": 11.773427699983586,
+    "zero_vector_count": 0,
+    "n_documents": 10000,
+    "normalization": "L2",
+    "storage_dtype": "float32",
+    "fit_scope": "train_tokens only",
+    "training_tokens_sha256": "11b9f595e3c87fb3970b55cdd7ee5b32a9c5f9b3bc2a0944cf47f6960836c7b3",
+    "model_fingerprint": "3bf9eeefedba9b9aa843a644fca1194b0bdc66e3fd9909258c800ecf26d72bce",
+    "vector_fingerprint": "2276b48d0e61bca11b499b55f7a22316b049fcfd99fd0460abf6cd3c2a6908f7",
+    "model_checkpoint_reused": false,
+    "vector_checkpoint_reused": false,
+    "model_path": "models\\tfidf_lsa.joblib",
+    "vector_path": "results\\vectors_tfidf_lsa.npz",
+    "cache_tag": "full"
+  }
+}

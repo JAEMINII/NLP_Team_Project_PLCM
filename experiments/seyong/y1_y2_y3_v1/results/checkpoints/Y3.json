@@ -1,0 +1,9 @@
+{
+  "fingerprint": "c76453188c2c8485d1a0208743f528c3eb40761895e8fa6ec669553b0d0b0b62",
+  "completed_at_utc": "2026-11-21T05:10:00+00:00",
+  "artifacts": {
+    "y3_summary.json": "23a959e0e8679c2c820664bcca8e9b8f3aaf1479d2154bda40448af14075e34b",
+    "y3_tsne.png": "5380c791c98bde8d01933639540bfacb799ac37242f004a66bd0cbd3c359dac5",
+    "y3_tsne_points.csv": "ade9f23b30c3f7c1621eab3e2d77bb5247626178349d5c9af2db8cb0ad9df955"
+  }
+}

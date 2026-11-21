@@ -1,0 +1,228 @@
+{
+  "checked_at": "2026-11-21T04:55:47+00:00",
+  "seed": 20261119,
+  "n_documents": 10000,
+  "schema": {
+    "columns": [
+      "source_id",
+      "source_split",
+      "variant_type",
+      "source_category",
+      "length_bin",
+      "source_publish_date",
+      "source_title",
+      "text",
+      "line_labels",
+      "num_lines",
+      "ai_line_count",
+      "mask_start_sentence_idx",
+      "mask_end_sentence_idx_exclusive",
+      "unchanged_ai_line_indices",
+      "qc_flags",
+      "generation_assignee",
+      "generator_provider",
+      "generator_model_id",
+      "prompt_template_id",
+      "generation_settings",
+      "quality_status",
+      "quality_note",
+      "preprocess_version"
+    ],
+    "column_count": 23
+  },
+  "integrity": {
+    "disjoint_source_ids": true,
+    "union_equals_all": true,
+    "all_cell_values_match": true,
+    "all_line_metadata_valid": true
+  },
+  "line_idx_base": 0,
+  "unchanged_input_index_base": 0,
+  "quality_filter_applied": false,
+  "quality_policy": "Retain supplied rows and quality flags without edits or automatic filtering",
+  "splits": {
+    "all": {
+      "rows": 10000,
+      "unique_source_ids": 10000,
+      "n_lines_total": 153487,
+      "n_lines_ai": 48572,
+      "n_lines_human": 104915,
+      "n_lines_excluded": 1862,
+      "n_lines_eligible": 151625,
+      "variant_type": {
+        "human": 2000,
+        "front": 2000,
+        "middle": 2000,
+        "end": 2000,
+        "full": 2000
+      },
+      "quality_status": {
+        "pass": 4982,
+        "review_needed": 3018,
+        "human": 2000
+      }
+    },
+    "train": {
+      "rows": 7000,
+      "unique_source_ids": 7000,
+      "n_lines_total": 107459,
+      "n_lines_ai": 34060,
+      "n_lines_human": 73399,
+      "n_lines_excluded": 1248,
+      "n_lines_eligible": 106211,
+      "variant_type": {
+        "human": 1400,
+        "front": 1400,
+        "end": 1400,
+        "middle": 1400,
+        "full": 1400
+      },
+      "quality_status": {
+        "pass": 3486,
+        "review_needed": 2114,
+        "human": 1400
+      }
+    },
+    "validation": {
+      "rows": 1500,
+      "unique_source_ids": 1500,
+      "n_lines_total": 23000,
+      "n_lines_ai": 7248,
+      "n_lines_human": 15752,
+      "n_lines_excluded": 304,
+      "n_lines_eligible": 22696,
+      "variant_type": {
+        "front": 300,
+        "end": 300,
+        "middle": 300,
+        "human": 300,
+        "full": 300
+      },
+      "quality_status": {
+        "pass": 748,
+        "review_needed": 452,
+        "human": 300
+      }
+    },
+    "test": {
+      "rows": 1500,
+      "unique_source_ids": 1500,
+      "n_lines_total": 23028,
+      "n_lines_ai": 7264,
+      "n_lines_human": 15764,
+      "n_lines_excluded": 310,
+      "n_lines_eligible": 22718,
+      "variant_type": {
+        "human": 300,
+        "middle": 300,
+        "full": 300,
+        "front": 300,
+        "end": 300
+      },
+      "quality_status": {
+        "pass": 748,
+        "review_needed": 452,
+        "human": 300
+      }
+    }
+  },
+  "distributions": {
+    "source_split": {
+      "train": 7000,
+      "test": 1500,
+      "validation": 1500
+    },
+    "variant_type": {
+      "human": 2000,
+      "front": 2000,
+      "middle": 2000,
+      "end": 2000,
+      "full": 2000
+    },
+    "generation_assignee": {
+      "": 2000,
+      "재민": 2000,
+      "민서": 2000,
+      "세용": 2000,
+      "성민": 2000
+    },
+    "generator_model_id": {
+      "human": 2000,
+      "gpt-6-sol": 2000,
+      "claude-sonnet-5-5": 2000,
+      "gpt-6-luna": 2000,
+      "gemini-4-argon-medium": 1000,
+      "claude-opus-5-5": 500,
+      "gpt-6-astra": 500
+    },
+    "source_category": {
+      "종합": 4000,
+      "경제": 2105,
+      "사회": 1220,
+      "정치": 1125,
+      "IT,과학": 1040,
+      "스포츠": 510
+    },
+    "length_bin": {
+      "10-14": 5500,
+      "15-19": 2500,
+      "20+": 2000
+    },
+    "quality_status": {
+      "pass": 4982,
+      "review_needed": 3018,
+      "human": 2000
+    },
+    "qc_flags": {
+      "": 9961,
+      "direct_quote_mismatch": 27,
+      "line_count:23/24": 2,
+      "line_count:16/13": 1,
+      "line_count:19/20": 1,
+      "line_count:27/29": 1,
+      "line_count:15/16": 1,
+      "line_count:27/24": 1,
+      "line_count:23/25": 1,
+      "line_count:19/18": 1,
+      "line_count:18/15": 1,
+      "line_count:19/21": 1,
+      "line_count:24/28": 1
+    }
+  },
+  "warnings": [
+    "Original quality_status and qc_flags are retained; this run does not approve or rewrite source data."
+  ],
+  "input": {
+    "archive": {
+      "path": "C:\\Users\\psy\\Downloads\\DATASET-20261119T054025Z-1-001.zip",
+      "bytes": 20978751,
+      "sha256": "e09aa2fbf4370e0ba1291ea45d9fac4d73f322bf91526d0d8127ab686dc97630"
+    },
+    "csvs": {
+      "train": {
+        "archive_member": "DATASET/plcm_v8_train.csv",
+        "sha256": "5fbbace8709d614f112257082ac3c453988844b55a1d273bd00b906aec62ce97",
+        "bytes": 20449789,
+        "path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_full\\data\\plcm_v8_train.csv"
+      },
+      "test": {
+        "archive_member": "DATASET/plcm_v8_test.csv",
+        "sha256": "e6ee4567b5a623a6dfc138c5c3541acc64c9a3a2f839500d91af3306b4cc7adc",
+        "bytes": 4397552,
+        "path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_full\\data\\plcm_v8_test.csv"
+      },
+      "validation": {
+        "archive_member": "DATASET/plcm_v8_validation.csv",
+        "sha256": "70433384dca8148b8b9e5f8c83fd52622d124046e77731dcd0e85b0033d6971b",
+        "bytes": 4351624,
+        "path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_full\\data\\plcm_v8_validation.csv"
+      },
+      "all": {
+        "archive_member": "DATASET/plcm_v8_all.csv",
+        "sha256": "9bf0ddfdd05336bab368654af36fc3087355fc13ef7a0b30cb0b80ef4e782254",
+        "bytes": 29198213,
+        "path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_full\\data\\plcm_v8_all.csv"
+      }
+    }
+  }
+}

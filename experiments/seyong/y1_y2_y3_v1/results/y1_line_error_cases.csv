@@ -1,0 +1,6 @@
+﻿source_id,line_idx,variant_type,split,true_label,pred,score,error_type
+367079545,3,human,test,0,1,-5.939629105142557,FP
+357793916,13,end,test,0,1,-6.048159591428261,FP
+362896636,18,middle,test,0,1,-6.431721759643778,FP
+351488956,12,full,test,1,0,-10.366264612860501,FN
+354217914,11,end,test,1,0,-10.23247157074158,FN

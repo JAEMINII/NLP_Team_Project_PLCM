@@ -1,0 +1,14 @@
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/runtime/
+**/models/
+**/data/*.csv
+**/data/*.zip
+**/data/*.sqlite*
+**/results/vectors_*.npz
+**/results/checkpoints/*/
+**/results/scores/*line*.csv
+**/results/oof_folds/*/*line*_scores.csv
+**/*.zip
+**/*.tmp

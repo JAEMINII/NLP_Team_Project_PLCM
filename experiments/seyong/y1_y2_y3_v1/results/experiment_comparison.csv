@@ -1,0 +1,6 @@
+﻿실험ID,바꾼 것,설정,val Macro-F1,val AUROC,비고
+Y1_document,문서 PPL,human train 1400; bigram add-1; validation threshold,0.4873564515112201,0.477975,threshold=-9.22625418; score=-mean_NLL
+Y1_line,줄 PPL,human train 1400; bigram add-1; validation threshold,0.4683220897113043,0.4548098584657818,threshold=-8.51533579; score=-mean_NLL
+Y2,fasttext_mean,"cosine KNN, uniform, k=1, dimensions=100",0.5285431411598982,0.5279166666666666,validation selected
+Y2,doc2vec_dbow,"cosine KNN, uniform, k=1, dimensions=100",0.5092874908777802,0.5095833333333334,
+Y2,tfidf_lsa,"cosine KNN, uniform, k=1, dimensions=100",0.5176043616776694,0.5179166666666667,

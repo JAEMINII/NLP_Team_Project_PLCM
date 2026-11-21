@@ -21,3 +21,7 @@
 - 생성 모델 제외, 글 길이 맞춤, 정답 무작위 섞기 점검을 해 보았습니다. 높은 점수는 현재 자료 내부의 결과로 해석합니다.
 
 코드와 자세한 방법·결과는 [네 전략 실험 안내](data_processed/demo_guide_ko.md), [IB 실험 안내](data_processed/ib_ngram/README.md)에 정리했습니다. 원본 및 가공 기사 CSV는 저장소에 포함하지 않았으며, 실행할 때는 [팀 자료 폴더](https://drive.google.com/drive/folders/1SoxMtWy9KBAVrUR7IgLFanO5ptqPDx7B?hl=ko)의 데이터를 `data_processed/` 아래 해당 경로에 배치해야 합니다.
+
+## 세용 Y1–Y3 실험
+
+[세용 실험 기록·코드·결과](experiments/seyong/README.md)에 전체 10,000기사의 PPL, 의미 벡터+KNN, t-SNE 및 OOF 실행 결과를 정리했습니다. 기존 v1의 평가 기준과 `jaemin` 브랜치 공통 프로토콜 초안의 차이를 명시했으며, 기사 본문 데이터와 대용량 줄 예측 파일은 포함하지 않았습니다.
