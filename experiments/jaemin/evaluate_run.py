@@ -35,7 +35,9 @@ def f1(y, p):
 
 
 def auroc(y, s):
-    o = np.argsort(s, kind="mergesort"); r = np.empty(len(s)); r[o] = np.arange(1, len(s) + 1); n1 = y.sum()
+    # average ranks for tied scores (same as sklearn roc_auc_score), so the result does not depend on row order
+    _, inv, cnt = np.unique(s, return_inverse=True, return_counts=True)
+    r = (np.cumsum(cnt) - (cnt - 1) / 2)[inv]; n1 = y.sum()
     return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * (len(y) - n1))) if 0 < n1 < len(y) else None
 
 
