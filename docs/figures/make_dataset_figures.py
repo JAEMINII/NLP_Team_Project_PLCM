@@ -186,6 +186,39 @@ def composition():
     open(os.path.join(HERE, "composition.svg"), "w", encoding="utf-8").write("\n".join(b))
 
 
-for f in (task, funnel, generators, review_rounds, difficulty, composition):
+def intro():
+    """Human / fully AI / partially AI-edited articles: document-level verdicts vs. our line-level question."""
+    b, n, lh, g, y0, cw = [], 8, 46, 12, 230, 300
+    cols = [("Human-written", set(), "Human"), ("Fully AI-generated", set(range(n)), "AI"),
+            ("Partially AI-edited", {3, 4, 5}, "Which lines?")]
+    lens = [0.92, 0.78, 0.86, 0.95, 0.70, 0.88, 0.81, 0.60]
+    xs = [140, 560, 1040]
+    for ci, ((name, ai, verdict), x) in enumerate(zip(cols, xs)):
+        for k in range(n):
+            y = y0 + k * (lh + g); on = k in ai
+            fill, stroke, ink = (BLUE, BLUE, "#ffffff") if on else (LIGHT, EDGE, "#bdbbb3")
+            b.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{lh}" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
+            b.append(f'<rect x="{x + 18}" y="{y + lh / 2 - 4}" width="{(cw - 36) * lens[k]:.1f}" height="8" rx="4" fill="{ink}" opacity="0.85"/>')
+            if ci == 2:
+                b.append(text(x + cw + 34, y + lh / 2 + 10, "1" if on else "0", 28, BLUE if on else MUTED, "middle", "bold"))
+        bottom = y0 + n * (lh + g) - g
+        b.append(text(x + cw / 2, y0 - 22, name, 30, INK, "middle", "bold"))
+        pill_w = 150 if ci < 2 else 250
+        pc = BLUE if ci == 2 else "#ffffff"
+        b.append(f'<rect x="{x + cw / 2 - pill_w / 2}" y="{bottom + 34}" width="{pill_w}" height="56" rx="28" '
+                 f'fill="{pc}" stroke="{BLUE if ci == 2 else INK}" stroke-width="2"/>')
+        b.append(text(x + cw / 2, bottom + 72, verdict, 28, "#ffffff" if ci == 2 else INK, "middle", "bold"))
+    # focus frame around our case
+    b.append(f'<rect x="{xs[2] - 30}" y="{y0 - 70}" width="{cw + 110}" height="{n * (lh + g) - g + 200}" rx="16" '
+             f'fill="none" stroke="{BLUE}" stroke-width="3" stroke-dasharray="12 8"/>')
+    # brackets on top
+    for x1, x2, lab in ((xs[0], xs[1] + cw, "Previous work: document-level"), (xs[2] - 30, xs[2] + cw + 80, "Our task: line-level")):
+        yk = 110
+        b.append(f'<path d="M{x1},{yk + 14} V{yk} H{x2} V{yk + 14}" stroke="{INK if x1 == xs[0] else BLUE}" stroke-width="3" fill="none"/>')
+        b.append(text((x1 + x2) / 2, yk - 20, lab, 30, INK if x1 == xs[0] else BLUE, "middle", "bold"))
+    save("intro_task", b)
+
+
+for f in (task, funnel, generators, review_rounds, difficulty, composition, intro):
     f()
 print("ok")
