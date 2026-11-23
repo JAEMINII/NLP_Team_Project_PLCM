@@ -24,9 +24,14 @@ DATA_DIR = os.environ.get("PLCM_DATA", os.path.join(HERE, "data"))
 OUT_DIR = os.environ.get("PLCM_OUT", os.path.join(HERE, "runs"))
 RESULTS_DIR = os.path.join(HERE, "results")
 SPLITS = ("train", "validation", "test")
-DRIVE_IDS = {"train": "161S2yEVWt9pDvX6v9fTbLBjhg_lyVXMl",
-             "validation": "1RdhPHjXfBz6Vf9p1ibpWKcIPYLEnOcCa",
-             "test": "1wmnC8NCQ30Zl_RzawHql6dOVlXnW8k-3"}
+DRIVE_IDS = {"train": "161S2yEVWt9pDvX6v9fTbLBjhg_lyVXMl",                 # D0
+             "validation": "1RdhPHjXfBz6Vf9p1ibpWKcIPYLEnOcCa",            # T1 validation
+             "test": "1wmnC8NCQ30Zl_RzawHql6dOVlXnW8k-3",                  # T1 test
+             # final protocol (Protocol.md): DATASET/New_test_dataset on the team Drive
+             "train_D1": "1ltcY5YiFqdDlhtLHJPFFxY3FgoLDUSUz",             # D1 = D0 + layout-mixed full articles
+             "layout_validation": "1wcrz9SvERA8riuP5BSknUZTvuiOd3j_B",     # T2 validation
+             "layout_test": "1U8obuaykMThMN2noCzbUBoUBspl44wN_"}           # T2 test
+LAYOUTS = ("contig3", "scatter3", "single1", "contig5")
 SHUFFLE_SEED = 20261120
 
 
@@ -38,10 +43,15 @@ def out_path(*parts):
 
 # ---------------------------------------------------------------- data
 
-def download():
-    """Download the three split CSVs from the team Drive if they are missing."""
+def download(names=SPLITS):
+    """Download split CSVs from the team Drive if they are missing (default: D0 train, T1 validation, T1 test).
+
+    Other names: "train_D1", "layout_validation", "layout_test". All files share the same columns, so
+    load_articles(name) reads any of them.
+    """
     os.makedirs(DATA_DIR, exist_ok=True)
-    for s, i in DRIVE_IDS.items():
+    for s in names:
+        i = DRIVE_IDS[s]
         p = os.path.join(DATA_DIR, f"plcm_v8_{s}.csv")
         if not os.path.exists(p):
             url = f"https://drive.usercontent.google.com/download?id={i}&export=download&confirm=t"
