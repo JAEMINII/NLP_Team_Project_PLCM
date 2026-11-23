@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#ffffff"/>
+<line x1="200" x2="1540" y1="740.0" y2="740.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="184.0" y="749.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0</text>
+<line x1="200" x2="1540" y1="585.0" y2="585.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="184.0" y="594.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >50</text>
+<line x1="200" x2="1540" y1="430.0" y2="430.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="184.0" y="439.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >100</text>
+<line x1="200" x2="1540" y1="275.0" y2="275.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="184.0" y="284.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >150</text>
+<line x1="200" x2="1540" y1="120.0" y2="120.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="184.0" y="129.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >200</text>
+<path d="M219.6,740.0 V422.6 Q219.6,417.6 224.6,417.6 H278.5 Q283.5,417.6 283.5,422.6 V740.0 Z" fill="#2a78d6"/>
+<text x="251.5" y="405.6" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >104</text>
+<text x="251.5" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >2</text>
+<path d="M322.7,740.0 V404.0 Q322.7,399.0 327.7,399.0 H381.6 Q386.6,399.0 386.6,404.0 V740.0 Z" fill="#2a78d6"/>
+<text x="354.6" y="387.0" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >110</text>
+<text x="354.6" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >3</text>
+<path d="M425.7,740.0 V543.5 Q425.7,538.5 430.7,538.5 H484.6 Q489.6,538.5 489.6,543.5 V740.0 Z" fill="#2a78d6"/>
+<text x="457.7" y="526.5" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >65</text>
+<text x="457.7" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >4</text>
+<path d="M528.8,740.0 V162.2 Q528.8,157.2 533.8,157.2 H587.7 Q592.7,157.2 592.7,162.2 V740.0 Z" fill="#2a78d6"/>
+<text x="560.8" y="145.2" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >188</text>
+<text x="560.8" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >5</text>
+<path d="M631.9,740.0 V555.9 Q631.9,550.9 636.9,550.9 H690.8 Q695.8,550.9 695.8,555.9 V740.0 Z" fill="#2a78d6"/>
+<text x="663.8" y="538.9" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >61</text>
+<text x="663.8" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >6</text>
+<path d="M735.0,740.0 V493.9 Q735.0,488.9 740.0,488.9 H793.9 Q798.9,488.9 798.9,493.9 V740.0 Z" fill="#2a78d6"/>
+<text x="766.9" y="476.9" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >81</text>
+<text x="766.9" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >7</text>
+<path d="M838.0,740.0 V648.9 Q838.0,643.9 843.0,643.9 H897.0 Q902.0,643.9 902.0,648.9 V740.0 Z" fill="#2a78d6"/>
+<text x="870.0" y="631.9" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >31</text>
+<text x="870.0" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >8</text>
+<path d="M941.1,740.0 V627.2 Q941.1,622.2 946.1,622.2 H1000.0 Q1005.0,622.2 1005.0,627.2 V740.0 Z" fill="#2a78d6"/>
+<text x="973.1" y="610.2" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >38</text>
+<text x="973.1" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >9</text>
+<path d="M1044.2,740.0 V503.2 Q1044.2,498.2 1049.2,498.2 H1103.1 Q1108.1,498.2 1108.1,503.2 V740.0 Z" fill="#2a78d6"/>
+<text x="1076.2" y="486.2" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >78</text>
+<text x="1076.2" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >10</text>
+<path d="M1147.3,740.0 V732.6 Q1147.3,727.6 1152.3,727.6 H1206.2 Q1211.2,727.6 1211.2,732.6 V740.0 Z" fill="#2a78d6"/>
+<text x="1179.2" y="715.6" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >4</text>
+<text x="1179.2" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >11</text>
+<path d="M1250.4,740.0 V729.5 Q1250.4,724.5 1255.4,724.5 H1309.3 Q1314.3,724.5 1314.3,729.5 V740.0 Z" fill="#2a78d6"/>
+<text x="1282.3" y="712.5" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >5</text>
+<text x="1282.3" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >12</text>
+<path d="M1353.4,740.0 V717.1 Q1353.4,712.1 1358.4,712.1 H1412.3 Q1417.3,712.1 1417.3,717.1 V740.0 Z" fill="#2a78d6"/>
+<text x="1385.4" y="700.1" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >9</text>
+<text x="1385.4" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >13</text>
+<path d="M1456.5,740.0 V732.6 Q1456.5,727.6 1461.5,727.6 H1515.4 Q1520.4,727.6 1520.4,732.6 V740.0 Z" fill="#2a78d6"/>
+<text x="1488.5" y="715.6" font-size="26" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >4</text>
+<text x="1488.5" y="780.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >14</text>
+<line x1="200" x2="1540" y1="740" y2="740" stroke="#898781" stroke-width="2"/>
+<text x="870.0" y="840.0" font-size="30" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Review round</text>
+<text x="70.0" y="430.0" font-size="30" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 70 430.0)">Replaced articles</text>
+</svg>

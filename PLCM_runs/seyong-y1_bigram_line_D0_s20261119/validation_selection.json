@@ -1,0 +1,11 @@
+{
+  "selection_metric": "validation AI-line F1",
+  "score_direction": "lower PPL means AI; fixed v1 hypothesis",
+  "validation_threshold": {
+    "threshold": -9.820507623676473,
+    "validation_ai_f1": 0.4779132520487707,
+    "quantile_candidates": 197,
+    "unique_thresholds": 197,
+    "tie_rule": "higher threshold"
+  }
+}

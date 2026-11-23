@@ -1,0 +1,4 @@
+method,training_data,evaluation,validation_ai_line_f1,test_ai_line_f1,test_auroc,test_human_article_line_fpr,test_ai_line_recall,test_lines,t2_status
+always_ai,none,T1,,0.47959857388089266,0.5,1.0,1.0,23028,pending_team_layout_files
+Y1_human_bigram_PPL,D0,T1,0.4779132520487707,0.4786262331019364,0.4578902907924932,0.9917229361794816,0.9918777533039648,23028,pending_team_layout_files
+Week12_Okt_1_2gram_logistic,D0,T1,0.5435536235074011,0.543093529121692,0.7085245864245417,0.38009148333696363,0.6822687224669604,23028,pending_team_layout_files

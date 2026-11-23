@@ -1,0 +1,51 @@
+{
+  "run_name": "seyong-week12_logistic_line_D0_s20261119",
+  "seed": 20261119,
+  "training_data": "D0 original train",
+  "evaluation_data": "T1 original validation/test",
+  "T2_status": "not_run_missing_team_layout_set",
+  "D1_status": "not_run_missing_team_augmented_data",
+  "cpu_only": true,
+  "gpu": "none",
+  "model_file_saved": false,
+  "test_reuse_caveat": "retrospective T1 re-evaluation; this test split was inspected in earlier experiments",
+  "protocol_sha256": "c39744969133f2f92eb60ce26b3e8921a70020b13b162a98fc2381fc89df9c09",
+  "provenance": {
+    "csv_sha256": {
+      "plcm_v8_train.csv": "5fbbace8709d614f112257082ac3c453988844b55a1d273bd00b906aec62ce97",
+      "plcm_v8_validation.csv": "70433384dca8148b8b9e5f8c83fd52622d124046e77731dcd0e85b0033d6971b",
+      "plcm_v8_test.csv": "e6ee4567b5a623a6dfc138c5c3541acc64c9a3a2f839500d91af3306b4cc7adc"
+    },
+    "okt_cache_key": "3e9be5327e9ebf0b80952a572dc06ab8bea5e43f6a8391c529f8a87fa8deb37c",
+    "train_lines": 107459,
+    "train_lines_used": 106211,
+    "train_unchanged_ai_lines_excluded": 1248,
+    "validation_lines_scored": 23000,
+    "test_lines_scored": 23028
+  },
+  "method": "Week12 supervised Okt count logistic regression",
+  "selected": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "n_features": 118964,
+    "fit_seconds": 41.519611600000644,
+    "validation_infer_seconds": 1.9593500000009954,
+    "validation_ai_f1": 0.5435536235074011,
+    "validation_auroc": 0.705879634612431,
+    "threshold": -0.9403302333804757
+  },
+  "predefined_candidates": [
+    "morphology unigram",
+    "morphology unigram+bigram"
+  ],
+  "train_rows_used": 106211,
+  "test_infer_seconds": 2.0461020000002463,
+  "score": "raw logistic decision function; larger means AI-like",
+  "input": "one line only; no neighbor, position, mask, generator or quality features",
+  "supervision": "human/AI line labels; class_weight=balanced",
+  "max_input_length": "all Okt tokens in one line",
+  "protocol_sha256_at_model_run": "ac220c54dbd87d18abcff8d4ff5de8af52e093cd0be3791e10ea57de18d270e9",
+  "protocol_adjustment_after_scoring": "AUROC tie wording corrected to average ranks; existing scores and sklearn roc_auc_score unchanged"
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#ffffff"/>
+<line x1="170" x2="1550" y1="790.0" y2="790.0" stroke="#e1e0d9" stroke-width="2"/>
+<text x="152" y="799.0" text-anchor="end" font-size="26" fill="#898781" font-family="Arial, Helvetica, sans-serif">0.5</text>
+<line x1="170" x2="1550" y1="662.0" y2="662.0" stroke="#e1e0d9" stroke-width="2"/>
+<text x="152" y="671.0" text-anchor="end" font-size="26" fill="#898781" font-family="Arial, Helvetica, sans-serif">0.6</text>
+<line x1="170" x2="1550" y1="534.0" y2="534.0" stroke="#e1e0d9" stroke-width="2"/>
+<text x="152" y="543.0" text-anchor="end" font-size="26" fill="#898781" font-family="Arial, Helvetica, sans-serif">0.7</text>
+<line x1="170" x2="1550" y1="406.0" y2="406.0" stroke="#e1e0d9" stroke-width="2"/>
+<text x="152" y="415.0" text-anchor="end" font-size="26" fill="#898781" font-family="Arial, Helvetica, sans-serif">0.8</text>
+<line x1="170" x2="1550" y1="278.0" y2="278.0" stroke="#e1e0d9" stroke-width="2"/>
+<text x="152" y="287.0" text-anchor="end" font-size="26" fill="#898781" font-family="Arial, Helvetica, sans-serif">0.9</text>
+<line x1="170" x2="1550" y1="150.0" y2="150.0" stroke="#e1e0d9" stroke-width="2"/>
+<text x="152" y="159.0" text-anchor="end" font-size="26" fill="#898781" font-family="Arial, Helvetica, sans-serif">1.0</text>
+<text x="52" y="470.0" text-anchor="middle" font-size="30" fill="#52514e" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 52 470.0)">AUROC</text>
+<path d="M218.5,790 V156.0 Q218.5,150.0 224.5,150.0 H332.5 Q338.5,150.0 338.5,156.0 V790 Z" fill="#2a78d6"/>
+<path d="M346.5,790 V683.4 Q346.5,677.4 352.5,677.4 H460.5 Q466.5,677.4 466.5,683.4 V790 Z" fill="#eb6834"/>
+<text x="278.5" y="136.0" text-anchor="middle" font-size="28" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">1.000</text>
+<text x="406.5" y="663.4" text-anchor="middle" font-size="28" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">0.588</text>
+<text x="342.5" y="840" text-anchor="middle" font-size="34" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">ib</text>
+<path d="M563.5,790 V157.3 Q563.5,151.3 569.5,151.3 H677.5 Q683.5,151.3 683.5,157.3 V790 Z" fill="#2a78d6"/>
+<path d="M691.5,790 V566.9 Q691.5,560.9 697.5,560.9 H805.5 Q811.5,560.9 811.5,566.9 V790 Z" fill="#eb6834"/>
+<text x="623.5" y="137.3" text-anchor="middle" font-size="28" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">0.999</text>
+<text x="751.5" y="546.9" text-anchor="middle" font-size="28" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">0.679</text>
+<text x="687.5" y="840" text-anchor="middle" font-size="34" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">ng</text>
+<path d="M908.5,790 V161.1 Q908.5,155.1 914.5,155.1 H1022.5 Q1028.5,155.1 1028.5,161.1 V790 Z" fill="#2a78d6"/>
+<path d="M1036.5,790 V341.6 Q1036.5,335.6 1042.5,335.6 H1150.5 Q1156.5,335.6 1156.5,341.6 V790 Z" fill="#eb6834"/>
+<text x="968.5" y="141.1" text-anchor="middle" font-size="28" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">0.996</text>
+<text x="1096.5" y="321.6" text-anchor="middle" font-size="28" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">0.855</text>
+<text x="1032.5" y="840" text-anchor="middle" font-size="34" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">we</text>
+<path d="M1253.5,790 V157.3 Q1253.5,151.3 1259.5,151.3 H1367.5 Q1373.5,151.3 1373.5,157.3 V790 Z" fill="#2a78d6"/>
+<path d="M1381.5,790 V221.3 Q1381.5,215.3 1387.5,215.3 H1495.5 Q1501.5,215.3 1501.5,221.3 V790 Z" fill="#eb6834"/>
+<text x="1313.5" y="137.3" text-anchor="middle" font-size="28" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">0.999</text>
+<text x="1441.5" y="201.3" text-anchor="middle" font-size="28" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">0.949</text>
+<text x="1377.5" y="840" text-anchor="middle" font-size="34" font-weight="bold" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">sc</text>
+<line x1="170" x2="1550" y1="790" y2="790" stroke="#898781" stroke-width="2"/>
+<rect x="170" y="48" width="28" height="28" rx="4" fill="#2a78d6"/>
+<text x="210" y="72" font-size="30" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">Char n-gram</text>
+<rect x="450" y="48" width="28" height="28" rx="4" fill="#eb6834"/>
+<text x="490" y="72" font-size="30" fill="#0b0b0b" font-family="Arial, Helvetica, sans-serif">Length only</text>
+</svg>

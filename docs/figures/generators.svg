@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#ffffff"/>
+<rect x="380.0" y="70" width="468.5" height="64" rx="5" fill="#10a37f"/>
+<text x="614.2" y="112.0" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >4,500</text>
+<rect x="852.5" y="70" width="258.5" height="64" rx="5" fill="#d97757"/>
+<text x="981.8" y="112.0" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >2,500</text>
+<rect x="1115.0" y="70" width="101.0" height="64" rx="5" fill="#4285f4"/>
+<text x="1165.5" y="112.0" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >1,000</text>
+<rect x="1220.0" y="70" width="206.0" height="64" rx="5" fill="#8a877e"/>
+<text x="1323.0" y="112.0" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >2,000</text>
+<text x="352.0" y="112.0" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >All articles</text>
+<text x="1446.0" y="112.0" font-size="30" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >10,000</text>
+<text x="358.0" y="261.0" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Luna</text>
+<path d="M380.0,225.0 H1325.0 Q1330.0,225.0 1330.0,230.0 V272.0 Q1330.0,277.0 1325.0,277.0 H380.0 Z" fill="#10a37f"/>
+<text x="1346.0" y="261.0" font-size="28" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >2,000</text>
+<text x="358.0" y="331.0" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Sol</text>
+<path d="M380.0,295.0 H1325.0 Q1330.0,295.0 1330.0,300.0 V342.0 Q1330.0,347.0 1325.0,347.0 H380.0 Z" fill="#10a37f"/>
+<text x="1346.0" y="331.0" font-size="28" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >2,000</text>
+<text x="358.0" y="401.0" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Astra</text>
+<path d="M380.0,365.0 H612.5 Q617.5,365.0 617.5,370.0 V412.0 Q617.5,417.0 612.5,417.0 H380.0 Z" fill="#10a37f"/>
+<text x="633.5" y="401.0" font-size="28" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >500</text>
+<rect x="40" y="299.0" width="10" height="44" rx="3" fill="#10a37f"/>
+<text x="64.0" y="332.0" font-size="30" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >GPT-6</text>
+<text x="358.0" y="497.0" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Sonnet 5.5</text>
+<path d="M380.0,461.0 H1325.0 Q1330.0,461.0 1330.0,466.0 V508.0 Q1330.0,513.0 1325.0,513.0 H380.0 Z" fill="#d97757"/>
+<text x="1346.0" y="497.0" font-size="28" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >2,000</text>
+<text x="358.0" y="567.0" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Opus 5.5</text>
+<path d="M380.0,531.0 H612.5 Q617.5,531.0 617.5,536.0 V578.0 Q617.5,583.0 612.5,583.0 H380.0 Z" fill="#d97757"/>
+<text x="633.5" y="567.0" font-size="28" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >500</text>
+<rect x="40" y="500.0" width="10" height="44" rx="3" fill="#d97757"/>
+<text x="64.0" y="533.0" font-size="30" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Claude</text>
+<text x="358.0" y="663.0" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >4 Argon</text>
+<path d="M380.0,627.0 H850.0 Q855.0,627.0 855.0,632.0 V674.0 Q855.0,679.0 850.0,679.0 H380.0 Z" fill="#4285f4"/>
+<text x="871.0" y="663.0" font-size="28" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >1,000</text>
+<rect x="40" y="631.0" width="10" height="44" rx="3" fill="#4285f4"/>
+<text x="64.0" y="664.0" font-size="30" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Gemini</text>
+<path d="M380.0,723.0 H1325.0 Q1330.0,723.0 1330.0,728.0 V770.0 Q1330.0,775.0 1325.0,775.0 H380.0 Z" fill="#8a877e"/>
+<text x="1346.0" y="759.0" font-size="28" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >2,000</text>
+<rect x="40" y="727.0" width="10" height="44" rx="3" fill="#8a877e"/>
+<text x="64.0" y="760.0" font-size="30" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Human</text>
+<line x1="380" y1="205" x2="380" y2="795" stroke="#898781" stroke-width="2"/>
+</svg>
