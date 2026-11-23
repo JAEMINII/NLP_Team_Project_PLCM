@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#ffffff"/>
+<line x1="420" x2="1180" y1="720.0" y2="720.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="404.0" y="729.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.5</text>
+<line x1="420" x2="1180" y1="604.0" y2="604.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="404.0" y="613.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.6</text>
+<line x1="420" x2="1180" y1="488.0" y2="488.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="404.0" y="497.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.7</text>
+<line x1="420" x2="1180" y1="372.0" y2="372.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="404.0" y="381.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.8</text>
+<line x1="420" x2="1180" y1="256.0" y2="256.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="404.0" y="265.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.9</text>
+<line x1="420" x2="1180" y1="140.0" y2="140.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="404.0" y="149.0" font-size="26" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >1.0</text>
+<path d="M522.8,720.0 V145.5 Q522.8,140.5 527.8,140.5 H737.8 Q742.8,140.5 742.8,145.5 V720.0 Z" fill="#9a978e"/>
+<text x="632.8" y="124.5" font-size="32" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.9996</text>
+<text x="632.8" y="766.0" font-size="32" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >LEDE</text>
+<text x="632.8" y="806.0" font-size="26" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >document-level</text>
+<path d="M857.2,720.0 V458.2 Q857.2,453.2 862.2,453.2 H1072.2 Q1077.2,453.2 1077.2,458.2 V720.0 Z" fill="#2a78d6"/>
+<text x="967.2" y="437.2" font-size="32" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.730</text>
+<text x="967.2" y="766.0" font-size="32" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Ours</text>
+<text x="967.2" y="806.0" font-size="26" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >line-level</text>
+<line x1="420" x2="1180" y1="720" y2="720" stroke="#898781" stroke-width="2"/>
+<text x="310.0" y="430.0" font-size="30" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 310 430.0)">AUROC</text>
+</svg>
