@@ -160,6 +160,32 @@ def difficulty():
     save("difficulty_lede_vs_ours", b)
 
 
-for f in (task, funnel, generators, review_rounds, difficulty):
+def composition():
+    """Single bar of all 10,000 articles by source, with a bracket and a two-line label above each segment."""
+    segs = [("GPT-6", "Luna 2,000 · Sol 2,000 · Astra 500", 4500, "#10a37f"),
+            ("Claude 5.5", "Sonnet 2,000 · Opus 500", 2500, "#d97757"),
+            ("Gemini 4", "Argon 1,000", 1000, "#4285f4"),
+            ("Human", "AI-Hub original", 2000, "#8a877e")]
+    Wc, Hc = 1600, 360
+    x0, wtot, sep, yb, hb, yk = 40, 1520, 8, 196, 96, 136
+    total = sum(v for *_, v, _ in segs)
+    b = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{Wc}" height="{Hc}" viewBox="0 0 {Wc} {Hc}">',
+         f'<rect width="{Wc}" height="{Hc}" fill="#ffffff"/>']
+    x = x0
+    for name, sub, v, c in segs:
+        w = wtot * v / total - sep; cx = x + w / 2
+        b.append(f'<rect x="{x:.1f}" y="{yb}" width="{w:.1f}" height="{hb}" rx="6" fill="{c}"/>')
+        b.append(text(cx, yb + hb / 2 + 13, f"{v:,}", 38, "#ffffff", "middle", "bold"))
+        b.append(f'<path d="M{x + 2:.1f},{yk - 14} V{yk + 14} M{x + 2:.1f},{yk} H{x + w - 2:.1f} M{x + w - 2:.1f},{yk - 14} V{yk + 14}" '
+                 f'stroke="{INK}" stroke-width="3" fill="none"/>')
+        b.append(text(cx, yk - 62, name, 32, INK, "middle", "bold"))
+        b.append(text(cx, yk - 26, sub, 23, SEC, "middle"))
+        x += w + sep
+    b.append(text(x0 + wtot, yb + hb + 56, f"Total {total:,} articles", 26, SEC, "end"))
+    b.append("</svg>")
+    open(os.path.join(HERE, "composition.svg"), "w", encoding="utf-8").write("\n".join(b))
+
+
+for f in (task, funnel, generators, review_rounds, difficulty, composition):
     f()
 print("ok")
