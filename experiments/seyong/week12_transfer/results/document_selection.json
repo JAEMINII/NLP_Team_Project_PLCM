@@ -1,0 +1,6 @@
+{
+  "lexicon_alpha": 0.001,
+  "logistic": "W12_logistic_1_2_balanced",
+  "criterion": "validation Macro-F1, then AUROC, then earlier predefined candidate",
+  "test_evaluated_after_selection": true
+}

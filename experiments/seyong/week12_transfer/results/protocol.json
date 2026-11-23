@@ -1,0 +1,19 @@
+{
+  "purpose": "Transfer Week 12 corpus lexicon and supervised text-classification methods to PLCM AI authorship labels",
+  "not_sentiment_classification": true,
+  "source_file_hashes": {
+    "01_lexicon_based_sentiment.ipynb": "abab864a18d81c75fedd95c4e3a0b69a33ace6cdc5134fec41c6e2775765929d",
+    "02_ml_based_sentiment.ipynb": "89f5e327eeae0d509db04182e36d9287b5283e40aaf8fd50e7dde25177aaf42c",
+    "[Week 12] Sentiment Analysis - Code Practice.pdf": "2f8a300ce9a33831b66794c2c3f52563ae776bd8435139a85bbe181e89c9fecb"
+  },
+  "seed": 20261119,
+  "training": "train only; cached Okt tokens",
+  "selection": "validation Macro-F1 then AUROC",
+  "test_policy": "fixed candidates and validation thresholds before any test evaluation",
+  "lexicon": "train-label Welch t-test per unigram, min_df=20, alpha candidates 0.05 and 0.001; unique-word equal votes",
+  "document_models": "MultinomialNB alpha=1 unigram and LogisticRegression C=1 uni/uni+bi x unweighted/balanced; min_df=2",
+  "line_models": "LogisticRegression C=1 balanced uni/uni+bi; min_df=5, max_features=200000",
+  "line_policy": "0-based original indices; exclude unchanged AI lines; never use mask position as a feature",
+  "quality_policy": "retain original pass and review_needed; do not use quality as a feature",
+  "unsupported_week12_methods": "English opinion lexicon, rating regression and sentiment seed-word propagation require English polarity/rating targets and are not applied as AI labels"
+}

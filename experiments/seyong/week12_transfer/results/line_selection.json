@@ -1,0 +1,6 @@
+{
+  "model": "W12_line_logistic_1_2_balanced",
+  "criterion": "validation Macro-F1, then AUROC, then unigram preference",
+  "test_evaluated_after_selection": true,
+  "excluded_unchanged_ai_lines": true
+}

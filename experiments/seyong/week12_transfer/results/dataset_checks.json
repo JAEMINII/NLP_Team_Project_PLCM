@@ -1,0 +1,20 @@
+{
+  "articles": 10000,
+  "source_ids_unique": true,
+  "split_counts": {
+    "test": 1500,
+    "train": 7000,
+    "validation": 1500
+  },
+  "variant_counts": {
+    "end": 2000,
+    "front": 2000,
+    "full": 2000,
+    "human": 2000,
+    "middle": 2000
+  },
+  "eligible_lines": 151625,
+  "input_csv_sha256": "9bf0ddfdd05336bab368654af36fc3087355fc13ef7a0b30cb0b80ef4e782254",
+  "token_cache_key": "3e9be5327e9ebf0b80952a572dc06ab8bea5e43f6a8391c529f8a87fa8deb37c",
+  "tokenizer": "cached Okt.pos; norm=False, stem=False, all POS; punctuation retained"
+}
