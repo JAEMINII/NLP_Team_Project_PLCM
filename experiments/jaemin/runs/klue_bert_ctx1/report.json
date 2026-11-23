@@ -1,0 +1,22 @@
+{
+ "args": {
+  "seed": 20261120,
+  "epochs": 2,
+  "lr": 2e-05,
+  "batch": 32,
+  "model": "klue/bert-base",
+  "maxlen": 192,
+  "context": 1,
+  "out": "/content/drive/MyDrive/PLCM_runs/klue_bert_ctx1"
+ },
+ "threshold_from_validation": 0.5753887891769409,
+ "validation_f1_auc": [
+  0.7841,
+  0.9241
+ ],
+ "test_f1_auc": [
+  0.7921,
+  0.9295
+ ],
+ "train_minutes": 33.1
+}

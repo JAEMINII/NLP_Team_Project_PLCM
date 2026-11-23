@@ -1,0 +1,22 @@
+{
+ "args": {
+  "seed": 20261120,
+  "epochs": 2,
+  "lr": 2e-05,
+  "batch": 32,
+  "model": "klue/roberta-base",
+  "maxlen": 192,
+  "context": 0,
+  "out": "/content/drive/MyDrive/PLCM_runs/klue_line_ctx0"
+ },
+ "threshold_from_validation": 0.41442584365606316,
+ "validation_f1_auc": [
+  0.6792,
+  0.8478
+ ],
+ "test_f1_auc": [
+  0.6828,
+  0.851
+ ],
+ "train_minutes": 19.0
+}
