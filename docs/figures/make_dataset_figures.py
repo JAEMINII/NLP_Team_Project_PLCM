@@ -82,15 +82,38 @@ def funnel():
 
 # ---------------------------------------------------------------- Fig: generators
 def generators():
-    rows = [("GPT-6 Luna", 2000), ("GPT-6 Sol", 2000), ("Claude Sonnet 5.5", 2000), ("Gemini", 1000),
-            ("Claude Opus 5.5", 500), ("GPT-6 Astra", 500)]
-    b, x0, maxw, h, step, y0 = [], 420, 950, 70, 108, 150
-    for i, (lab, v) in enumerate(rows):
-        y = y0 + i * step; w = maxw * v / 2000
-        b.append(text(x0 - 28, y + h / 2 + 11, lab, 32, INK, "end"))
-        b.append(hbar(x0, y, w, h, BLUE))
-        b.append(text(x0 + w + 20, y + h / 2 + 11, f"{v:,}", 32, INK, "start", "bold"))
-    b.append(f'<line x1="{x0}" y1="{y0 - 24}" x2="{x0}" y2="{y0 + 5 * step + h + 24}" stroke="{MUTED}" stroke-width="2"/>')
+    """Top: composition of all 10,000 articles by source. Below: articles per generator, grouped by provider."""
+    groups = [("GPT-6", "#10a37f", [("Luna", 2000), ("Sol", 2000), ("Astra", 500)]),
+              ("Claude", "#d97757", [("Sonnet 5.5", 2000), ("Opus 5.5", 500)]),
+              ("Gemini", "#4285f4", [("4 Argon", 1000)]),
+              ("Human", "#8a877e", [("", 2000)])]
+    b, total = [], sum(v for _, _, rows in groups for _, v in rows)
+    # composition bar
+    x0, wtot, y0, h0, sep = 380, 1050, 70, 64, 4
+    x = x0
+    for name, c, rows in groups:
+        v = sum(n for _, n in rows); w = wtot * v / total
+        b.append(f'<rect x="{x:.1f}" y="{y0}" width="{w - sep:.1f}" height="{h0}" rx="5" fill="{c}"/>')
+        b.append(text(x + (w - sep) / 2, y0 + h0 / 2 + 10, f"{v:,}", 28, "#ffffff", "middle", "bold"))
+        x += w
+    b.append(text(x0 - 28, y0 + h0 / 2 + 10, "All articles", 28, INK, "end"))
+    b.append(text(x0 + wtot + 16, y0 + h0 / 2 + 10, f"{total:,}", 30, INK, "start", "bold"))
+    # per-generator bars
+    xb, maxw, h, step, gap, y = 380, 950, 52, 70, 26, 225
+    for name, c, rows in groups:
+        gy = y
+        for lab, v in rows:
+            w = maxw * v / 2000
+            if lab:
+                b.append(text(xb - 22, y + h / 2 + 10, lab, 28, INK, "end"))
+            b.append(hbar(xb, y, w, h, c))
+            b.append(text(xb + w + 16, y + h / 2 + 10, f"{v:,}", 28, INK, "start", "bold"))
+            y += step
+        gh = y - step + h - gy
+        b.append(f'<rect x="40" y="{gy + gh / 2 - 22}" width="10" height="44" rx="3" fill="{c}"/>')
+        b.append(text(64, gy + gh / 2 + 11, name, 30, INK, "start", "bold"))
+        y += gap
+    b.append(f'<line x1="{xb}" y1="205" x2="{xb}" y2="{y - gap - step + h + 20}" stroke="{MUTED}" stroke-width="2"/>')
     save("generators", b)
 
 
