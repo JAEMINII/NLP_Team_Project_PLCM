@@ -191,9 +191,9 @@ def metrics(df, s, th):
 def electra_runs():
     """Every finished ELECTRA run under OUT_DIR, read from its report.json.
 
-    Returns dicts with: name, dir, context, lr, ctx_dropout, adj_weight, val_f1, report.
-    1st-round folders (electra_ctx1, electra_ctx0) have no ctx_dropout / adj_weight in their args,
-    so the defaults (0 and 1) are filled in. Runs with the same settings keep the newest one.
+    Returns dicts with: name, dir, context, lr, ctx_dropout, adj_weight, shuffle_ctx, val_f1, report.
+    Older folders have no ctx_dropout / adj_weight / shuffle_ctx in their args, so the defaults (0, 1, 0)
+    are filled in. Runs with the same settings keep the newest one.
     """
     runs = {}
     if not os.path.isdir(OUT_DIR):
@@ -205,16 +205,18 @@ def electra_runs():
         with open(p, encoding="utf-8") as f:
             rep = json.load(f)
         a = rep["args"]
-        key = (a["context"], float(a["lr"]), float(a.get("ctx_dropout", 0.0)), float(a.get("adj_weight", 1.0)))
+        key = (a["context"], float(a["lr"]), float(a.get("ctx_dropout", 0.0)), float(a.get("adj_weight", 1.0)),
+               int(a.get("shuffle_ctx", 0)))
         info = dict(name=name, dir=os.path.join(OUT_DIR, name), context=key[0], lr=key[1], ctx_dropout=key[2],
-                    adj_weight=key[3], val_f1=rep["validation"]["f1"], report=rep, mtime=os.path.getmtime(p))
+                    adj_weight=key[3], shuffle_ctx=key[4], val_f1=rep["validation"]["f1"], report=rep,
+                    mtime=os.path.getmtime(p))
         if key not in runs or info["mtime"] > runs[key]["mtime"]:
             runs[key] = info
     return list(runs.values())
 
 
-def best_electra_run(context, ctx_dropout=0.0, adj_weight=1.0):
+def best_electra_run(context, ctx_dropout=0.0, adj_weight=1.0, shuffle_ctx=0):
     """Run with the highest validation F1 among runs with these settings (any learning rate), or None."""
     cands = [r for r in electra_runs() if r["context"] == context and r["ctx_dropout"] == ctx_dropout
-             and r["adj_weight"] == adj_weight]
+             and r["adj_weight"] == adj_weight and r["shuffle_ctx"] == shuffle_ctx]
     return max(cands, key=lambda r: r["val_f1"]) if cands else None

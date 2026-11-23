@@ -35,8 +35,9 @@ df = {s: common.line_table(common.load_articles(s)) for s in ("validation", "tes
 RUNS = {"E": common.best_electra_run(1), "E0": common.best_electra_run(0)}
 for key, drop, adj in (("E_drop", 0.5, 1.0), ("E_adj", 0.0, 2.0)):
     cands = [r for r in common.electra_runs() if r["context"] == 1 and r["ctx_dropout"] == drop
-             and r["adj_weight"] == adj]
+             and r["adj_weight"] == adj and r["shuffle_ctx"] == 0]
     RUNS[key] = max(cands, key=lambda r: r["val_f1"]) if cands else None
+RUNS["E_sc"] = common.best_electra_run(1, shuffle_ctx=1)  # trained and evaluated with within-article shuffled context
 
 
 # ---------------------------------------------------------------- load feature groups
@@ -45,10 +46,11 @@ def read_csv(*parts):
     return pd.read_csv(p) if os.path.exists(p) else None
 
 
-def electra(run, split, shuffled=False):
+def electra(run, split, shuffled=False, original=False):
     if run is None:
         return None
     fname = "test_shuffled_scores.npy" if shuffled else ("val_scores.npy" if split == "validation" else "test_scores.npy")
+    fname = "test_original_scores.npy" if original else fname
     p = os.path.join(run["dir"], fname)
     if not os.path.exists(p):
         return None
@@ -74,6 +76,8 @@ def gpt2(split, variant, rename_to=None):
 def group(name, split):
     if name in RUNS:
         return electra(RUNS[name], split)
+    if name == "E_sc_orig":
+        return electra(RUNS["E_sc"], split, original=True)
     if name.endswith("_shuf") and name[:-5] in RUNS:
         return electra(RUNS[name[:-5]], split, shuffled=True)
     if name in ("G_line", "G_ctx"):
@@ -132,11 +136,14 @@ EXPERIMENTS = [
     ("조합", "3. ELECTRA + GPT-2", ["E", "G_ctx"], ["E", "G_ctx"]),
     ("조합", "4. ELECTRA 문맥 없음 + GPT-2 로그비", ["E0", "L"], ["E0", "L"]),
     ("조합", "5. ELECTRA 문맥 있음 + GPT-2 로그비", ["E", "L"], ["E", "L"]),
+    ("조합", "6. ELECTRA 기사 안 줄 섞기 + GPT-2 로그비", ["E_sc", "L"], ["E_sc", "L"]),
     ("문맥", f"ELECTRA 문맥 없음{lr_note('E0')}", ["E0"], ["E0"]),
     ("문맥", "ELECTRA 줄 섞기 (test)", ["E"], ["E_shuf"]),
     ("문맥", "GPT-2 줄 PPL (문맥 없음)", ["G_line"], ["G_line"]),
     ("문맥", "GPT-2 줄 섞기 (test)", ["G_ctx"], ["G_shuf"]),
     ("문맥", "3. ELECTRA + GPT-2 줄 섞기 (test)", ["E", "G_ctx"], ["E_shuf", "G_shuf"]),
+    ("문맥", f"ELECTRA 기사 안 줄 섞기 (학습·평가 모두){lr_note('E_sc')}", ["E_sc"], ["E_sc"]),
+    ("문맥", "ELECTRA 기사 안 줄 섞기 학습, 원래 순서 test", ["E_sc"], ["E_sc_orig"]),
     ("보정", f"문맥 드롭아웃 0.5{lr_note('E_drop')}", ["E_drop"], ["E_drop"]),
     ("보정", "문맥 드롭아웃 0.5 줄 섞기 (test)", ["E_drop"], ["E_drop_shuf"]),
     ("보정", f"옆 줄 loss 가중치 2{lr_note('E_adj')}", ["E_adj"], ["E_adj"]),
@@ -184,7 +191,8 @@ lines.append("| 참고 | 재민 KLUE-RoBERTa (후처리 없음) | | | " + " | ".
 lines += ["", "## ELECTRA 학습률별 성능", "",
           "선택 기준은 validation F1. test 값은 참고용이다. ✓ = 위 표에 쓰인 실행.", "",
           "| 문맥 | 학습률 | val F1 | val AUROC | test F1 | test AUROC | 학습(분) | 폴더 |", "|---|---|---|---|---|---|---|---|"]
-plain = sorted([r for r in common.electra_runs() if r["ctx_dropout"] == 0 and r["adj_weight"] == 1],
+plain = sorted([r for r in common.electra_runs() if r["ctx_dropout"] == 0 and r["adj_weight"] == 1
+                and r["shuffle_ctx"] == 0],
                key=lambda r: (-r["context"], r["lr"]))
 for r in plain:
     v, t = r["report"]["validation"], r["report"]["test"]["overall"]
