@@ -116,7 +116,7 @@ CTX = [(["Best classical", "(TF-IDF + LR)"], 0.559, 0),
        (["± 1 line"], 0.797, 1),
        (["± 2 lines"], 0.822, 2),
        (["Whole", "article"], 0.863, 99)]
-CTX_LIGHT, EDGE = "#9ec3ef", "#c9c7bf"
+CTX_LIGHT, EDGE, ORANGE = "#9ec3ef", "#c9c7bf", "#e8833a"
 
 
 def encoder_context_bars():
@@ -137,7 +137,7 @@ def encoder_context_bars():
     for i, (lines, v, k) in enumerate(CTX):
         x, top = cx[i] - bw / 2, Y(v)
         b.append(f'<path d="M{x:.1f},{B} V{top + 5:.1f} Q{x:.1f},{top:.1f} {x + 5:.1f},{top:.1f} H{x + bw - 5:.1f} '
-                 f'Q{x + bw:.1f},{top:.1f} {x + bw:.1f},{top + 5:.1f} V{B} Z" fill="{GRAY_BAR if i == 0 else BLUE}"/>')
+                 f'Q{x + bw:.1f},{top:.1f} {x + bw:.1f},{top + 5:.1f} V{B} Z" fill="{GRAY_BAR if i == 0 else ORANGE}"/>')
         b.append(text(cx[i], top - 12, f"{v:.3f}", 24, INK, "middle", "bold"))
         n, sq, gap = 9, 16, 4  # nine-line article, target in the middle
         x0 = cx[i] - (n * (sq + gap) - gap) / 2
@@ -148,10 +148,10 @@ def encoder_context_bars():
         for j, ln in enumerate(lines):
             b.append(text(cx[i], B + 82 + j * 28, ln, 23, INK, "middle"))
     for a, z, label, gain in ((0, 1, "Step 3: pretrained encoder", CTX[1][1] - CTX[0][1]),
-                              (1, 4, "Step 4: wider context", CTX[4][1] - CTX[1][1])):
+                              (2, 4, "Step 4: wider context", CTX[4][1] - CTX[1][1])):
         y = Y(max(r[1] for r in CTX[a:z + 1])) - 62
         b.append(f'<path d="M{cx[a]:.1f},{y + 14:.1f} V{y:.1f} H{cx[z]:.1f} V{y + 14:.1f}" fill="none" stroke="{SEC}" stroke-width="2"/>')
-        b.append(text((cx[a] + cx[z]) / 2, y - 14, f'<tspan font-weight="bold">{label}</tspan>  <tspan fill="{BLUE}" font-weight="bold">+{gain:.3f}</tspan>', 24, INK, "middle"))
+        b.append(text((cx[a] + cx[z]) / 2, y - 14, f'<tspan font-weight="bold">{label}</tspan>  <tspan fill="{ORANGE}" font-weight="bold">+{gain:.3f}</tspan>', 24, INK, "middle"))
     b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
     save("encoder_context_bars", b, w=Wc, h=Hc)
 
