@@ -109,6 +109,48 @@ def classical_bars():
     classical_chart("classical_line_bars", "Line-level", LINE)
 
 
-for f in (classical_bars, classical_table):
+# ---------------------------------------------------------------- slide 8: encoders and context range
+# (label lines, test AI-line F1 raw, test F1 after HMM; None = not run). KLUE-RoBERTa runs, klue_roberta_analysis.md 6.4
+CTX = [(["Best classical", "(TF-IDF + LR)"], 0.559, None),
+       (["Line only", "(ctx0)"], 0.683, 0.832),
+       (["± 1 line", "(ctx1)"], 0.797, 0.833),
+       (["± 2 lines", "(ctx2)"], 0.822, 0.833),
+       (["Whole", "article"], 0.863, 0.864)]
+HMM_FILL = "#e6f0fb"
+
+
+def context_bars():
+    Wc, Hc = 1600, 525
+    L, R, T, B, lo, hi = 110, 1570, 80, 440, 0.5, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    lx = R - 430
+    b.append(f'<rect x="{lx}" y="22" width="22" height="22" rx="4" fill="{BLUE}"/>'); b.append(text(lx + 30, 41, "model", 22, SEC))
+    lx += 140
+    b.append(f'<rect x="{lx + 1}" y="23" width="20" height="20" rx="4" fill="{HMM_FILL}" stroke="{BLUE}" stroke-width="2"/>')
+    b.append(text(lx + 30, 41, "+ HMM smoothing", 22, SEC))
+    for t in (0.5, 0.6, 0.7, 0.8, 0.9):
+        b.append(f'<line x1="{L}" x2="{R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{GRID}" stroke-width="1.5"/>')
+        b.append(text(L - 14, Y(t) + 8, f"{t:.1f}", 21, MUTED, "end"))
+    b.append(text(40, (T + B) / 2, "AI-line F1 (test)", 22, SEC, "middle", extra=f'transform="rotate(-90 40 {(T + B) / 2:.1f})"'))
+    gw = (R - L) / len(CTX); bw = 92
+    for i, (lines, raw, hm) in enumerate(CTX):
+        cx = L + gw * (i + 0.5)
+        bars = [(raw, GRAY_BAR if i == 0 else BLUE, None, -bw / 2 if hm is None else -bw - 4)]
+        if hm is not None:
+            bars.append((hm, HMM_FILL, BLUE, 4))
+        for v, fill, stroke, dx in bars:
+            x, top = cx + dx, Y(v)
+            st = f' stroke="{stroke}" stroke-width="2"' if stroke else ""
+            b.append(f'<path d="M{x:.1f},{B} V{top + 5:.1f} Q{x:.1f},{top:.1f} {x + 5:.1f},{top:.1f} H{x + bw - 5:.1f} '
+                     f'Q{x + bw:.1f},{top:.1f} {x + bw:.1f},{top + 5:.1f} V{B} Z" fill="{fill}"{st}/>')
+            b.append(text(x + bw / 2, top - 10, f"{v:.3f}", 22, INK if stroke is None else BLUE, "middle", "bold"))
+        for j, ln in enumerate(lines):
+            b.append(text(cx, B + 38 + j * 28, ln, 23, INK, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("context_hmm_bars", b, w=Wc, h=Hc)
+
+
+for f in (classical_bars, classical_table, context_bars):
     f()
 print("ok")

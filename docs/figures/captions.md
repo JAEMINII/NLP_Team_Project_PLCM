@@ -13,3 +13,13 @@ Figures are 1600×900 SVG with 3200×1800 PNG copies. The SVGs are drawn by `mak
 | 6 | `generators` | **Six LLM generators from three providers.** Top: composition of all 10,000 articles (8,000 AI-rewritten + 2,000 human). Bottom: articles per generator (GPT-6 Luna, Sol and Astra; Claude Sonnet 5.5 and Opus 5.5; Gemini 4 Argon). The generator mix is identical across the train, validation and test splits. |
 | 7 | `review_replacements` | **Iterative quality control.** Articles replaced in each of 13 review rounds (778 in total). Main causes: photo captions in body text, character corruption, near-duplicate articles across splits, and generation failures. |
 | 8 | `difficulty_lede_vs_ours` | **Same detector, much harder task.** A character 2–4-gram linear classifier reaches AUROC 0.9996 on document-level LEDE vs. AI-Hub detection, but only 0.730 on line-level detection in our test set (AI-line F1 0.559). |
+
+# Figure captions (Results section)
+
+Drawn by `make_results_figures.py`. All numbers are test-set results with thresholds chosen on validation.
+
+| Slide | File | Caption |
+|---|---|---|
+| 7 | `classical_doc_bars`, `classical_line_bars` | **Classical methods: document-level vs. line-level.** AUROC on validation (light) and test (dark) for the classical methods of each team member. The same features that separate human from AI-touched articles reach at most 0.730 AUROC when each line must be judged on its own. Dashed line: random (0.5). |
+| 7 (backup) | `classical_table` | Full table of the slide 7 methods with member, AUROC and AI-line F1 for validation and test. |
+| 8 | `context_hmm_bars` | **Pretrained encoder and context range.** AI-line F1 of KLUE-RoBERTa as the input grows from the target line alone to the whole article (dark), and after HMM smoothing that assumes AI lines come in runs (outlined). With smoothing every line model reaches about 0.83, so much of the gain from context is the same information: neighbouring lines tend to share a label. Gray: best classical method. |
