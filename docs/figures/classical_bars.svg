@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="510.0" y="98.0" font-size="32" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Document-level</text>
+<line x1="330.0" x2="330.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="330.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.4</text>
+<line x1="420.0" x2="420.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="420.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.5</text>
+<line x1="510.0" x2="510.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="510.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.6</text>
+<line x1="600.0" x2="600.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="600.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.7</text>
+<line x1="690.0" x2="690.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="690.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.8</text>
+<line x1="420.0" x2="420.0" y1="134" y2="676" stroke="#52514e" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="420.0" y="128.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >random</text>
+<text x="510.0" y="744.0" font-size="24" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >AUROC</text>
+<text x="314.0" y="181.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram + IG + NB†</text>
+<path d="M330.0,150.0 H580.6 Q585.6,150.0 585.6,155.0 V189.0 Q585.6,194.0 580.6,194.0 H330.0 Z" fill="#2a78d6"/>
+<text x="595.6" y="181.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.684</text>
+<text x="314.0" y="259.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram BOW + NB†</text>
+<path d="M330.0,228.0 H504.1 Q509.1,228.0 509.1,233.0 V267.0 Q509.1,272.0 504.1,272.0 H330.0 Z" fill="#2a78d6"/>
+<text x="519.1" y="259.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.599</text>
+<text x="314.0" y="337.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Bigram perplexity†</text>
+<path d="M330.0,306.0 H446.5 Q451.5,306.0 451.5,311.0 V345.0 Q451.5,350.0 446.5,350.0 H330.0 Z" fill="#b5b2a8"/>
+<text x="461.5" y="337.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.535</text>
+<text x="314.0" y="415.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Embeddings + k-NN†</text>
+<path d="M330.0,384.0 H420.4 Q425.4,384.0 425.4,389.0 V423.0 Q425.4,428.0 420.4,428.0 H330.0 Z" fill="#b5b2a8"/>
+<text x="435.4" y="415.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.506</text>
+<text x="1290.0" y="98.0" font-size="32" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Line-level</text>
+<line x1="1110.0" x2="1110.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="1110.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.4</text>
+<line x1="1200.0" x2="1200.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="1200.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.5</text>
+<line x1="1290.0" x2="1290.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="1290.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.6</text>
+<line x1="1380.0" x2="1380.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="1380.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.7</text>
+<line x1="1470.0" x2="1470.0" y1="134" y2="676" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="1470.0" y="708.0" font-size="22" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.8</text>
+<line x1="1200.0" x2="1200.0" y1="134" y2="676" stroke="#52514e" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="1200.0" y="128.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >random</text>
+<text x="1290.0" y="744.0" font-size="24" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >AUROC</text>
+<text x="1094.0" y="181.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram + IG + NB†</text>
+<path d="M1110.0,150.0 H1407.4 Q1412.4,150.0 1412.4,155.0 V189.0 Q1412.4,194.0 1407.4,194.0 H1110.0 Z" fill="#2a78d6"/>
+<text x="1422.4" y="181.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.736</text>
+<text x="1094.0" y="259.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram TF-IDF + LR</text>
+<path d="M1110.0,228.0 H1402.0 Q1407.0,228.0 1407.0,233.0 V267.0 Q1407.0,272.0 1402.0,272.0 H1110.0 Z" fill="#2a78d6"/>
+<text x="1417.0" y="259.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.730</text>
+<text x="1094.0" y="337.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Stylistic features + LR</text>
+<path d="M1110.0,306.0 H1394.8 Q1399.8,306.0 1399.8,311.0 V345.0 Q1399.8,350.0 1394.8,350.0 H1110.0 Z" fill="#2a78d6"/>
+<text x="1409.8" y="337.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.722</text>
+<text x="1094.0" y="415.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Morpheme n-gram + LR</text>
+<path d="M1110.0,384.0 H1383.1 Q1388.1,384.0 1388.1,389.0 V423.0 Q1388.1,428.0 1383.1,428.0 H1110.0 Z" fill="#2a78d6"/>
+<text x="1398.1" y="415.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.709</text>
+<text x="1094.0" y="493.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >n-gram LM log-ratio</text>
+<path d="M1110.0,462.0 H1333.6 Q1338.6,462.0 1338.6,467.0 V501.0 Q1338.6,506.0 1333.6,506.0 H1110.0 Z" fill="#b5b2a8"/>
+<text x="1348.6" y="493.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.654</text>
+<text x="1094.0" y="571.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >KoGPT2 perplexity</text>
+<path d="M1110.0,540.0 H1273.3 Q1278.3,540.0 1278.3,545.0 V579.0 Q1278.3,584.0 1273.3,584.0 H1110.0 Z" fill="#b5b2a8"/>
+<text x="1288.3" y="571.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.587</text>
+<text x="1094.0" y="649.0" font-size="23" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Bigram perplexity</text>
+<path d="M1110.0,618.0 H1157.2 Q1162.2,618.0 1162.2,623.0 V657.0 Q1162.2,662.0 1157.2,662.0 H1110.0 Z" fill="#b5b2a8"/>
+<text x="1210.0" y="649.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.458</text>
+<line x1="800" x2="800" y1="90" y2="760" stroke="#e1e0d9" stroke-width="2"/>
+<rect x="60" y="830" width="24" height="24" rx="4" fill="#2a78d6"/>
+<text x="94.0" y="850.0" font-size="22" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >n-gram / feature-based</text>
+<rect x="387.0" y="830" width="24" height="24" rx="4" fill="#b5b2a8"/>
+<text x="421.0" y="850.0" font-size="22" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >perplexity / similarity-based</text>
+<text x="1570.0" y="850.0" font-size="20" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >† validation; others test</text>
+</svg>
