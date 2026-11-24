@@ -26,87 +26,87 @@ def save(name, body, w=W, h=H):
 
 
 # ---------------------------------------------------------------- slide 7: classical methods
-# (label, member, AUROC, F1 or None, split, perplexity-based?)
-DOC = [("Char n-gram + IG + NB", "Seongmin", 0.684, None, "val", False),
-       ("Char n-gram BOW + NB", "Seongmin", 0.599, None, "val", False),
-       ("Bigram perplexity", "Seyong", 0.535, None, "val", True),
-       ("Embeddings + k-NN", "Seyong", 0.506, None, "val", True)]
-LINE = [("Char n-gram + IG + NB", "Seongmin", 0.736, 0.555, "val", False),
-        ("Char n-gram TF-IDF + LR", "Jaemin", 0.730, 0.559, "test", False),
-        ("Stylistic features + LR", "Minseo", 0.722, 0.551, "test", False),
-        ("Morpheme n-gram + LR", "Seyong", 0.709, 0.543, "test", False),
-        ("n-gram LM log-ratio", "Minseo", 0.654, 0.506, "test", True),
-        ("KoGPT2 perplexity", "Minseo", 0.587, 0.481, "test", True),
-        ("Bigram perplexity", "Seyong", 0.458, 0.479, "test", True)]
-
-
-def classical_bars():
-    lo, hi = 0.4, 0.8
-    b = []
-
-    def panel(x0, title, rows, color):
-        lab_w, bar_w, top = 300, 360, 150
-        xa = x0 + lab_w
-        X = lambda v: xa + (v - lo) / (hi - lo) * bar_w
-        step, h = 78, 44
-        bottom = top + 7 * step
-        b.append(text(xa + bar_w / 2, top - 52, title, 32, INK, "middle", "bold"))
-        for t in (0.4, 0.5, 0.6, 0.7, 0.8):
-            b.append(f'<line x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{top - 16}" y2="{bottom - 20}" stroke="{GRID}" stroke-width="1.5"/>')
-            b.append(text(X(t), bottom + 12, f"{t:.1f}", 22, MUTED, "middle"))
-        b.append(f'<line x1="{X(0.5):.1f}" x2="{X(0.5):.1f}" y1="{top - 16}" y2="{bottom - 20}" stroke="{SEC}" stroke-width="2" stroke-dasharray="7 6"/>')
-        b.append(text(X(0.5), top - 22, "random", 20, SEC, "middle"))
-        b.append(text(xa + bar_w / 2, bottom + 48, "AUROC", 24, SEC, "middle"))
-        for i, (lab, _, auc, _, split, ppl) in enumerate(rows):
-            y = top + i * step
-            mark = "†" if split == "val" else ""
-            b.append(text(xa - 16, y + h / 2 + 9, lab + mark, 23, INK, "end"))
-            w = X(auc) - xa
-            b.append(hbar(xa, y, w, h, GRAY_BAR if ppl else color))
-            vx = max(xa + w, X(0.5)) + 10  # keep the value clear of the dashed "random" line
-            b.append(text(vx, y + h / 2 + 9, f"{auc:.3f}", 23, INK, "start", "bold"))
-
-    panel(30, "Document-level", DOC, BLUE)
-    panel(810, "Line-level", LINE, BLUE)
-    b.append(f'<line x1="800" x2="800" y1="90" y2="760" stroke="{GRID}" stroke-width="2"/>')
-    # legend
-    lx, ly = 60, 850
-    for c, t in ((BLUE, "n-gram / feature-based"), (GRAY_BAR, "perplexity / similarity-based")):
-        b.append(f'<rect x="{lx}" y="{ly - 20}" width="24" height="24" rx="4" fill="{c}"/>')
-        b.append(text(lx + 34, ly, t, 22, SEC))
-        lx += 34 + len(t) * 11.5 + 40
-    b.append(text(1570, ly, "† validation; others test", 20, MUTED, "end"))
-    save("classical_bars", b)
+# (label lines for the chart, method, member, AUROC val, AUROC test, F1 val, F1 test, note)
+DOC = [(["Char n-gram", "+ IG + NB"], "Char n-gram + IG + NB", "Seongmin", 0.684, None, None, None),
+       (["Morpheme n-gram", "+ LR"], "Morpheme n-gram + LR", "Seyong", 0.647, 0.647, None, None),
+       (["Char n-gram", "BOW + NB"], "Char n-gram BOW + NB", "Seongmin", 0.599, None, None, None),
+       (["Word unigram", "+ NB"], "Word unigram + NB", "Seyong", 0.549, 0.537, None, None),
+       (["Embeddings", "+ k-NN"], "Embeddings (fastText) + k-NN", "Seyong", 0.528, 0.512, None, None),
+       (["Bigram", "perplexity"], "Bigram perplexity", "Seyong", 0.478, 0.432, None, None)]
+LINE = [(["Char n-gram", "+ IG + NB"], "Char n-gram + IG + NB", "Seongmin", 0.736, None, 0.555, None),
+        (["Char n-gram", "TF-IDF + LR"], "Char n-gram TF-IDF + LR", "Jaemin", 0.723, 0.730, 0.556, 0.559),
+        (["Stylistic", "features + LR"], "Stylistic features + LR", "Minseo", 0.680, 0.722, 0.527, 0.551),
+        (["Morpheme", "n-gram + LR"], "Morpheme n-gram + LR", "Seyong", 0.706, 0.709, 0.544, 0.543),
+        (["n-gram LM", "log-ratio"], "n-gram LM log-ratio", "Minseo", 0.663, 0.654, 0.514, 0.506),
+        (["KoGPT2", "perplexity"], "KoGPT2 perplexity", "Minseo", 0.548, 0.587, 0.480, 0.481),
+        (["Bigram", "perplexity"], "Bigram perplexity", "Seyong", 0.463, 0.458, 0.478, 0.479)]
+VAL_C, TEST_C = "#9ec3ef", BLUE
 
 
 def classical_table():
-    cols = [("Level", 60, "start"), ("Method", 230, "start"), ("Member", 760, "start"), ("AUROC", 1080, "end"),
-            ("AI-line F1", 1290, "end"), ("Split", 1480, "end")]
-    b, y, rh = [], 120, 52
-    b.append(f'<line x1="50" x2="1550" y1="{y - 50}" y2="{y - 50}" stroke="{RULE}" stroke-width="3"/>')
+    cols = [("Level", 50, "start"), ("Method", 220, "start"), ("Member", 760, "start"),
+            ("AUROC val", 1060, "end"), ("AUROC test", 1235, "end"), ("F1 val", 1385, "end"), ("F1 test", 1550, "end")]
+    rh, y = 50, 100
+    b = [f'<line x1="40" x2="1560" y1="{y - 48}" y2="{y - 48}" stroke="{RULE}" stroke-width="3"/>']
     for name, x, anc in cols:
-        b.append(text(x, y - 14, name, 26, INK, anc, "bold"))
-    b.append(f'<line x1="50" x2="1550" y1="{y + 6}" y2="{y + 6}" stroke="{RULE}" stroke-width="1.5"/>')
+        b.append(text(x, y - 12, name, 25, INK, anc, "bold"))
+    b.append(f'<line x1="40" x2="1560" y1="{y + 6}" y2="{y + 6}" stroke="{RULE}" stroke-width="1.5"/>')
     y += rh
-    best = {"Document": max(r[2] for r in DOC), "Line": max(r[2] for r in LINE)}
+    fmt = lambda v: "—" if v is None else f"{v:.3f}"
     for level, rows in (("Document", DOC), ("Line", LINE)):
-        for i, (lab, mem, auc, f1, split, ppl) in enumerate(rows):
-            fill = SEC if ppl else INK
+        best = max(r[4] if r[4] is not None else -1 for r in rows)
+        for i, (_, meth, mem, av, at, fv, ft) in enumerate(rows):
             if i == 0:
-                b.append(text(60, y, level, 26, INK, "start", "bold"))
-            b.append(text(230, y, lab, 26, fill))
-            b.append(text(760, y, mem, 26, SEC))
-            b.append(text(1080, y, f"{auc:.3f}", 26, BLUE if auc == best[level] else fill, "end", "bold" if auc == best[level] else "normal"))
-            b.append(text(1290, y, "—" if f1 is None else f"{f1:.3f}", 26, fill, "end"))
-            b.append(text(1480, y, split, 26, SEC, "end"))
+                b.append(text(50, y, level, 25, INK, "start", "bold"))
+            b.append(text(220, y, meth, 25, INK))
+            b.append(text(760, y, mem, 25, SEC))
+            b.append(text(1060, y, fmt(av), 25, SEC, "end"))
+            b.append(text(1235, y, fmt(at), 25, BLUE if at == best else INK, "end", "bold" if at == best else "normal"))
+            b.append(text(1385, y, fmt(fv), 25, SEC, "end"))
+            b.append(text(1550, y, fmt(ft), 25, INK, "end"))
             y += rh
         if level == "Document":
-            b.append(f'<line x1="50" x2="1550" y1="{y - rh + 20}" y2="{y - rh + 20}" stroke="{GRID}" stroke-width="1.5"/>')
-            y += 6
-    b.append(f'<line x1="50" x2="1550" y1="{y - rh + 20}" y2="{y - rh + 20}" stroke="{RULE}" stroke-width="3"/>')
-    b.append(text(60, y + 14, "Gray rows: perplexity / similarity-based. Document-level F1 is not comparable (different label), so it is omitted.", 20, MUTED))
-    b.append(text(60, y + 44, "AI-line F1 ≈ 0.48 when every line is predicted as AI (31.6% AI lines).", 20, MUTED))
-    save("classical_table", b)
+            b.append(f'<line x1="40" x2="1560" y1="{y - rh + 18}" y2="{y - rh + 18}" stroke="{GRID}" stroke-width="1.5"/>')
+            y += 8
+    b.append(f'<line x1="40" x2="1560" y1="{y - rh + 18}" y2="{y - rh + 18}" stroke="{RULE}" stroke-width="3"/>')
+    save("classical_table", b, h=y + 10)
+
+
+def classical_chart(name, title, rows):
+    """Wide grouped bar chart: validation (light) and test (dark) AUROC per method."""
+    Wc, Hc = 1600, 405
+    L, R, T, B, lo, hi = 110, 1570, 70, 330, 0.4, 0.8
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = [text(L, 40, title, 30, INK, "start", "bold")]
+    lx = R - 330
+    for c, t in ((VAL_C, "validation"), (TEST_C, "test")):
+        b.append(f'<rect x="{lx}" y="20" width="22" height="22" rx="4" fill="{c}"/>'); b.append(text(lx + 30, 39, t, 22, SEC)); lx += 170
+    for t in (0.4, 0.5, 0.6, 0.7, 0.8):
+        b.append(f'<line x1="{L}" x2="{R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{GRID}" stroke-width="1.5"/>')
+        b.append(text(L - 14, Y(t) + 8, f"{t:.1f}", 21, MUTED, "end"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{Y(0.5):.1f}" y2="{Y(0.5):.1f}" stroke="{SEC}" stroke-width="2" stroke-dasharray="7 6"/>')
+    b.append(text(R, Y(0.5) - 8, "random", 19, SEC, "end"))
+    b.append(text(40, (T + B) / 2, "AUROC", 22, SEC, "middle", extra=f'transform="rotate(-90 40 {(T + B) / 2:.1f})"'))
+    gw = (R - L) / len(rows); bw = min(70, gw * 0.3)
+    for i, (lines, _, _, av, at, _, _) in enumerate(rows):
+        cx = L + gw * (i + 0.5)
+        for v, c, dx in ((av, VAL_C, -bw - 3), (at, TEST_C, 3)):
+            x = cx + dx
+            if v is None:
+                b.append(text(x + bw / 2, B - 10, "n/a", 18, MUTED, "middle"))
+                continue
+            top = Y(max(v, lo))
+            b.append(f'<path d="M{x:.1f},{B} V{top + 4:.1f} Q{x:.1f},{top:.1f} {x + 4:.1f},{top:.1f} H{x + bw - 4:.1f} Q{x + bw:.1f},{top:.1f} {x + bw:.1f},{top + 4:.1f} V{B} Z" fill="{c}"/>')
+            b.append(text(x + bw / 2, top - 8, f"{v:.3f}", 19, INK, "middle", "bold" if c == TEST_C else "normal"))
+        for j, ln in enumerate(lines):
+            b.append(text(cx, B + 34 + j * 26, ln, 21, INK, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save(name, b, w=Wc, h=Hc)
+
+
+def classical_bars():
+    classical_chart("classical_doc_bars", "Document-level", DOC)
+    classical_chart("classical_line_bars", "Line-level", LINE)
 
 
 for f in (classical_bars, classical_table):

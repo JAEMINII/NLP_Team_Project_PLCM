@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="405" viewBox="0 0 1600 405">
+<rect width="1600" height="405" fill="#ffffff"/>
+<text x="110.0" y="40.0" font-size="30" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Line-level</text>
+<rect x="1240" y="20" width="22" height="22" rx="4" fill="#9ec3ef"/>
+<text x="1270.0" y="39.0" font-size="22" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >validation</text>
+<rect x="1410" y="20" width="22" height="22" rx="4" fill="#2a78d6"/>
+<text x="1440.0" y="39.0" font-size="22" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >test</text>
+<line x1="110" x2="1570" y1="330.0" y2="330.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="338.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.4</text>
+<line x1="110" x2="1570" y1="265.0" y2="265.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="273.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.5</text>
+<line x1="110" x2="1570" y1="200.0" y2="200.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="208.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.6</text>
+<line x1="110" x2="1570" y1="135.0" y2="135.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="143.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.7</text>
+<line x1="110" x2="1570" y1="70.0" y2="70.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="78.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.8</text>
+<line x1="110" x2="1570" y1="265.0" y2="265.0" stroke="#52514e" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="1570.0" y="257.0" font-size="19" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >random</text>
+<text x="40.0" y="200.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 40 200.0)">AUROC</text>
+<path d="M148.7,330 V115.6 Q148.7,111.6 152.7,111.6 H207.3 Q211.3,111.6 211.3,115.6 V330 Z" fill="#9ec3ef"/>
+<text x="180.0" y="103.6" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.736</text>
+<text x="248.6" y="320.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >n/a</text>
+<text x="214.3" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram</text>
+<text x="214.3" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >+ IG + NB</text>
+<path d="M357.3,330 V124.1 Q357.3,120.1 361.3,120.1 H415.9 Q419.9,120.1 419.9,124.1 V330 Z" fill="#9ec3ef"/>
+<text x="388.6" y="112.1" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.723</text>
+<path d="M425.9,330 V119.5 Q425.9,115.5 429.9,115.5 H484.4 Q488.4,115.5 488.4,119.5 V330 Z" fill="#2a78d6"/>
+<text x="457.1" y="107.5" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.730</text>
+<text x="422.9" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram</text>
+<text x="422.9" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >TF-IDF + LR</text>
+<path d="M565.9,330 V152.0 Q565.9,148.0 569.9,148.0 H624.4 Q628.4,148.0 628.4,152.0 V330 Z" fill="#9ec3ef"/>
+<text x="597.1" y="140.0" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.680</text>
+<path d="M634.4,330 V124.7 Q634.4,120.7 638.4,120.7 H693.0 Q697.0,120.7 697.0,124.7 V330 Z" fill="#2a78d6"/>
+<text x="665.7" y="112.7" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.722</text>
+<text x="631.4" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Stylistic</text>
+<text x="631.4" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >features + LR</text>
+<path d="M774.4,330 V135.1 Q774.4,131.1 778.4,131.1 H833.0 Q837.0,131.1 837.0,135.1 V330 Z" fill="#9ec3ef"/>
+<text x="805.7" y="123.1" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.706</text>
+<path d="M843.0,330 V133.2 Q843.0,129.2 847.0,129.2 H901.6 Q905.6,129.2 905.6,133.2 V330 Z" fill="#2a78d6"/>
+<text x="874.3" y="121.2" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.709</text>
+<text x="840.0" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Morpheme</text>
+<text x="840.0" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >n-gram + LR</text>
+<path d="M983.0,330 V163.1 Q983.0,159.1 987.0,159.1 H1041.6 Q1045.6,159.1 1045.6,163.1 V330 Z" fill="#9ec3ef"/>
+<text x="1014.3" y="151.1" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.663</text>
+<path d="M1051.6,330 V168.9 Q1051.6,164.9 1055.6,164.9 H1110.1 Q1114.1,164.9 1114.1,168.9 V330 Z" fill="#2a78d6"/>
+<text x="1082.9" y="156.9" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.654</text>
+<text x="1048.6" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >n-gram LM</text>
+<text x="1048.6" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >log-ratio</text>
+<path d="M1191.6,330 V237.8 Q1191.6,233.8 1195.6,233.8 H1250.1 Q1254.1,233.8 1254.1,237.8 V330 Z" fill="#9ec3ef"/>
+<text x="1222.9" y="225.8" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.548</text>
+<path d="M1260.1,330 V212.5 Q1260.1,208.5 1264.1,208.5 H1318.7 Q1322.7,208.5 1322.7,212.5 V330 Z" fill="#2a78d6"/>
+<text x="1291.4" y="200.5" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.587</text>
+<text x="1257.1" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >KoGPT2</text>
+<text x="1257.1" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >perplexity</text>
+<path d="M1400.1,330 V293.1 Q1400.1,289.1 1404.1,289.1 H1458.7 Q1462.7,289.1 1462.7,293.1 V330 Z" fill="#9ec3ef"/>
+<text x="1431.4" y="281.1" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.463</text>
+<path d="M1468.7,330 V296.3 Q1468.7,292.3 1472.7,292.3 H1527.3 Q1531.3,292.3 1531.3,296.3 V330 Z" fill="#2a78d6"/>
+<text x="1500.0" y="284.3" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.458</text>
+<text x="1465.7" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Bigram</text>
+<text x="1465.7" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >perplexity</text>
+<line x1="110" x2="1570" y1="330" y2="330" stroke="#898781" stroke-width="2"/>
+</svg>
