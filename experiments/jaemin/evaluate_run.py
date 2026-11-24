@@ -3,6 +3,8 @@
 A run folder holds per-line scores in CSV line order:
   val_scores.npy, test_scores.npy                    T1 (plcm_v8_validation.csv / plcm_v8_test.csv)
   val_layout_scores.npy, test_layout_scores.npy      T2 (layout/plcm_v8_layout_{validation,test}.csv), optional
+Scores may be probabilities (all in [0, 1]) or log-odds such as an NB log P(AI) - log P(human); F1, threshold and
+AUROC use them as given, and only the HMM step converts probabilities to log-odds.
 The threshold is the best AI-line F1 on T1 validation (197 quantile candidates) and is reused unchanged for T1 test
 and for T2. The same is done after HMM post-processing, whose temperature and threshold are also chosen on T1
 validation (transition probabilities counted on train labels). Results go to <run>/metrics.json.
@@ -23,7 +25,7 @@ def load(path, scores=None):
     for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
         y = np.array(json.loads(r["line_labels"]), float); a = {"kind": r["variant_type"], "model": r["generator_model_id"], "y": y}
         if scores is not None:
-            a["s"] = np.clip(scores[k:k + len(y)].astype(float), 1e-6, 1 - 1e-6); k += len(y)
+            a["s"] = scores[k:k + len(y)].astype(float); k += len(y)
         arts.append(a)
     if scores is not None:
         assert k == len(scores), f"{path}: {k} lines in CSV vs {len(scores)} scores"
@@ -56,7 +58,8 @@ A = c / c.sum(1, keepdims=True); prior = float(np.mean(np.concatenate([a["y"] fo
 
 
 def hmm(s, T):
-    e1 = np.exp(T * logit(s) - logit(prior)); e = np.stack([np.ones_like(s), e1], 1); e /= e.sum(1, keepdims=True)
+    z = logit(np.clip(s, 1e-6, 1 - 1e-6)) if IS_PROB else np.clip(s, -30, 30)
+    e1 = np.exp(T * z - logit(prior)); e = np.stack([np.ones_like(s), e1], 1); e /= e.sum(1, keepdims=True)
     n = len(s); f = np.zeros((n, 2)); b = np.ones((n, 2))
     f[0] = np.array([1 - pi1, pi1]) * e[0]; f[0] /= f[0].sum()
     for i in range(1, n):
@@ -107,6 +110,7 @@ def scores(name):
 
 val = load(os.path.join(data, "plcm_v8_validation.csv"), scores("val_scores.npy"))
 test = load(os.path.join(data, "plcm_v8_test.csv"), scores("test_scores.npy"))
+IS_PROB = all(0 <= a["s"].min() and a["s"].max() <= 1 for a in val + test)
 layout = {}
 for split in ("validation", "test"):
     sc = scores(f"{'val' if split == 'validation' else 'test'}_layout_scores.npy")
