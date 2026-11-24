@@ -106,8 +106,8 @@ def classical_chart(name, title, rows):
 
 
 def classical_bars():
-    classical_chart("classical_doc_bars", "Document-level", DOC)
-    classical_chart("classical_line_bars", "Line-level", LINE)
+    classical_chart("classical_doc_bars", "Step 1: Document-level", DOC)
+    classical_chart("classical_line_bars", "Step 2: Line-level", LINE)
 
 
 # ---------------------------------------------------------------- slide 8: step 3 (encoder) and step 4 (context)
