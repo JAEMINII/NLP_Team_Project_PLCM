@@ -116,7 +116,7 @@ CTX = [(["Best classical", "(TF-IDF + LR)"], 0.559, 0),
        (["± 1 line"], 0.797, 1),
        (["± 2 lines"], 0.822, 2),
        (["Whole", "article"], 0.863, 99)]
-CTX_LIGHT, EDGE, MODEL_C = "#9ec3ef", "#c9c7bf", "#7b68b5"
+CTX_LIGHT, EDGE, MODEL_C = "#9ec3ef", "#c9c7bf", "#2a8c82"
 
 
 def encoder_context_bars():
@@ -151,7 +151,7 @@ def encoder_context_bars():
                               (2, 4, "Step 4: wider context", CTX[4][1] - CTX[1][1])):
         y = Y(max(r[1] for r in CTX[a:z + 1])) - 62
         b.append(f'<path d="M{cx[a]:.1f},{y + 14:.1f} V{y:.1f} H{cx[z]:.1f} V{y + 14:.1f}" fill="none" stroke="{SEC}" stroke-width="2"/>')
-        b.append(text((cx[a] + cx[z]) / 2, y - 14, f'<tspan font-weight="bold">{label}</tspan>  <tspan fill="{MODEL_C}" font-weight="bold">+{gain:.3f}</tspan>', 24, INK, "middle"))
+        b.append(text((cx[a] + cx[z]) / 2, y - 14, f'<tspan font-weight="bold">{label}</tspan>  <tspan font-weight="bold">+{gain:.3f}</tspan>', 24, INK, "middle"))
     b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
     save("encoder_context_bars", b, w=Wc, h=Hc)
 
