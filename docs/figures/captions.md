@@ -20,6 +20,6 @@ Drawn by `make_results_figures.py`. All numbers are test-set results with thresh
 
 | Slide | File | Caption |
 |---|---|---|
-| 7 | `classical_doc_bars`, `classical_line_bars` | **Classical methods: document-level vs. line-level.** AUROC on validation (light) and test (dark) for the classical methods of each team member. The same features that separate human from AI-touched articles reach at most 0.730 AUROC when each line must be judged on its own. Dashed line: random (0.5). |
+| 7 | `classical_doc_bars`, `classical_line_bars` | **Classical methods: document-level vs. line-level.** AUROC on validation (light) and test (dark) for the classical methods of each team member. On our data both tasks are hard: the best method reaches 0.708 at document level (human vs. AI-touched article) and 0.730 at line level, far below the 0.9996 seen on LEDE. Different feature types (character n-grams, stylistic features, morpheme n-grams) all level off at 0.71–0.73. Dashed line: random (0.5). |
 | 7 (backup) | `classical_table` | Full table of the slide 7 methods with member, AUROC and AI-line F1 for validation and test. |
 | 8 | `context_hmm_bars` | **Pretrained encoder and context range.** AI-line F1 of KLUE-RoBERTa as the input grows from the target line alone to the whole article (dark), and after HMM smoothing that assumes AI lines come in runs (outlined). With smoothing every line model reaches about 0.83, so much of the gain from context is the same information: neighbouring lines tend to share a label. Gray: best classical method. |
