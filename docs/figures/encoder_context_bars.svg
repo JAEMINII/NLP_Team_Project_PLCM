@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<rect width="1600" height="600" fill="#ffffff"/>
+<rect x="1170" y="22" width="22" height="22" rx="3" fill="#2a78d6"/>
+<text x="1202.0" y="41.0" font-size="22" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >target line</text>
+<rect x="1360" y="22" width="22" height="22" rx="3" fill="#9ec3ef"/>
+<text x="1392.0" y="41.0" font-size="22" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >model input</text>
+<line x1="110" x2="1570" y1="470.0" y2="470.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="478.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.5</text>
+<line x1="110" x2="1570" y1="387.5" y2="387.5" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="395.5" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.6</text>
+<line x1="110" x2="1570" y1="305.0" y2="305.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="313.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.7</text>
+<line x1="110" x2="1570" y1="222.5" y2="222.5" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="230.5" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.8</text>
+<line x1="110" x2="1570" y1="140.0" y2="140.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="96.0" y="148.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.9</text>
+<text x="40.0" y="305.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 40 305.0)">AI-line F1 (test)</text>
+<path d="M191.0,470 V426.3 Q191.0,421.3 196.0,421.3 H316.0 Q321.0,421.3 321.0,426.3 V470 Z" fill="#b5b2a8"/>
+<text x="256.0" y="409.3" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.559</text>
+<rect x="168.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="188.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="208.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="228.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="248.0" y="494" width="16" height="16" rx="3" fill="#2a78d6"/>
+<rect x="268.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="288.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="308.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="328.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<text x="256.0" y="552.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Best classical</text>
+<text x="256.0" y="580.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >(TF-IDF + LR)</text>
+<path d="M483.0,470 V324.0 Q483.0,319.0 488.0,319.0 H608.0 Q613.0,319.0 613.0,324.0 V470 Z" fill="#2a78d6"/>
+<text x="548.0" y="307.0" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.683</text>
+<rect x="460.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="480.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="500.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="520.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="540.0" y="494" width="16" height="16" rx="3" fill="#2a78d6"/>
+<rect x="560.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="580.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="600.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="620.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<text x="548.0" y="552.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Target line</text>
+<text x="548.0" y="580.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >only</text>
+<path d="M775.0,470 V230.0 Q775.0,225.0 780.0,225.0 H900.0 Q905.0,225.0 905.0,230.0 V470 Z" fill="#2a78d6"/>
+<text x="840.0" y="213.0" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.797</text>
+<rect x="752.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="772.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="792.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="812.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="832.0" y="494" width="16" height="16" rx="3" fill="#2a78d6"/>
+<rect x="852.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="872.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="892.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="912.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<text x="840.0" y="552.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >± 1 line</text>
+<path d="M1067.0,470 V209.4 Q1067.0,204.4 1072.0,204.4 H1192.0 Q1197.0,204.4 1197.0,209.4 V470 Z" fill="#2a78d6"/>
+<text x="1132.0" y="192.4" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.822</text>
+<rect x="1044.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="1064.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="1084.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1104.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1124.0" y="494" width="16" height="16" rx="3" fill="#2a78d6"/>
+<rect x="1144.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1164.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1184.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<rect x="1204.0" y="494" width="16" height="16" rx="3" fill="#ffffff" stroke="#c9c7bf" stroke-width="1.5"/>
+<text x="1132.0" y="552.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >± 2 lines</text>
+<path d="M1359.0,470 V175.5 Q1359.0,170.5 1364.0,170.5 H1484.0 Q1489.0,170.5 1489.0,175.5 V470 Z" fill="#2a78d6"/>
+<text x="1424.0" y="158.5" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.863</text>
+<rect x="1336.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1356.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1376.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1396.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1416.0" y="494" width="16" height="16" rx="3" fill="#2a78d6"/>
+<rect x="1436.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1456.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1476.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<rect x="1496.0" y="494" width="16" height="16" rx="3" fill="#9ec3ef"/>
+<text x="1424.0" y="552.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Whole</text>
+<text x="1424.0" y="580.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >article</text>
+<path d="M256.0,271.0 V257.0 H548.0 V271.0" fill="none" stroke="#52514e" stroke-width="2"/>
+<text x="402.0" y="243.0" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" ><tspan font-weight="bold">Step 3: pretrained encoder</tspan>  <tspan fill="#2a78d6" font-weight="bold">+0.124</tspan></text>
+<path d="M548.0,122.5 V108.5 H1424.0 V122.5" fill="none" stroke="#52514e" stroke-width="2"/>
+<text x="986.0" y="94.5" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" ><tspan font-weight="bold">Step 4: wider context</tspan>  <tspan fill="#2a78d6" font-weight="bold">+0.180</tspan></text>
+<line x1="110" x2="1570" y1="470" y2="470" stroke="#898781" stroke-width="2"/>
+</svg>

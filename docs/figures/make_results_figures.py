@@ -109,48 +109,53 @@ def classical_bars():
     classical_chart("classical_line_bars", "Line-level", LINE)
 
 
-# ---------------------------------------------------------------- slide 8: encoders and context range
-# (label lines, test AI-line F1 raw, test F1 after HMM; None = not run). KLUE-RoBERTa runs, klue_roberta_analysis.md 6.4
-CTX = [(["Best classical", "(TF-IDF + LR)"], 0.559, None),
-       (["Line only", "(ctx0)"], 0.683, 0.832),
-       (["± 1 line", "(ctx1)"], 0.797, 0.833),
-       (["± 2 lines", "(ctx2)"], 0.822, 0.833),
-       (["Whole", "article"], 0.863, 0.864)]
-HMM_FILL = "#e6f0fb"
+# ---------------------------------------------------------------- slide 8: step 3 (encoder) and step 4 (context)
+# (label lines, test AI-line F1, lines visible on each side of the target; 99 = whole article). klue_roberta_analysis.md 6.4
+CTX = [(["Best classical", "(TF-IDF + LR)"], 0.559, 0),
+       (["Target line", "only"], 0.683, 0),
+       (["± 1 line"], 0.797, 1),
+       (["± 2 lines"], 0.822, 2),
+       (["Whole", "article"], 0.863, 99)]
+CTX_LIGHT, EDGE = "#9ec3ef", "#c9c7bf"
 
 
-def context_bars():
-    Wc, Hc = 1600, 525
-    L, R, T, B, lo, hi = 110, 1570, 80, 440, 0.5, 0.9
+def encoder_context_bars():
+    Wc, Hc = 1600, 600
+    L, R, T, B, lo, hi = 110, 1570, 140, 470, 0.5, 0.9
     Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
     b = []
-    lx = R - 430
-    b.append(f'<rect x="{lx}" y="22" width="22" height="22" rx="4" fill="{BLUE}"/>'); b.append(text(lx + 30, 41, "model", 22, SEC))
-    lx += 140
-    b.append(f'<rect x="{lx + 1}" y="23" width="20" height="20" rx="4" fill="{HMM_FILL}" stroke="{BLUE}" stroke-width="2"/>')
-    b.append(text(lx + 30, 41, "+ HMM smoothing", 22, SEC))
+    lx = R - 400  # legend for the input diagrams
+    b.append(f'<rect x="{lx}" y="22" width="22" height="22" rx="3" fill="{BLUE}"/>'); b.append(text(lx + 32, 41, "target line", 22, SEC))
+    lx += 190
+    b.append(f'<rect x="{lx}" y="22" width="22" height="22" rx="3" fill="{CTX_LIGHT}"/>'); b.append(text(lx + 32, 41, "model input", 22, SEC))
     for t in (0.5, 0.6, 0.7, 0.8, 0.9):
         b.append(f'<line x1="{L}" x2="{R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{GRID}" stroke-width="1.5"/>')
         b.append(text(L - 14, Y(t) + 8, f"{t:.1f}", 21, MUTED, "end"))
     b.append(text(40, (T + B) / 2, "AI-line F1 (test)", 22, SEC, "middle", extra=f'transform="rotate(-90 40 {(T + B) / 2:.1f})"'))
-    gw = (R - L) / len(CTX); bw = 92
-    for i, (lines, raw, hm) in enumerate(CTX):
-        cx = L + gw * (i + 0.5)
-        bars = [(raw, GRAY_BAR if i == 0 else BLUE, None, -bw / 2 if hm is None else -bw - 4)]
-        if hm is not None:
-            bars.append((hm, HMM_FILL, BLUE, 4))
-        for v, fill, stroke, dx in bars:
-            x, top = cx + dx, Y(v)
-            st = f' stroke="{stroke}" stroke-width="2"' if stroke else ""
-            b.append(f'<path d="M{x:.1f},{B} V{top + 5:.1f} Q{x:.1f},{top:.1f} {x + 5:.1f},{top:.1f} H{x + bw - 5:.1f} '
-                     f'Q{x + bw:.1f},{top:.1f} {x + bw:.1f},{top + 5:.1f} V{B} Z" fill="{fill}"{st}/>')
-            b.append(text(x + bw / 2, top - 10, f"{v:.3f}", 22, INK if stroke is None else BLUE, "middle", "bold"))
+    gw = (R - L) / len(CTX); bw = 130
+    cx = [L + gw * (i + 0.5) for i in range(len(CTX))]
+    for i, (lines, v, k) in enumerate(CTX):
+        x, top = cx[i] - bw / 2, Y(v)
+        b.append(f'<path d="M{x:.1f},{B} V{top + 5:.1f} Q{x:.1f},{top:.1f} {x + 5:.1f},{top:.1f} H{x + bw - 5:.1f} '
+                 f'Q{x + bw:.1f},{top:.1f} {x + bw:.1f},{top + 5:.1f} V{B} Z" fill="{GRAY_BAR if i == 0 else BLUE}"/>')
+        b.append(text(cx[i], top - 12, f"{v:.3f}", 24, INK, "middle", "bold"))
+        n, sq, gap = 9, 16, 4  # nine-line article, target in the middle
+        x0 = cx[i] - (n * (sq + gap) - gap) / 2
+        for j in range(n):
+            d = abs(j - n // 2)
+            fill, st = (BLUE, "") if d == 0 else ((CTX_LIGHT, "") if d <= k else ("#ffffff", f' stroke="{EDGE}" stroke-width="1.5"'))
+            b.append(f'<rect x="{x0 + j * (sq + gap):.1f}" y="{B + 24}" width="{sq}" height="{sq}" rx="3" fill="{fill}"{st}/>')
         for j, ln in enumerate(lines):
-            b.append(text(cx, B + 38 + j * 28, ln, 23, INK, "middle"))
+            b.append(text(cx[i], B + 82 + j * 28, ln, 23, INK, "middle"))
+    for a, z, label, gain in ((0, 1, "Step 3: pretrained encoder", CTX[1][1] - CTX[0][1]),
+                              (1, 4, "Step 4: wider context", CTX[4][1] - CTX[1][1])):
+        y = Y(max(r[1] for r in CTX[a:z + 1])) - 62
+        b.append(f'<path d="M{cx[a]:.1f},{y + 14:.1f} V{y:.1f} H{cx[z]:.1f} V{y + 14:.1f}" fill="none" stroke="{SEC}" stroke-width="2"/>')
+        b.append(text((cx[a] + cx[z]) / 2, y - 14, f'<tspan font-weight="bold">{label}</tspan>  <tspan fill="{BLUE}" font-weight="bold">+{gain:.3f}</tspan>', 24, INK, "middle"))
     b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
-    save("context_hmm_bars", b, w=Wc, h=Hc)
+    save("encoder_context_bars", b, w=Wc, h=Hc)
 
 
-for f in (classical_bars, classical_table, context_bars):
+for f in (classical_bars, classical_table, encoder_context_bars):
     f()
 print("ok")
