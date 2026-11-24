@@ -7,6 +7,8 @@ by several windows get the mean score. Lines identical to the original (unchange
 loss weight in training. Validation and test scores are saved in CSV line order.
 Optional --span_loss L adds L * (expected missed AI lines in the window)^2 / AI lines in window
 (penalises missing many lines of one AI span at once; off by default).
+Protocol.md round 2 options: --train_csv (train on D1 instead of plcm_v8_train.csv), --layout_dir (also score the
+T2 sets -> {val,test}_layout_scores.npy), --eval_only (load <out>/model_state.pt and only write the T2 scores).
 Usage: !python klue_roberta_article.py --seed 20261120 --out /content/drive/MyDrive/PLCM_runs/klue_article
 """
 import argparse, csv, json, os, random, subprocess, time
@@ -24,6 +26,9 @@ ap.add_argument("--batch", type=int, default=8)
 ap.add_argument("--maxlen", type=int, default=512)
 ap.add_argument("--line_max", type=int, default=128)
 ap.add_argument("--span_loss", type=float, default=0.0)
+ap.add_argument("--train_csv", default=None)
+ap.add_argument("--layout_dir", default=None)
+ap.add_argument("--eval_only", action="store_true")
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
 IDS = {"train": "161S2yEVWt9pDvX6v9fTbLBjhg_lyVXMl", "validation": "1RdhPHjXfBz6Vf9p1ibpWKcIPYLEnOcCa",
@@ -39,9 +44,9 @@ tok = AutoTokenizer.from_pretrained(args.model)
 CLS, SEP, PAD = tok.cls_token_id, tok.sep_token_id, tok.pad_token_id
 
 
-def load(s):
+def load(path):
     arts = []
-    for r in csv.DictReader(open(f"data/plcm_v8_{s}.csv", encoding="utf-8-sig", newline="")):
+    for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
         L = r["text"].split("\n"); y = json.loads(r["line_labels"]); U = set(json.loads(r["unchanged_ai_line_indices"]))
         ids = [t[:args.line_max] for t in tok(L, add_special_tokens=False)["input_ids"]]
         arts.append(dict(ids=ids, y=y, w=[0.0 if k in U else 1.0 for k in range(len(L))]))
@@ -61,7 +66,12 @@ def windows(a, ai):
         start = max(start + 1, start + len(lines) // 2)
 
 
-data = {s: load(s) for s in IDS}
+data = {s: load(f"data/plcm_v8_{s}.csv") for s in IDS}
+if args.train_csv:
+    data["train"] = load(args.train_csv)
+if args.layout_dir:
+    for s in ("validation", "test"):
+        data[f"{s}_layout"] = load(os.path.join(args.layout_dir, f"plcm_v8_layout_{s}.csv"))
 W = {s: [w for ai, a in enumerate(arts) for w in windows(a, ai)] for s, arts in data.items()}
 print({s: (len(data[s]), len(W[s])) for s in W}, vars(args), flush=True)
 
@@ -99,8 +109,10 @@ opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
 nb = (len(W["train"]) + args.batch - 1) // args.batch; steps = nb * args.epochs
 sch = get_linear_schedule_with_warmup(opt, int(0.06 * steps), steps)
 scaler = torch.amp.GradScaler("cuda")
-ckpt = os.path.join(args.out, "checkpoint.pt"); start_ep = 0
-if os.path.exists(ckpt):
+ckpt = os.path.join(args.out, "checkpoint.pt"); start_ep = args.epochs if args.eval_only else 0
+if args.eval_only:
+    model.load_state_dict(torch.load(os.path.join(args.out, "model_state.pt"), map_location=dev))
+elif os.path.exists(ckpt):
     st = torch.load(ckpt, map_location=dev, weights_only=False)
     model.load_state_dict(st["model"]); opt.load_state_dict(st["opt"]); sch.load_state_dict(st["sch"])
     scaler.load_state_dict(st["scaler"]); start_ep = st["epoch"] + 1; print(f"resumed after epoch {st['epoch']}", flush=True)
@@ -127,7 +139,8 @@ for ep in range(start_ep, args.epochs):
     torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sch": sch.state_dict(),
                 "scaler": scaler.state_dict(), "epoch": ep}, ckpt)
     print(f"saved checkpoint after epoch {ep}", flush=True)
-torch.save(model.state_dict(), os.path.join(args.out, "model_state.pt"))
+if not args.eval_only:
+    torch.save(model.state_dict(), os.path.join(args.out, "model_state.pt"))
 
 
 @torch.no_grad()
@@ -153,6 +166,12 @@ def f1_auc(y, s, th):
     return round(float(f1), 4), round(float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * (len(y) - n1))), 4)
 
 
+if args.layout_dir:
+    np.save(os.path.join(args.out, "val_layout_scores.npy"), predict("validation_layout"))
+    np.save(os.path.join(args.out, "test_layout_scores.npy"), predict("test_layout"))
+    print("saved T2 layout scores", flush=True)
+if args.eval_only:
+    raise SystemExit(0)
 yv = np.concatenate([np.array(a["y"], float) for a in data["validation"]]); sv = predict("validation")
 yt = np.concatenate([np.array(a["y"], float) for a in data["test"]]); st_ = predict("test")
 np.save(os.path.join(args.out, "val_scores.npy"), sv); np.save(os.path.join(args.out, "test_scores.npy"), st_)

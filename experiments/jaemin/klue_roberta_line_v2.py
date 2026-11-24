@@ -4,6 +4,11 @@ Same model and input as the first run (target line + "[prev] [SEP] [next]"), plu
 - saves validation AND test line scores (needed for post-processing chosen on validation),
 - saves the model and a per-epoch checkpoint to Google Drive, and resumes from the last finished epoch,
 - seed is a CLI argument (the first run used 20261119).
+Protocol.md round 2 options:
+- --context_side prev: context is only the preceding lines (GPT-Killer-style input: target + earlier text),
+- --train_csv: train on another CSV (D1 = train + layout-augmented articles) instead of plcm_v8_train.csv,
+- --layout_dir: also score the T2 sets (plcm_v8_layout_{validation,test}.csv) -> {val,test}_layout_scores.npy,
+- --eval_only: load <out>/model and only write the T2 scores (re-evaluating an already trained run).
 Usage (Colab):  !python klue_roberta_line_v2.py --seed 20261120 --out /content/drive/MyDrive/PLCM_runs/klue_line_ctx1
 """
 import argparse, csv, json, os, random, subprocess, time
@@ -20,6 +25,10 @@ ap.add_argument("--lr", type=float, default=2e-5)
 ap.add_argument("--batch", type=int, default=32)
 ap.add_argument("--maxlen", type=int, default=192)
 ap.add_argument("--context", type=int, default=1, help="lines of context on each side (0 = target line only)")
+ap.add_argument("--context_side", choices=["both", "prev"], default="both")
+ap.add_argument("--train_csv", default=None)
+ap.add_argument("--layout_dir", default=None)
+ap.add_argument("--eval_only", action="store_true")
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
 IDS = {"train": "161S2yEVWt9pDvX6v9fTbLBjhg_lyVXMl", "validation": "1RdhPHjXfBz6Vf9p1ibpWKcIPYLEnOcCa",
@@ -33,9 +42,9 @@ for s, i in IDS.items():
         subprocess.run(["curl", "-sL", f"https://drive.usercontent.google.com/download?id={i}&export=download&confirm=t", "-o", p], check=True)
 
 
-def load(s):
+def load(path):
     arts = []
-    for r in csv.DictReader(open(f"data/plcm_v8_{s}.csv", encoding="utf-8-sig", newline="")):
+    for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
         arts.append(dict(lines=r["text"].split("\n"), labels=json.loads(r["line_labels"]),
                          unchanged=set(json.loads(r["unchanged_ai_line_indices"]))))
     return arts
@@ -48,16 +57,23 @@ def examples(arts, drop_unchanged):
         for k, (l, y) in enumerate(zip(L, a["labels"])):
             if drop_unchanged and k in a["unchanged"]:
                 continue
-            ctx = " ".join(L[max(0, k - c):k]) + " [SEP] " + " ".join(L[k + 1:k + 1 + c]) if c else ""
+            prev = " ".join(L[max(0, k - c):k])
+            ctx = (prev if args.context_side == "prev" else prev + " [SEP] " + " ".join(L[k + 1:k + 1 + c])) if c else ""
             ex.append((l, ctx, y))
     return ex
 
 
-data = {s: load(s) for s in IDS}
+data = {s: load(f"data/plcm_v8_{s}.csv") for s in IDS}
+if args.train_csv:
+    data["train"] = load(args.train_csv)
+if args.layout_dir:
+    for s in ("validation", "test"):
+        data[f"{s}_layout"] = load(os.path.join(args.layout_dir, f"plcm_v8_layout_{s}.csv"))
 print({s: len(a) for s, a in data.items()}, vars(args), flush=True)
-tok = AutoTokenizer.from_pretrained(args.model)
+saved = os.path.join(args.out, "model")
+tok = AutoTokenizer.from_pretrained(saved if args.eval_only else args.model)
 dev = "cuda"
-model = AutoModelForSequenceClassification.from_pretrained(args.model, num_labels=2).to(dev)
+model = AutoModelForSequenceClassification.from_pretrained(saved if args.eval_only else args.model, num_labels=2).to(dev)
 
 
 def collate(b):
@@ -78,8 +94,8 @@ steps = len(dl) * args.epochs
 sch = get_linear_schedule_with_warmup(opt, int(0.06 * steps), steps)
 scaler = torch.amp.GradScaler("cuda")
 ckpt = os.path.join(args.out, "checkpoint.pt")
-start_ep = 0
-if os.path.exists(ckpt):
+start_ep = args.epochs if args.eval_only else 0
+if not args.eval_only and os.path.exists(ckpt):
     st = torch.load(ckpt, map_location=dev, weights_only=False)
     model.load_state_dict(st["model"]); opt.load_state_dict(st["opt"]); sch.load_state_dict(st["sch"])
     scaler.load_state_dict(st["scaler"]); start_ep = st["epoch"] + 1
@@ -99,7 +115,8 @@ for ep in range(start_ep, args.epochs):
     torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sch": sch.state_dict(),
                 "scaler": scaler.state_dict(), "epoch": ep}, ckpt)
     print(f"saved checkpoint after epoch {ep}", flush=True)
-model.save_pretrained(os.path.join(args.out, "model")); tok.save_pretrained(os.path.join(args.out, "model"))
+if not args.eval_only:
+    model.save_pretrained(saved); tok.save_pretrained(saved)
 
 
 @torch.no_grad()
@@ -118,6 +135,12 @@ def f1_auc(y, s, th):
     return round(float(f1), 4), round(float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * (len(y) - n1))), 4)
 
 
+if args.layout_dir:
+    np.save(os.path.join(args.out, "val_layout_scores.npy"), predict(data["validation_layout"]))
+    np.save(os.path.join(args.out, "test_layout_scores.npy"), predict(data["test_layout"]))
+    print("saved T2 layout scores", flush=True)
+if args.eval_only:
+    raise SystemExit(0)
 yv = np.array([y for a in data["validation"] for y in a["labels"]], float); sv = predict(data["validation"])
 yt = np.array([y for a in data["test"] for y in a["labels"]], float); st_ = predict(data["test"])
 np.save(os.path.join(args.out, "val_scores.npy"), sv); np.save(os.path.join(args.out, "test_scores.npy"), st_)
