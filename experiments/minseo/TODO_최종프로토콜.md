@@ -89,16 +89,16 @@
 
 ## 5. 진행 순서 (발표 11/30 기준)
 
-| 순서 | 할 일 | 환경 | 시간 |
-|---|---|---|---|
-| 1 | 재민 님께 남은 확인 사항 묻기 (D1·T2 파일 확인, `eval_protocol.py` 작성 완료) | | |
-| 2 | KoELECTRA 학습·평가 코드를 프로토콜 형식에 맞추기 | 로컬 | |
-| 3 | KoELECTRA 4칸 × 시드 1개 먼저 실행, 결과 확인 | Colab | 약 1시간 |
-| 4 | Kanana 판정기 코드 작성, 작은 데이터로 동작 확인 | Kaggle | |
-| 5 | Kanana 줄 하나만 × D0·D1 실행 | Kaggle | 각 수 시간 |
-| 6 | KoELECTRA 시드 2개 추가 | Colab | 약 2시간 |
-| 7 | Kanana 기사 전체 × D0·D1 (시간 되면) | Kaggle | |
-| 8 | 결과표 정리, README에 3차 기록, `Experiments.md` 민서 부분 갱신 | | |
+| 순서 | 할 일 | 환경 | 시간 | 상태 (11/25) |
+|---|---|---|---|---|
+| 1 | 재민 님께 남은 확인 사항 묻기 (D1·T2 파일 확인, `eval_protocol.py` 작성 완료) | | | 완료 |
+| 2 | KoELECTRA 학습·평가 코드를 프로토콜 형식에 맞추기 | 로컬 | | 완료 (`08_final_protocol.py`) |
+| 3 | KoELECTRA 4칸 × 시드 1개 먼저 실행, 결과 확인 | Colab | 약 1시간 | 완료 |
+| 4 | Kanana 판정기 코드 작성, 작은 데이터로 동작 확인 | Kaggle | | 완료 |
+| 5 | Kanana 줄 하나만 × D0·D1 실행 | Kaggle | 각 수 시간 | 완료 |
+| 6 | KoELECTRA 시드 2개 추가 | Colab | 약 2시간 | 미실행 (GPU 사용량 제한) |
+| 7 | Kanana 기사 전체 × D0·D1 (시간 되면) | Kaggle | | 완료 (Colab) |
+| 8 | 결과표 정리, README에 3차 기록, `Experiments.md` 민서 부분 갱신 | | | 결과표·기록 완료 (`최종 실험 결과.md`), `Experiments.md` 요청 남음 |
 
 ## 6. 하지 않는 것
 
@@ -113,6 +113,6 @@
 - [x] D1, T2 파일의 Drive 경로와 컬럼 구성 (1장에 정리)
 - [x] 최종 확정하면서 `Protocol.md`에서 바뀐 부분: 없음
 - [x] 공통 평가 스크립트: 재민 님 것이 아직 없어서 `eval_protocol.py`를 직접 만듦. 재민 님 스크립트가 나오면 결과를 맞춰 볼 것
-- [ ] KoELECTRA를 재민 님 스크립트로 돌릴지, 내 스크립트를 맞출지
-- [ ] Kanana-2 1.3B의 정확한 Hugging Face 모델 이름과 사용 동의(로그인) 필요 여부
-- [ ] Kanana 시드를 1개로 해도 되는지
+- [x] KoELECTRA를 재민 님 스크립트로 돌릴지, 내 스크립트를 맞출지: 재민 님 스크립트가 D1·T2를 지원하지 않아 같은 구조로 `08_final_protocol.py`를 새로 만듦
+- [x] Kanana-2 1.3B의 정확한 Hugging Face 모델 이름과 사용 동의(로그인) 필요 여부: `kakaocorp/kanana-2-1.3b-base`, 로그인 불필요, `trust_remote_code`와 transformers 4.57 필요
+- [x] Kanana 시드를 1개로 해도 되는지: 시드 1개로 진행, 결과표에 밝힘

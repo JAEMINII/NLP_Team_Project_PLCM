@@ -1,0 +1,188 @@
+{
+ "run": "kanana-2-1.3b_article_D0_s1",
+ "threshold": 0.408354,
+ "threshold_rule": "best AI-line F1 among 197 quantiles of the T1 validation scores",
+ "T1_validation": {
+  "f1": 0.7905,
+  "precision": 0.7971,
+  "recall": 0.7841,
+  "auroc": 0.9265,
+  "lines": 23000
+ },
+ "T1_test": {
+  "threshold": 0.408354,
+  "overall": {
+   "f1": 0.7998,
+   "precision": 0.8006,
+   "recall": 0.799,
+   "auroc": 0.933,
+   "lines": 23028
+  },
+  "human_fp_rate": 0.081,
+  "by_kind": {
+   "end": {
+    "f1": 0.5798,
+    "precision": 0.6244,
+    "recall": 0.5411,
+    "auroc": 0.8518,
+    "lines": 4665
+   },
+   "front": {
+    "f1": 0.7056,
+    "precision": 0.6369,
+    "recall": 0.7911,
+    "auroc": 0.9285,
+    "lines": 4634
+   },
+   "full": {
+    "f1": 0.9461,
+    "precision": 1.0,
+    "recall": 0.8977,
+    "auroc": null,
+    "lines": 4564
+   },
+   "human": {
+    "f1": null,
+    "precision": 0.0,
+    "recall": null,
+    "auroc": null,
+    "lines": 4591
+   },
+   "middle": {
+    "f1": 0.5698,
+    "precision": 0.5753,
+    "recall": 0.5644,
+    "auroc": 0.8375,
+    "lines": 4574
+   }
+  },
+  "by_model": {
+   "claude-opus-5-5": {
+    "f1": 0.8604,
+    "precision": 0.8584,
+    "recall": 0.8624,
+    "auroc": 0.9619,
+    "lines": 1138
+   },
+   "claude-sonnet-5-5": {
+    "f1": 0.8169,
+    "precision": 0.8227,
+    "recall": 0.8111,
+    "auroc": 0.9288,
+    "lines": 4630
+   },
+   "gemini-4-argon-medium": {
+    "f1": 0.8046,
+    "precision": 0.8438,
+    "recall": 0.7689,
+    "auroc": 0.9333,
+    "lines": 2249
+   },
+   "gpt-6-astra": {
+    "f1": 0.8649,
+    "precision": 0.8927,
+    "recall": 0.8387,
+    "auroc": 0.9465,
+    "lines": 1109
+   },
+   "gpt-6-luna": {
+    "f1": 0.84,
+    "precision": 0.84,
+    "recall": 0.84,
+    "auroc": 0.9443,
+    "lines": 4580
+   },
+   "gpt-6-sol": {
+    "f1": 0.7906,
+    "precision": 0.8528,
+    "recall": 0.7368,
+    "auroc": 0.9133,
+    "lines": 4731
+   }
+  },
+  "diagnostics": {
+   "adj_human_fp_rate": 0.1675,
+   "far_human_fp_rate": 0.0875,
+   "ai_edge_recall": 0.5758,
+   "ai_inner_recall": 0.6773
+  }
+ },
+ "T2_validation": {
+  "contig3": {
+   "f1": 0.5417,
+   "precision": 0.5348,
+   "recall": 0.5488,
+   "auroc": 0.8206,
+   "lines": 3449,
+   "ai_lines": 687,
+   "adj_human_fp_rate": 0.1725
+  },
+  "scatter3": {
+   "f1": 0.4006,
+   "precision": 0.4332,
+   "recall": 0.3726,
+   "auroc": 0.7311,
+   "lines": 3449,
+   "ai_lines": 687,
+   "adj_human_fp_rate": 0.1543
+  },
+  "single1": {
+   "f1": 0.2979,
+   "precision": 0.2382,
+   "recall": 0.3974,
+   "auroc": 0.7652,
+   "lines": 3449,
+   "ai_lines": 229,
+   "adj_human_fp_rate": 0.1376
+  },
+  "contig5": {
+   "f1": 0.6479,
+   "precision": 0.6522,
+   "recall": 0.6437,
+   "auroc": 0.8181,
+   "lines": 3449,
+   "ai_lines": 1145,
+   "adj_human_fp_rate": 0.2424
+  },
+  "contig3_minus_scatter3_f1": 0.1411
+ },
+ "T2_test": {
+  "contig3": {
+   "f1": 0.5277,
+   "precision": 0.5139,
+   "recall": 0.5424,
+   "auroc": 0.8247,
+   "lines": 3478,
+   "ai_lines": 684,
+   "adj_human_fp_rate": 0.1667
+  },
+  "scatter3": {
+   "f1": 0.376,
+   "precision": 0.3921,
+   "recall": 0.3611,
+   "auroc": 0.7013,
+   "lines": 3478,
+   "ai_lines": 684,
+   "adj_human_fp_rate": 0.1557
+  },
+  "single1": {
+   "f1": 0.296,
+   "precision": 0.2295,
+   "recall": 0.4167,
+   "auroc": 0.7892,
+   "lines": 3478,
+   "ai_lines": 228,
+   "adj_human_fp_rate": 0.1294
+  },
+  "contig5": {
+   "f1": 0.6148,
+   "precision": 0.6352,
+   "recall": 0.5956,
+   "auroc": 0.8062,
+   "lines": 3478,
+   "ai_lines": 1140,
+   "adj_human_fp_rate": 0.2171
+  },
+  "contig3_minus_scatter3_f1": 0.1517
+ }
+}
