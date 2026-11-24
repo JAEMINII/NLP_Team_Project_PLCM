@@ -2,6 +2,7 @@
 Usage: python make_results_figures.py
 """
 import os
+from decimal import Decimal, ROUND_HALF_UP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1600, 900
@@ -156,6 +157,93 @@ def encoder_context_bars():
     save("encoder_context_bars", b, w=Wc, h=Hc)
 
 
-for f in (classical_bars, classical_table, encoder_context_bars):
+# ---------------------------------------------------------------- slide 9: problem analysis and step 5 (layout test)
+HMM_LIGHT, AI_C = "#d5ebe8", BLUE
+
+
+def vbar(x, top, bw, base, fill, stroke=None):
+    st = f' stroke="{stroke}" stroke-width="2"' if stroke else ""
+    return (f'<path d="M{x:.1f},{base} V{top + 5:.1f} Q{x:.1f},{top:.1f} {x + 5:.1f},{top:.1f} H{x + bw - 5:.1f} '
+            f'Q{x + bw:.1f},{top:.1f} {x + bw:.1f},{top + 5:.1f} V{base} Z" fill="{fill}"{st}/>')
+
+
+def axes(b, L, R, T, B, ticks, Y, label):
+    for t in ticks:
+        b.append(f'<line x1="{L}" x2="{R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{GRID}" stroke-width="1.5"/>')
+        b.append(text(L - 14, Y(t) + 8, f"{t:.1f}", 21, MUTED, "end"))
+    b.append(text(34, (T + B) / 2, label, 22, SEC, "middle", extra=f'transform="rotate(-90 34 {(T + B) / 2:.1f})"'))
+
+
+# (label lines, test AI-line F1, outlined = HMM). klue_roberta_analysis.md 6.4
+HINT = [(["Target line", "only"], 0.683, False), (["Target line", "+ HMM"], 0.832, True),
+        (["± 1 line"], 0.797, False), (["± 2 lines"], 0.822, False), (["Whole", "article"], 0.863, False)]
+
+
+def hmm_hint_bars():
+    """No context + a 'AI lines come in a row' rule (HMM) is as good as reading neighbouring lines."""
+    Wc, Hc = 1000, 560
+    L, R, T, B, lo, hi = 100, 980, 70, 430, 0.5, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    axes(b, L, R, T, B, (0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    gw = (R - L) / len(HINT); bw = 104
+    for i, (lines, v, hm) in enumerate(HINT):
+        cx = L + gw * (i + 0.5)
+        b.append(vbar(cx - bw / 2, Y(v), bw, B, HMM_LIGHT if hm else MODEL_C, MODEL_C if hm else None))
+        b.append(text(cx, Y(v) - 12, f"{v:.3f}", 24, INK, "middle", "bold"))
+        for j, ln in enumerate(lines):
+            b.append(text(cx, B + 38 + j * 28, ln, 22, INK, "middle"))
+    b.append(f'<line x1="{L + gw * 2:.1f}" x2="{L + gw * 2:.1f}" y1="{T - 20}" y2="{B + 90}" stroke="{EDGE}" stroke-width="1.5"/>')
+    b.append(text(L + gw, 40, "no context", 22, SEC, "middle"))
+    b.append(text(L + gw * 3.5, 40, "with context", 22, SEC, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("hmm_hint_bars", b, w=Wc, h=Hc)
+
+
+# (label lines, contiguous F1, scattered F1). runs/scatter_test/summary.json, 237 test articles x 2 layouts
+# drop = f1_drop_scatter_vs_contig as stored (4 decimals), shown rounded half up
+LAYOUT = [(["Target line", "only"], 0.6240, 0.6146, "0.0094"), (["± 1 line"], 0.6691, 0.3796, "0.2895"),
+          (["± 2 lines"], 0.6121, 0.3112, "0.3009"), (["Whole", "article"], 0.6244, 0.3645, "0.2599"),
+          (["Target line", "+ HMM"], 0.6201, 0.3567, "0.2634")]
+SCAT_C = "#a9d6cf"
+
+
+def layout_row(b, x0, y, ai, sq=18, gap=5):
+    for j in range(9):
+        on = j in ai
+        b.append(f'<rect x="{x0 + j * (sq + gap):.1f}" y="{y}" width="{sq}" height="{sq}" rx="3" fill="{AI_C if on else "#ffffff"}"'
+                 + ("" if on else f' stroke="{EDGE}" stroke-width="1.5"') + "/>")
+
+
+def layout_test_bars():
+    Wc, Hc = 1600, 545
+    L, R, T, B, lo, hi = 100, 1570, 110, 440, 0.2, 0.8
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    # legend: bar colour + the layout it stands for (blue = AI-rewritten line)
+    lx = L + 10
+    for c, name, ai in ((MODEL_C, "contiguous", (3, 4, 5)), (SCAT_C, "scattered", (1, 4, 7))):
+        b.append(f'<rect x="{lx}" y="30" width="24" height="24" rx="4" fill="{c}"/>')
+        b.append(text(lx + 34, 50, name, 23, INK))
+        layout_row(b, lx + 165, 33, ai)
+        lx += 560
+    b.append(f'<rect x="{R - 225}" y="33" width="18" height="18" rx="3" fill="{AI_C}"/>')
+    b.append(text(R - 198, 50, "AI-rewritten line", 21, SEC))
+    axes(b, L, R, T, B, (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8), Y, "AI-line F1")
+    gw = (R - L) / len(LAYOUT); bw = 96
+    for i, (lines, c3, s3, drop) in enumerate(LAYOUT):
+        cx = L + gw * (i + 0.5)
+        for v, c, dx in ((c3, MODEL_C, -bw - 4), (s3, SCAT_C, 4)):
+            b.append(vbar(cx + dx, Y(v), bw, B, c))
+            b.append(text(cx + dx + bw / 2, Y(v) - 10, str(Decimal(str(v)).quantize(Decimal("0.001"), ROUND_HALF_UP)), 21, INK, "middle"))
+        b.append(text(cx, Y(max(c3, s3)) - 50, "−" + str(Decimal(drop).quantize(Decimal("0.001"), ROUND_HALF_UP)), 26, INK, "middle", "bold"))
+        for j, ln in enumerate(lines):
+            b.append(text(cx, B + 38 + j * 28, ln, 22, INK, "middle"))
+    b.append(f'<line x1="{L + gw * 4:.1f}" x2="{L + gw * 4:.1f}" y1="{T - 10}" y2="{B + 90}" stroke="{EDGE}" stroke-width="1.5" stroke-dasharray="6 6"/>')
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("layout_test_bars", b, w=Wc, h=Hc)
+
+
+for f in (classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars):
     f()
 print("ok")
