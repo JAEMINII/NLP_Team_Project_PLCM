@@ -20,7 +20,8 @@
 <text x="40.0" y="200.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 40 200.0)">AUROC</text>
 <path d="M158.7,330 V149.4 Q158.7,145.4 162.7,145.4 H224.7 Q228.7,145.4 228.7,149.4 V330 Z" fill="#9ec3ef"/>
 <text x="193.7" y="137.4" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.684</text>
-<text x="269.7" y="320.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >n/a</text>
+<path d="M234.7,330 V133.8 Q234.7,129.8 238.7,129.8 H300.7 Q304.7,129.8 304.7,133.8 V330 Z" fill="#2a78d6"/>
+<text x="269.7" y="121.8" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.708</text>
 <text x="231.7" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram</text>
 <text x="231.7" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >+ IG + NB</text>
 <path d="M402.0,330 V173.5 Q402.0,169.5 406.0,169.5 H468.0 Q472.0,169.5 472.0,173.5 V330 Z" fill="#9ec3ef"/>
@@ -31,7 +32,8 @@
 <text x="475.0" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >+ LR</text>
 <path d="M645.3,330 V204.7 Q645.3,200.7 649.3,200.7 H711.3 Q715.3,200.7 715.3,204.7 V330 Z" fill="#9ec3ef"/>
 <text x="680.3" y="192.7" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.599</text>
-<text x="756.3" y="320.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >n/a</text>
+<path d="M721.3,330 V203.4 Q721.3,199.4 725.3,199.4 H787.3 Q791.3,199.4 791.3,203.4 V330 Z" fill="#2a78d6"/>
+<text x="756.3" y="191.4" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.601</text>
 <text x="718.3" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram</text>
 <text x="718.3" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >BOW + NB</text>
 <path d="M888.7,330 V237.1 Q888.7,233.1 892.7,233.1 H954.7 Q958.7,233.1 958.7,237.1 V330 Z" fill="#9ec3ef"/>

@@ -18,23 +18,24 @@
 <line x1="110" x2="1570" y1="265.0" y2="265.0" stroke="#52514e" stroke-width="2" stroke-dasharray="7 6"/>
 <text x="1570.0" y="257.0" font-size="19" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >random</text>
 <text x="40.0" y="200.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 40 200.0)">AUROC</text>
-<path d="M148.7,330 V115.6 Q148.7,111.6 152.7,111.6 H207.3 Q211.3,111.6 211.3,115.6 V330 Z" fill="#9ec3ef"/>
-<text x="180.0" y="103.6" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.736</text>
-<text x="248.6" y="320.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >n/a</text>
+<path d="M148.7,330 V124.1 Q148.7,120.1 152.7,120.1 H207.3 Q211.3,120.1 211.3,124.1 V330 Z" fill="#9ec3ef"/>
+<text x="180.0" y="112.1" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.723</text>
+<path d="M217.3,330 V119.5 Q217.3,115.5 221.3,115.5 H275.9 Q279.9,115.5 279.9,119.5 V330 Z" fill="#2a78d6"/>
+<text x="248.6" y="107.5" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.730</text>
 <text x="214.3" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram</text>
-<text x="214.3" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >+ IG + NB</text>
-<path d="M357.3,330 V124.1 Q357.3,120.1 361.3,120.1 H415.9 Q419.9,120.1 419.9,124.1 V330 Z" fill="#9ec3ef"/>
-<text x="388.6" y="112.1" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.723</text>
-<path d="M425.9,330 V119.5 Q425.9,115.5 429.9,115.5 H484.4 Q488.4,115.5 488.4,119.5 V330 Z" fill="#2a78d6"/>
-<text x="457.1" y="107.5" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.730</text>
-<text x="422.9" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram</text>
-<text x="422.9" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >TF-IDF + LR</text>
-<path d="M565.9,330 V152.0 Q565.9,148.0 569.9,148.0 H624.4 Q628.4,148.0 628.4,152.0 V330 Z" fill="#9ec3ef"/>
-<text x="597.1" y="140.0" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.680</text>
-<path d="M634.4,330 V124.7 Q634.4,120.7 638.4,120.7 H693.0 Q697.0,120.7 697.0,124.7 V330 Z" fill="#2a78d6"/>
-<text x="665.7" y="112.7" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.722</text>
-<text x="631.4" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Stylistic</text>
-<text x="631.4" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >features + LR</text>
+<text x="214.3" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >TF-IDF + LR</text>
+<path d="M357.3,330 V152.0 Q357.3,148.0 361.3,148.0 H415.9 Q419.9,148.0 419.9,152.0 V330 Z" fill="#9ec3ef"/>
+<text x="388.6" y="140.0" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.680</text>
+<path d="M425.9,330 V124.7 Q425.9,120.7 429.9,120.7 H484.4 Q488.4,120.7 488.4,124.7 V330 Z" fill="#2a78d6"/>
+<text x="457.1" y="112.7" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.722</text>
+<text x="422.9" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Stylistic</text>
+<text x="422.9" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >features + LR</text>
+<path d="M565.9,330 V128.6 Q565.9,124.6 569.9,124.6 H624.4 Q628.4,124.6 628.4,128.6 V330 Z" fill="#9ec3ef"/>
+<text x="597.1" y="116.6" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.716</text>
+<path d="M634.4,330 V130.6 Q634.4,126.6 638.4,126.6 H693.0 Q697.0,126.6 697.0,130.6 V330 Z" fill="#2a78d6"/>
+<text x="665.7" y="118.6" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.713</text>
+<text x="631.4" y="364.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram</text>
+<text x="631.4" y="390.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >+ IG + NB</text>
 <path d="M774.4,330 V135.1 Q774.4,131.1 778.4,131.1 H833.0 Q837.0,131.1 837.0,135.1 V330 Z" fill="#9ec3ef"/>
 <text x="805.7" y="123.1" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.706</text>
 <path d="M843.0,330 V133.2 Q843.0,129.2 847.0,129.2 H901.6 Q905.6,129.2 905.6,133.2 V330 Z" fill="#2a78d6"/>

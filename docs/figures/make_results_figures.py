@@ -27,15 +27,15 @@ def save(name, body, w=W, h=H):
 
 # ---------------------------------------------------------------- slide 7: classical methods
 # (label lines for the chart, method, member, AUROC val, AUROC test, F1 val, F1 test, note)
-DOC = [(["Char n-gram", "+ IG + NB"], "Char n-gram + IG + NB", "Seongmin", 0.684, None, None, None),
+DOC = [(["Char n-gram", "+ IG + NB"], "Char n-gram + IG + NB", "Seongmin", 0.684, 0.708, None, None),
        (["Morpheme n-gram", "+ LR"], "Morpheme n-gram + LR", "Seyong", 0.647, 0.647, None, None),
-       (["Char n-gram", "BOW + NB"], "Char n-gram BOW + NB", "Seongmin", 0.599, None, None, None),
+       (["Char n-gram", "BOW + NB"], "Char n-gram BOW + NB", "Seongmin", 0.599, 0.601, None, None),
        (["Word unigram", "+ NB"], "Word unigram + NB", "Seyong", 0.549, 0.537, None, None),
        (["Embeddings", "+ k-NN"], "Embeddings (fastText) + k-NN", "Seyong", 0.528, 0.512, None, None),
        (["Bigram", "perplexity"], "Bigram perplexity", "Seyong", 0.478, 0.432, None, None)]
-LINE = [(["Char n-gram", "+ IG + NB"], "Char n-gram + IG + NB", "Seongmin", 0.736, None, 0.555, None),
-        (["Char n-gram", "TF-IDF + LR"], "Char n-gram TF-IDF + LR", "Jaemin", 0.723, 0.730, 0.556, 0.559),
+LINE = [(["Char n-gram", "TF-IDF + LR"], "Char n-gram TF-IDF + LR", "Jaemin", 0.723, 0.730, 0.556, 0.559),
         (["Stylistic", "features + LR"], "Stylistic features + LR", "Minseo", 0.680, 0.722, 0.527, 0.551),
+        (["Char n-gram", "+ IG + NB"], "Char n-gram + IG + NB", "Seongmin", 0.716, 0.713, 0.553, 0.551),
         (["Morpheme", "n-gram + LR"], "Morpheme n-gram + LR", "Seyong", 0.706, 0.709, 0.544, 0.543),
         (["n-gram LM", "log-ratio"], "n-gram LM log-ratio", "Minseo", 0.663, 0.654, 0.514, 0.506),
         (["KoGPT2", "perplexity"], "KoGPT2 perplexity", "Minseo", 0.548, 0.587, 0.480, 0.481),

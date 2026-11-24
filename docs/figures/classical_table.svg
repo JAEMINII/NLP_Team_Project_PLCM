@@ -13,19 +13,19 @@
 <text x="220.0" y="150.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram + IG + NB</text>
 <text x="760.0" y="150.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Seongmin</text>
 <text x="1060.0" y="150.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.684</text>
-<text x="1235.0" y="150.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
+<text x="1235.0" y="150.0" font-size="25" fill="#2a78d6" text-anchor="end" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.708</text>
 <text x="1385.0" y="150.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
 <text x="1550.0" y="150.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
 <text x="220.0" y="200.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Morpheme n-gram + LR</text>
 <text x="760.0" y="200.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Seyong</text>
 <text x="1060.0" y="200.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.647</text>
-<text x="1235.0" y="200.0" font-size="25" fill="#2a78d6" text-anchor="end" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.647</text>
+<text x="1235.0" y="200.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.647</text>
 <text x="1385.0" y="200.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
 <text x="1550.0" y="200.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
 <text x="220.0" y="250.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram BOW + NB</text>
 <text x="760.0" y="250.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Seongmin</text>
 <text x="1060.0" y="250.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.599</text>
-<text x="1235.0" y="250.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
+<text x="1235.0" y="250.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.601</text>
 <text x="1385.0" y="250.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
 <text x="1550.0" y="250.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
 <text x="220.0" y="300.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Word unigram + NB</text>
@@ -48,23 +48,23 @@
 <text x="1550.0" y="400.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
 <line x1="40" x2="1560" y1="418" y2="418" stroke="#e1e0d9" stroke-width="1.5"/>
 <text x="50.0" y="458.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Line</text>
-<text x="220.0" y="458.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram + IG + NB</text>
-<text x="760.0" y="458.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Seongmin</text>
-<text x="1060.0" y="458.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.736</text>
-<text x="1235.0" y="458.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
-<text x="1385.0" y="458.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.555</text>
-<text x="1550.0" y="458.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >—</text>
-<text x="220.0" y="508.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram TF-IDF + LR</text>
-<text x="760.0" y="508.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Jaemin</text>
-<text x="1060.0" y="508.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.723</text>
-<text x="1235.0" y="508.0" font-size="25" fill="#2a78d6" text-anchor="end" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.730</text>
-<text x="1385.0" y="508.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.556</text>
-<text x="1550.0" y="508.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.559</text>
-<text x="220.0" y="558.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Stylistic features + LR</text>
-<text x="760.0" y="558.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Minseo</text>
-<text x="1060.0" y="558.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.680</text>
-<text x="1235.0" y="558.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.722</text>
-<text x="1385.0" y="558.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.527</text>
+<text x="220.0" y="458.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram TF-IDF + LR</text>
+<text x="760.0" y="458.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Jaemin</text>
+<text x="1060.0" y="458.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.723</text>
+<text x="1235.0" y="458.0" font-size="25" fill="#2a78d6" text-anchor="end" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.730</text>
+<text x="1385.0" y="458.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.556</text>
+<text x="1550.0" y="458.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.559</text>
+<text x="220.0" y="508.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Stylistic features + LR</text>
+<text x="760.0" y="508.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Minseo</text>
+<text x="1060.0" y="508.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.680</text>
+<text x="1235.0" y="508.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.722</text>
+<text x="1385.0" y="508.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.527</text>
+<text x="1550.0" y="508.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.551</text>
+<text x="220.0" y="558.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Char n-gram + IG + NB</text>
+<text x="760.0" y="558.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Seongmin</text>
+<text x="1060.0" y="558.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.716</text>
+<text x="1235.0" y="558.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.713</text>
+<text x="1385.0" y="558.0" font-size="25" fill="#52514e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.553</text>
 <text x="1550.0" y="558.0" font-size="25" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.551</text>
 <text x="220.0" y="608.0" font-size="25" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Morpheme n-gram + LR</text>
 <text x="760.0" y="608.0" font-size="25" fill="#52514e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Seyong</text>
