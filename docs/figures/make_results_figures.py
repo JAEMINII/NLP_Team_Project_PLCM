@@ -274,18 +274,19 @@ def llm_bars():
 
 
 # ---------------------------------------------------------------- language analysis (experiment E, train split)
-# final_analysis.py language: log-odds z-scores (Monroe et al. 2008, min count 30) and line-start rates per 1,000 lines
+# final_analysis.py language: human articles vs full rewrites (same line positions); log-odds z-scores
+# (Monroe et al. 2008, min count 30) and line-start rates per 1,000 lines
 FKO = 'font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"'
 HUMAN_C = "#8a877e"
-WORDS_AI = [("뒤", "after", 23.1), ("여러", "several", 18.7), ("가운데", "amid", 15.7), ("데", "in doing", 14.0),
-            ("아울러", "additionally", 13.1), ("역시", "also", 13.0), ("한층", "further", 12.8), ("새로", "newly", 12.5)]
-WORDS_HU = [("대한", "about", 16.6), ("또", "also", 16.2), ("통해", "through", 15.8), ("있는", "being", 14.3),
-            ("특히", "especially", 13.3), ("및", "and", 12.9), ("경우", "case", 12.4), ("등", "etc.", 12.0)]
+WORDS_AI = [("뒤", "after", 14.3), ("여러", "several", 12.3), ("가운데", "amid", 10.6), ("역시", "also", 8.6),
+            ("데", "in doing", 8.1), ("같은", "such as", 8.0), ("새로", "newly", 7.9), ("이", "this", 7.6)]
+WORDS_HU = [("대한", "about", 14.4), ("통해", "through", 13.1), ("있는", "being", 11.7), ("말했다", "said", 11.4),
+            ("또", "also", 11.1), ("및", "and", 10.1), ("경우", "case", 9.3), ("관계자는", "an official", 8.7)]
 
 
 def lang_words():
     Wc, Hc = 1600, 600
-    cx, top, rh, scale = 800, 110, 56, 520 / 25
+    cx, top, rh, scale = 800, 110, 56, 520 / 16
     b = [text(cx - 30, 50, "more frequent in human lines", 26, HUMAN_C, "end", "bold"),
          text(cx + 30, 50, "more frequent in AI lines", 26, AI_C, "start", "bold")]
     for i, ((wa, ga, za), (wh, gh, zh)) in enumerate(zip(WORDS_AI, WORDS_HU)):
@@ -298,20 +299,20 @@ def lang_words():
         b.append(f'<text x="{cx - 14 - zh * scale:.1f}" y="{y + 28}" font-size="26" fill="{INK}" text-anchor="end" {FKO}>'
                  f'<tspan font-size="20" fill="{SEC}">{gh} </tspan><tspan font-weight="bold">{wh}</tspan></text>')
     b.append(f'<line x1="{cx}" x2="{cx}" y1="{top - 14}" y2="{top + 8 * rh - 6}" stroke="{MUTED}" stroke-width="2"/>')
-    b.append(text(cx, top + 8 * rh + 30, "log-odds z-score (train split)", 20, MUTED, "middle"))
+    b.append(text(cx, top + 8 * rh + 30, "log-odds z-score, human articles vs full AI rewrites (train split)", 20, MUTED, "middle"))
     save("lang_words", b, w=Wc, h=Hc)
 
 
 # line-start rate per 1,000 lines: (group, colour, 아울러, 특히)
-CONN = [("Human", HUMAN_C, 3.3, 16.8), ("GPT Sol", "#10a37f", 1.6, 3.8), ("GPT Luna", "#10a37f", 4.5, 2.6),
-        ("GPT Astra", "#10a37f", 5.8, 6.8), ("Claude Sonnet", "#d97757", 3.4, 3.9), ("Claude Opus", "#d97757", 13.3, 3.8),
-        ("Gemini Argon", "#4285f4", 51.3, 13.2)]
+CONN = [("Human", HUMAN_C, 3.5, 15.6), ("GPT Sol", "#10a37f", 2.3, 3.5), ("GPT Luna", "#10a37f", 3.7, 3.0),
+        ("GPT Astra", "#10a37f", 3.1, 5.5), ("Claude Sonnet", "#d97757", 2.6, 3.0), ("Claude Opus", "#d97757", 9.6, 3.7),
+        ("Gemini Argon", "#4285f4", 43.3, 15.6)]
 
 
 def lang_connectives():
     Wc, Hc = 1600, 520
     b = []
-    for p, (word, gloss, col, hi) in enumerate((("아울러", "additionally", 2, 60), ("특히", "especially", 3, 20))):
+    for p, (word, gloss, col, hi) in enumerate((("아울러", "additionally", 2, 48), ("특히", "especially", 3, 20))):
         L, R, T, B = 110 + p * 790, 760 + p * 790, 90, 400
         Y = lambda v: B - v / hi * (B - T)
         b.append(f'<text x="{L}" y="45" font-size="30" fill="{INK}" font-weight="bold" {FKO}>“{word}…”'
