@@ -244,6 +244,94 @@ def layout_test_bars():
     save("layout_test_bars", b, w=Wc, h=Hc)
 
 
-for f in (classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars):
+# ---------------------------------------------------------------- slide 10: LLM + LoRA vs encoders
+# (label lines, test AI-line F1 target line only, whole article). KoELECTRA/Kanana: Minseo round 3 (all_results.md);
+# KLUE-RoBERTa: overnight runs (to be replaced by the final notebook's numbers).
+LLM = [(["KoELECTRA-small", "14M"], 0.662, 0.810),
+       (["KLUE-RoBERTa-base", "≈110M"], 0.683, 0.863),
+       (["Kanana-2 + LoRA", "1.3B (19M trained)"], 0.669, 0.800)]
+
+
+def llm_bars():
+    Wc, Hc = 1600, 560
+    L, R, T, B, lo, hi = 100, 1570, 100, 430, 0.5, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    lx = R - 470
+    for c, t in ((SCAT_C, "target line only"), (MODEL_C, "whole article")):
+        b.append(f'<rect x="{lx}" y="30" width="24" height="24" rx="4" fill="{c}"/>'); b.append(text(lx + 34, 50, t, 23, INK)); lx += 250
+    axes(b, L, R, T, B, (0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    gw = (R - L) / len(LLM); bw = 150
+    for i, (lines, v1, v2) in enumerate(LLM):
+        cx = L + gw * (i + 0.5)
+        for v, c, dx in ((v1, SCAT_C, -bw - 6), (v2, MODEL_C, 6)):
+            b.append(vbar(cx + dx, Y(v), bw, B, c))
+            b.append(text(cx + dx + bw / 2, Y(v) - 12, f"{v:.3f}", 26, INK, "middle", "bold"))
+        b.append(text(cx, B + 40, lines[0], 25, INK, "middle", "bold"))
+        b.append(text(cx, B + 72, lines[1], 22, SEC, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("llm_lora_bars", b, w=Wc, h=Hc)
+
+
+# ---------------------------------------------------------------- language analysis (experiment E, train split)
+# final_analysis.py language: log-odds z-scores (Monroe et al. 2008, min count 30) and line-start rates per 1,000 lines
+FKO = 'font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"'
+HUMAN_C = "#8a877e"
+WORDS_AI = [("뒤", "after", 23.1), ("여러", "several", 18.7), ("가운데", "amid", 15.7), ("데", "in doing", 14.0),
+            ("아울러", "additionally", 13.1), ("역시", "also", 13.0), ("한층", "further", 12.8), ("새로", "newly", 12.5)]
+WORDS_HU = [("대한", "about", 16.6), ("또", "also", 16.2), ("통해", "through", 15.8), ("있는", "being", 14.3),
+            ("특히", "especially", 13.3), ("및", "and", 12.9), ("경우", "case", 12.4), ("등", "etc.", 12.0)]
+
+
+def lang_words():
+    Wc, Hc = 1600, 600
+    cx, top, rh, scale = 800, 110, 56, 520 / 25
+    b = [text(cx - 30, 50, "more frequent in human lines", 26, HUMAN_C, "end", "bold"),
+         text(cx + 30, 50, "more frequent in AI lines", 26, AI_C, "start", "bold")]
+    for i, ((wa, ga, za), (wh, gh, zh)) in enumerate(zip(WORDS_AI, WORDS_HU)):
+        y = top + i * rh
+        b.append(hbar(cx + 4, y, za * scale, 38, AI_C))
+        b.append(f'<path d="M{cx - 4:.1f},{y} H{cx - 4 - zh * scale + 5:.1f} Q{cx - 4 - zh * scale:.1f},{y} {cx - 4 - zh * scale:.1f},{y + 5} '
+                 f'V{y + 33} Q{cx - 4 - zh * scale:.1f},{y + 38} {cx - 4 - zh * scale + 5:.1f},{y + 38} H{cx - 4:.1f} Z" fill="{HUMAN_C}"/>')
+        b.append(f'<text x="{cx + 14 + za * scale:.1f}" y="{y + 28}" font-size="26" fill="{INK}" {FKO}><tspan font-weight="bold">{wa}</tspan>'
+                 f'<tspan font-size="20" fill="{SEC}"> {ga}</tspan></text>')
+        b.append(f'<text x="{cx - 14 - zh * scale:.1f}" y="{y + 28}" font-size="26" fill="{INK}" text-anchor="end" {FKO}>'
+                 f'<tspan font-size="20" fill="{SEC}">{gh} </tspan><tspan font-weight="bold">{wh}</tspan></text>')
+    b.append(f'<line x1="{cx}" x2="{cx}" y1="{top - 14}" y2="{top + 8 * rh - 6}" stroke="{MUTED}" stroke-width="2"/>')
+    b.append(text(cx, top + 8 * rh + 30, "log-odds z-score (train split)", 20, MUTED, "middle"))
+    save("lang_words", b, w=Wc, h=Hc)
+
+
+# line-start rate per 1,000 lines: (group, colour, 아울러, 특히)
+CONN = [("Human", HUMAN_C, 3.3, 16.8), ("GPT Sol", "#10a37f", 1.6, 3.8), ("GPT Luna", "#10a37f", 4.5, 2.6),
+        ("GPT Astra", "#10a37f", 5.8, 6.8), ("Claude Sonnet", "#d97757", 3.4, 3.9), ("Claude Opus", "#d97757", 13.3, 3.8),
+        ("Gemini Argon", "#4285f4", 51.3, 13.2)]
+
+
+def lang_connectives():
+    Wc, Hc = 1600, 520
+    b = []
+    for p, (word, gloss, col, hi) in enumerate((("아울러", "additionally", 2, 60), ("특히", "especially", 3, 20))):
+        L, R, T, B = 110 + p * 790, 760 + p * 790, 90, 400
+        Y = lambda v: B - v / hi * (B - T)
+        b.append(f'<text x="{L}" y="45" font-size="30" fill="{INK}" font-weight="bold" {FKO}>“{word}…”'
+                 f'<tspan font-size="22" font-weight="normal" fill="{SEC}"> {gloss}</tspan></text>')
+        for t in range(0, hi + 1, hi // 4):
+            b.append(f'<line x1="{L}" x2="{R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{GRID}" stroke-width="1.5"/>')
+            b.append(text(L - 12, Y(t) + 7, str(t), 19, MUTED, "end"))
+        gw = (R - L) / len(CONN); bw = gw * 0.62
+        for i, row in enumerate(CONN):
+            v, cx = row[col], L + gw * (i + 0.5)
+            b.append(vbar(cx - bw / 2, Y(v), bw, B, row[1]))
+            b.append(text(cx, Y(v) - 9, f"{v:.1f}", 19, INK, "middle", "bold"))
+            for j, part in enumerate(row[0].split(" ")):
+                b.append(text(cx, B + 28 + j * 23, part, 18, INK, "middle"))
+        b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    b.append(text(34, 245, "lines starting with the word, per 1,000", 19, SEC, "middle", extra='transform="rotate(-90 34 245)"'))
+    save("lang_connectives", b, w=Wc, h=Hc)
+
+
+for f in (classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
+          lang_connectives):
     f()
 print("ok")
