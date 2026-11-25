@@ -187,12 +187,15 @@ def line_stats(lines):
 
 def language(runs, data, art_run, out):
     train, test = load(os.path.join(data, "plcm_v8_train.csv")), load(os.path.join(data, "plcm_v8_test.csv"))
-    human = [l for a in train for k, l in enumerate(a["lines"]) if a["y"][k] == 0]
+    # human articles vs full rewrites: both cover every line position of an article (partial rewrites would mix
+    # position effects such as lead lines or quotation lines into the comparison)
+    human = [l for a in train if a["kind"] == "human" for l in a["lines"]]
     ai = {}
     for a in train:
-        for k, l in enumerate(a["lines"]):
-            if a["y"][k] == 1 and k not in a["unchanged"]:
-                ai.setdefault(a["model"], []).append(l)
+        if a["kind"] == "full":
+            for k, l in enumerate(a["lines"]):
+                if k not in a["unchanged"]:
+                    ai.setdefault(a["model"], []).append(l)
     ai_all = [l for v in ai.values() for l in v]
     head = ["lines", "group", "mean chars", "median chars", "words", "commas", "has quote", "has digit", "has ( )"]
     rows = [[n, "human"] + line_stats(human)[1:] for n in [len(human)]]
@@ -205,9 +208,10 @@ def language(runs, data, art_run, out):
     e_up, e_down = logodds(last(ai_all), last(human), min_count=20, top=10)
     conn = [[c, 1000 * np.mean([l.startswith(c) for l in human]), 1000 * np.mean([l.startswith(c) for l in ai_all])]
             + [1000 * np.mean([l.startswith(c) for l in ai[m]]) for m in sorted(ai)] for c in CONNECTIVES]
-    per_model = {m: logodds(words(v), h_w, top=8)[0] for m, v in sorted(ai.items())}
+    per_model = {m: logodds(words(v), h_w, min_count=50, top=8)[0] for m, v in sorted(ai.items())}  # higher floor: small groups pick up topic words
     text = ["# Experiment E: what distinguishes AI-rewritten lines (train split)\n",
-            "AI lines exclude lines left identical to the original.\n", "## Line statistics\n", md_table(head, rows),
+            "Human = every line of the human articles; AI = every line of the full rewrites (lines left identical to "
+            "the original excluded). Both cover all line positions, so position effects do not enter the comparison.\n", "## Line statistics\n", md_table(head, rows),
             "\n## Words most typical of AI lines vs human lines (log-odds z-score, Monroe et al. 2008)\n",
             md_table(["AI-ward word", "z", "human-ward word", "z"], [[a[0], a[1], b[0], b[1]] for a, b in zip(up, down)]),
             "\n## Last word of the line (sentence ending)\n",
