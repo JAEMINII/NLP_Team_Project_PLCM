@@ -8,7 +8,9 @@ loss weight in training. Validation and test scores are saved in CSV line order.
 Optional --span_loss L adds L * (expected missed AI lines in the window)^2 / AI lines in window
 (penalises missing many lines of one AI span at once; off by default).
 Protocol.md round 2 options: --train_csv (train on D1 instead of plcm_v8_train.csv), --layout_dir (also score the
-T2 sets -> {val,test}_layout_scores.npy), --eval_only (load <out>/model_state.pt and only write the T2 scores).
+T2 sets -> {val,test}_layout_scores.npy), --eval_only (load <out>/model_state.pt and only write the T2 scores),
+--exclude_provider P (drop that provider's AI articles from training only: openai, anthropic or google; human
+articles stay; validation and test are scored in full so the held-out provider can be evaluated separately).
 Usage: !python klue_roberta_article.py --seed 20261120 --out /content/drive/MyDrive/PLCM_runs/klue_article
 """
 import argparse, csv, json, os, random, subprocess, time
@@ -29,6 +31,7 @@ ap.add_argument("--span_loss", type=float, default=0.0)
 ap.add_argument("--train_csv", default=None)
 ap.add_argument("--layout_dir", default=None)
 ap.add_argument("--eval_only", action="store_true")
+ap.add_argument("--exclude_provider", choices=["openai", "anthropic", "google"], default=None)
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
 IDS = {"train": "161S2yEVWt9pDvX6v9fTbLBjhg_lyVXMl", "validation": "1RdhPHjXfBz6Vf9p1ibpWKcIPYLEnOcCa",
@@ -44,9 +47,11 @@ tok = AutoTokenizer.from_pretrained(args.model)
 CLS, SEP, PAD = tok.cls_token_id, tok.sep_token_id, tok.pad_token_id
 
 
-def load(path):
+def load(path, exclude=None):
     arts = []
     for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
+        if exclude and r["generator_provider"].lower() == exclude:
+            continue
         L = r["text"].split("\n"); y = json.loads(r["line_labels"]); U = set(json.loads(r["unchanged_ai_line_indices"]))
         ids = [t[:args.line_max] for t in tok(L, add_special_tokens=False)["input_ids"]]
         arts.append(dict(ids=ids, y=y, w=[0.0 if k in U else 1.0 for k in range(len(L))]))
@@ -67,8 +72,8 @@ def windows(a, ai):
 
 
 data = {s: load(f"data/plcm_v8_{s}.csv") for s in IDS}
-if args.train_csv:
-    data["train"] = load(args.train_csv)
+if args.train_csv or args.exclude_provider:
+    data["train"] = load(args.train_csv or "data/plcm_v8_train.csv", args.exclude_provider)
 if args.layout_dir:
     for s in ("validation", "test"):
         data[f"{s}_layout"] = load(os.path.join(args.layout_dir, f"plcm_v8_layout_{s}.csv"))
