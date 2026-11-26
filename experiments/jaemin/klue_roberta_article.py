@@ -11,9 +11,11 @@ Protocol.md round 2 options: --train_csv (train on D1 instead of plcm_v8_train.c
 T2 sets -> {val,test}_layout_scores.npy), --eval_only (load <out>/model_state.pt and only write the T2 scores),
 --exclude_provider P (drop that provider's AI articles from training only: openai, anthropic or google; human
 articles stay; validation and test are scored in full so the held-out provider can be evaluated separately).
+--perturb_dir D also scores every D/<name>.csv (perturbed copies of the test set from final_analysis.py
+perturb_build) -> perturb_<name>_scores.npy; works with --eval_only on a trained model.
 Usage: !python klue_roberta_article.py --seed 20261120 --out /content/drive/MyDrive/PLCM_runs/klue_article
 """
-import argparse, csv, json, os, random, subprocess, time
+import argparse, csv, glob, json, os, random, subprocess, time
 import numpy as np, torch
 from torch import nn
 from transformers import AutoTokenizer, AutoModel, get_linear_schedule_with_warmup
@@ -32,6 +34,7 @@ ap.add_argument("--train_csv", default=None)
 ap.add_argument("--layout_dir", default=None)
 ap.add_argument("--eval_only", action="store_true")
 ap.add_argument("--exclude_provider", choices=["openai", "anthropic", "google"], default=None)
+ap.add_argument("--perturb_dir", default=None)
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
 IDS = {"train": "161S2yEVWt9pDvX6v9fTbLBjhg_lyVXMl", "validation": "1RdhPHjXfBz6Vf9p1ibpWKcIPYLEnOcCa",
@@ -77,7 +80,10 @@ if args.train_csv or args.exclude_provider:
 if args.layout_dir:
     for s in ("validation", "test"):
         data[f"{s}_layout"] = load(os.path.join(args.layout_dir, f"plcm_v8_layout_{s}.csv"))
-W = {s: [w for ai, a in enumerate(arts) for w in windows(a, ai)] for s, arts in data.items()}
+PERTURB = sorted(glob.glob(os.path.join(args.perturb_dir, "*.csv"))) if args.perturb_dir else []
+for p in PERTURB:
+    data["perturb_" + os.path.basename(p)[:-4]] = load(p)
+W ={s: [w for ai, a in enumerate(arts) for w in windows(a, ai)] for s, arts in data.items()}
 print({s: (len(data[s]), len(W[s])) for s in W}, vars(args), flush=True)
 
 
@@ -175,6 +181,10 @@ if args.layout_dir:
     np.save(os.path.join(args.out, "val_layout_scores.npy"), predict("validation_layout"))
     np.save(os.path.join(args.out, "test_layout_scores.npy"), predict("test_layout"))
     print("saved T2 layout scores", flush=True)
+for p in PERTURB:
+    key = "perturb_" + os.path.basename(p)[:-4]
+    np.save(os.path.join(args.out, f"{key}_scores.npy"), predict(key))
+    print("saved", key, flush=True)
 if args.eval_only:
     raise SystemExit(0)
 yv = np.concatenate([np.array(a["y"], float) for a in data["validation"]]); sv = predict("validation")

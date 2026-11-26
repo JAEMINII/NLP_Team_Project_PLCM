@@ -6,6 +6,12 @@
             + line length / position; writes a new run folder <RUNS>/fusion_line_article (then use evaluate_run.py)
   language  RUNS DATA ART_RUN OUT         experiment E: what distinguishes AI lines (statistics, log-odds words,
             connectives) and where the article model fails
+  perturb_build DATA OUT                  experiment I: perturbed copies of the test set (connectives, marker words,
+            punctuation removed; line order shuffled); score them with klue_roberta_article.py --perturb_dir OUT
+  perturb_eval  RUNS PDIR RUN OUT         experiment I: F1 / AUROC of RUN on each perturbed test set
+  feature_model DATA OUT                  experiment J: logistic regression on hand-made line features, forward selection
+  editdist  DATA PLAN_CSV RUNS RUN OUT    experiment K: recall of AI lines by similarity to the original line
+            (PLAN_CSV = mask_plan_10000_v8_review14.csv with clean_body; contains article text, not in Git)
 DATA holds plcm_v8_{train,validation,test}.csv and layout/plcm_v8_layout_{validation,test}.csv.
 Thresholds are always chosen on validation (best AI-line F1 over 197 quantiles) and reused unchanged on test.
 """
@@ -243,6 +249,184 @@ def language(runs, data, art_run, out):
     print("\n".join(text))
 
 
+# ---------------------------------------------------------------- input-removal test (experiment I)
+STRIP = "\"“”'‘’.,()"
+
+
+def marker_words(train, top=20):
+    """AI-ward and human-ward words (log-odds z, train split only: human articles vs full rewrites)."""
+    human = [l for a in train if a["kind"] == "human" for l in a["lines"]]
+    ai = [l for a in train if a["kind"] == "full" for k, l in enumerate(a["lines"]) if k not in a["unchanged"]]
+    words = lambda ls: Counter(w.strip(STRIP) for l in ls for w in l.split())
+    up, down = logodds(words(ai), words(human), top=top)
+    return [w for w, _ in up], [w for w, _ in down]
+
+
+def perturb_build(data, out, seed=20261126):
+    """Write perturbed copies of the test set (same lines and labels unless the line order is shuffled)."""
+    train = load(os.path.join(data, "plcm_v8_train.csv"))
+    ai_w, h_w = marker_words(train)
+    conn = sorted(CONNECTIVES, key=len, reverse=True)
+    drop_words = lambda ws: (lambda l: " ".join(w for w in l.split() if w.strip(STRIP) not in ws))
+
+    def no_conn(l):
+        for c in conn:
+            if l.startswith(c + " ") or l.startswith(c + ","):
+                return l[len(c):].lstrip(" ,")
+        return l
+    edits = {"no_connectives": no_conn, "drop_ai_words": drop_words(set(ai_w)), "drop_human_words": drop_words(set(h_w)),
+             "drop_marker_words": drop_words(set(ai_w) | set(h_w)), "no_punctuation": lambda l: re.sub(r"[,\"“”'‘’()]", "", l)}
+    rows = list(csv.DictReader(open(os.path.join(data, "plcm_v8_test.csv"), encoding="utf-8-sig", newline="")))
+    os.makedirs(out, exist_ok=True); changed = {}
+    for name, fn in edits.items():
+        new, n_ch, n = [], 0, 0
+        for r in rows:
+            L = r["text"].split("\n"); E = [fn(l) for l in L]
+            n_ch += sum(a != b for a, b in zip(L, E)); n += len(L)
+            new.append(dict(r, text="\n".join(E)))
+        changed[name] = round(n_ch / n, 4); write_rows(os.path.join(out, name + ".csv"), new)
+    rng, new = np.random.RandomState(seed), []
+    for r in rows:   # shuffle the line order inside each article; labels and unchanged indices follow their lines
+        L, y = r["text"].split("\n"), json.loads(r["line_labels"]); U = set(json.loads(r["unchanged_ai_line_indices"] or "[]"))
+        p = rng.permutation(len(L))
+        new.append(dict(r, text="\n".join(L[i] for i in p), line_labels=json.dumps([y[i] for i in p]),
+                        unchanged_ai_line_indices=json.dumps([j for j, i in enumerate(p) if i in U])))
+    write_rows(os.path.join(out, "shuffle_lines.csv"), new); changed["shuffle_lines"] = 1.0
+    rep = {"ai_ward_words": ai_w, "human_ward_words": h_w, "share_of_test_lines_changed": changed}
+    json.dump(rep, open(os.path.join(out, "perturb_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(json.dumps(rep, ensure_ascii=False, indent=1))
+
+
+def write_rows(path, rows):
+    with open(path, "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+
+
+def perturb_eval(runs, pdir, run, out):
+    """F1 (validation threshold of the run, unchanged), AUROC and middle-article F1 on each perturbed test set."""
+    d = os.path.join(runs, run); th = json.load(open(os.path.join(d, "metrics.json")))["threshold_T1_validation"]
+    rep = json.load(open(os.path.join(pdir, "perturb_report.json"), encoding="utf-8"))
+    sets = [("original test", None)] + [(n, n) for n in rep["share_of_test_lines_changed"]]
+    rows, base = [], None
+    for label, name in sets:
+        arts = load(os.path.join(pdir, f"{name}.csv")) if name else None
+        sp = os.path.join(d, f"perturb_{name}_scores.npy" if name else "test_scores.npy")
+        if not os.path.exists(sp):
+            continue
+        if arts is None:   # original test: labels from any perturbed copy that keeps the line order
+            arts = load(os.path.join(pdir, "no_punctuation.csv"))
+        s = np.load(sp); y = np.concatenate([a["y"] for a in arts])
+        mid = np.concatenate([np.ones(len(a["y"])) * (a["kind"] == "middle") for a in arts]).astype(bool)
+        r = [f1(y, (s >= th).astype(float)), auroc(y, s), f1(y[mid], (s[mid] >= th).astype(float))]
+        base = base or r
+        rows.append([label, rep["share_of_test_lines_changed"].get(name, 0.0)] + r + [r[0] - base[0]])
+    text = (f"## Experiment I: what the model relies on (`{run}`, test, threshold {th:.3f} from validation)\n\n"
+            + md_table(["test input", "lines changed", "F1", "AUROC", "middle F1", "F1 change"], rows)
+            + "\n\nRemoved AI-ward words: " + ", ".join(rep["ai_ward_words"])
+            + "\n\nRemoved human-ward words: " + ", ".join(rep["human_ward_words"]) + "\n")
+    os.makedirs(out, exist_ok=True); open(os.path.join(out, "perturb.md"), "w", encoding="utf-8").write(text)
+    print(text)
+
+
+# ---------------------------------------------------------------- interpretable feature model (experiment J)
+def feature_model(data, out):
+    """Logistic regression on hand-made line features; greedy forward selection of feature groups by validation AUROC."""
+    S = {s: load(os.path.join(data, f"plcm_v8_{s}.csv")) for s in ("train", "validation", "test")}
+    ai_w, h_w = marker_words(S["train"], top=15)
+    human = [l for a in S["train"] if a["kind"] == "human" for l in a["lines"]]
+    ai = [l for a in S["train"] if a["kind"] == "full" for k, l in enumerate(a["lines"]) if k not in a["unchanged"]]
+    last = lambda ls: Counter(l.split()[-1].strip(STRIP) for l in ls if l.split())
+    e_up, e_down = logodds(last(ai), last(human), min_count=20, top=10)
+    e_ai, e_h = [w for w, _ in e_up], [w for w, _ in e_down]
+
+    def line_feats(l):
+        ws = [w.strip(STRIP) for w in l.split()]; end = l.split()[-1].strip(STRIP) if l.split() else ""
+        return {"length": [np.log1p(len(l)), np.log1p(len(ws))],
+                "punctuation": [l.count(","), float(bool(re.search(r"[\"“”]", l))), float(bool(re.search(r"\d", l))),
+                                float(bool(re.search(r"[()]", l)))],
+                "connective": [float(l.startswith(c)) for c in CONNECTIVES],
+                "ending": [float(end == e) for e in e_ai + e_h],
+                "marker words": [float(w in ws) for w in ai_w + h_w]}
+
+    def feats(arts):
+        X, y, keep = [], [], []
+        for a in arts:
+            F = [line_feats(l) for l in a["lines"]]; n = len(F)
+            # article context: article mean of the line's marker-word and ending balance (AI-ward minus human-ward)
+            bal = np.array([sum(f["marker words"][:len(ai_w)]) - sum(f["marker words"][len(ai_w):]) for f in F])
+            ebal = np.array([sum(f["ending"][:len(e_ai)]) - sum(f["ending"][len(e_ai):]) for f in F])
+            for k, f in enumerate(F):
+                f["position"] = [k / max(n - 1, 1), float(k == 0), float(k == n - 1), np.log(n)]
+                nb = [j for j in (k - 1, k + 1) if 0 <= j < n]
+                f["article context"] = [bal.mean(), ebal.mean(), np.mean([bal[j] for j in nb]) if nb else 0.0]
+                X.append(f); y.append(a["y"][k]); keep.append(k not in a["unchanged"])
+        return X, np.array(y), np.array(keep)
+    groups = ["length", "punctuation", "connective", "ending", "marker words", "position", "article context"]
+    D = {s: feats(a) for s, a in S.items()}
+    mat = lambda X, gs: np.array([[v for g in gs for v in f[g]] for f in X], float)
+
+    def fit_eval(gs):
+        Xtr = mat(D["train"][0], gs)[D["train"][2]]; ytr = D["train"][1][D["train"][2]]   # unchanged AI lines left out
+        mu, sd = Xtr.mean(0), Xtr.std(0) + 1e-9
+        w = fit_lr((Xtr - mu) / sd, ytr, l2=1.0)
+        sv = predict_lr(w, (mat(D["validation"][0], gs) - mu) / sd); st = predict_lr(w, (mat(D["test"][0], gs) - mu) / sd)
+        th = best_threshold(D["validation"][1], sv)
+        return auroc(D["validation"][1], sv), f1(D["test"][1], (st >= th).astype(float)), auroc(D["test"][1], st), w
+    chosen, rows = [], []
+    while len(chosen) < len(groups):
+        best = max((fit_eval(chosen + [g])[0], g) for g in groups if g not in chosen)[1]
+        chosen.append(best); va, tf, ta, w = fit_eval(chosen)
+        rows.append([len(chosen), "+ " + best, va, tf, ta])
+    names = ([f"length: {n}" for n in ("log chars", "log words")] + [f"punct: {n}" for n in ("commas", "quote", "digit", "parens")]
+             + [f"starts with {c}" for c in CONNECTIVES] + [f"ends with {e} (AI-ward)" for e in e_ai]
+             + [f"ends with {e} (human-ward)" for e in e_h] + [f"word {w} (AI-ward)" for w in ai_w]
+             + [f"word {w} (human-ward)" for w in h_w] + ["position: relative", "position: first line", "position: last line",
+             "position: log article lines", "context: article word balance", "context: article ending balance",
+             "context: neighbour word balance"])
+    _, _, _, w = fit_eval(groups)   # weights of the full model, in the fixed group order above
+    top = sorted(zip(names, w[1:]), key=lambda t: -abs(t[1]))[:15]
+    text = ("## Experiment J: interpretable feature model (logistic regression, train split)\n\n"
+            "Groups are added greedily by validation AUROC; test F1 uses the validation threshold.\n\n"
+            + md_table(["step", "feature group added", "validation AUROC", "test F1", "test AUROC"], rows)
+            + "\n\n### Largest weights of the full model (standardised features; positive = AI-ward)\n\n"
+            + md_table(["feature", "weight"], [[n, float(v)] for n, v in top]) + "\n")
+    os.makedirs(out, exist_ok=True); open(os.path.join(out, "features.md"), "w", encoding="utf-8").write(text)
+    print(text)
+
+
+# ---------------------------------------------------------------- AI line vs original line (experiment K)
+def editdist(data, plan_csv, runs, run, out):
+    """Recall of AI lines by character similarity to the original line they replaced (difflib ratio)."""
+    import difflib
+    test = load(os.path.join(data, "plcm_v8_test.csv"))
+    ids = {r["source_id"] for r in csv.DictReader(open(os.path.join(data, "plcm_v8_test.csv"), encoding="utf-8-sig", newline=""))}
+    src = [r["source_id"] for r in csv.DictReader(open(os.path.join(data, "plcm_v8_test.csv"), encoding="utf-8-sig", newline=""))]
+    orig = {r["source_id"]: r["clean_body"].split("\n")
+            for r in csv.DictReader(open(plan_csv, encoding="utf-8-sig", newline="")) if r["source_id"] in ids}
+    d = os.path.join(runs, run); th = json.load(open(os.path.join(d, "metrics.json")))["threshold_T1_validation"]
+    st = split_scores(test, np.load(os.path.join(d, "test_scores.npy")))
+    bins = [(0, .5), (.5, .7), (.7, .85), (.85, .95), (.95, 1.01)]
+    rows = []
+    for kind in ("front", "middle", "end", "full"):
+        rec = []
+        for a, sid, s in zip(test, src, st):
+            o = orig.get(sid)
+            if a["kind"] != kind or o is None or len(o) != len(a["lines"]):
+                continue
+            rec += [(difflib.SequenceMatcher(None, a["lines"][k], o[k]).ratio(), s[k] >= th)
+                    for k in range(len(o)) if a["y"][k] == 1 and k not in a["unchanged"]]
+        sim, hit = np.array([r[0] for r in rec]), np.array([r[1] for r in rec], float)
+        rows.append([kind, len(rec), float(hit.mean())] + [f"{hit[(sim >= lo) & (sim < hi)].mean():.3f} ({((sim >= lo) & (sim < hi)).mean():.0%})"
+                                                         for lo, hi in bins])
+    head = ["AI article type", "AI lines", "recall"] + [f"similarity {lo:.2f}-{min(hi, 1):.2f}" for lo, hi in bins]
+    text = (f"## Experiment K: recall of AI lines by similarity to the original line (`{run}`, test)\n\n"
+            "Cells: recall (share of that type's AI lines in the bin). Lines the generator left unchanged are excluded.\n\n"
+            + md_table(head, rows) + "\n")
+    os.makedirs(out, exist_ok=True); open(os.path.join(out, "editdist.md"), "w", encoding="utf-8").write(text)
+    print(text)
+
+
 if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
-    {"summary": summary, "holdout": holdout, "fusion": fusion, "language": language}[cmd](*a)
+    {"summary": summary, "holdout": holdout, "fusion": fusion, "language": language, "perturb_build": perturb_build,
+     "perturb_eval": perturb_eval, "feature_model": feature_model, "editdist": editdist}[cmd](*a)
