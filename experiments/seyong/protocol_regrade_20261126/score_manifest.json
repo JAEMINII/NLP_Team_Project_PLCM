@@ -1,0 +1,66 @@
+[
+  {
+    "run": "seyong-week12_logistic_line_D0_s20261119",
+    "file": "val_scores.npy",
+    "lines": 23000,
+    "order_sha256": "6989033864134fb6b8fc14429b26537425511c83ee5edfbc17cac4830e0b052d",
+    "score_sha256": "806d4bd4d37e73fa8b47c784e7cc494c3fe1d4a716a801da2341f963bb14ea40",
+    "data_sha256": "70433384dca8148b8b9e5f8c83fd52622d124046e77731dcd0e85b0033d6971b"
+  },
+  {
+    "run": "seyong-week12_logistic_line_D0_s20261119",
+    "file": "test_scores.npy",
+    "lines": 23028,
+    "order_sha256": "334b19ef262e9bd0f94081bb6d6f9802f90979522a382add9306f92f1b6a0dac",
+    "score_sha256": "540aff6125834f399f68c122e8d52ff096dd8741027cdacf4bf46610c8e8cdf2",
+    "data_sha256": "e6ee4567b5a623a6dfc138c5c3541acc64c9a3a2f839500d91af3306b4cc7adc"
+  },
+  {
+    "run": "seyong-week12_logistic_line_D0_s20261119",
+    "file": "val_layout_scores.npy",
+    "lines": 13796,
+    "order_sha256": "2fef9260bdc8d6192ce60f6179dfd0a6e74dc0cff4c206278edb26d784f0085e",
+    "score_sha256": "61e8e41da9a2adcd382b6a385bdd2a7303ee601584b3b56a9e3778072099d898",
+    "data_sha256": "397b8057a6c6d0bef9152ee7051e8e69ba2ad9618f1728e8f7ac1f447d65e1e2"
+  },
+  {
+    "run": "seyong-week12_logistic_line_D0_s20261119",
+    "file": "test_layout_scores.npy",
+    "lines": 13912,
+    "order_sha256": "f3ca53ccdb162476a2635e06c715e5a49157ba06a186bb9f88e15b15b857fa88",
+    "score_sha256": "3040f32ca978e5cbdee7b4a7a660b86dfaa1a2084e952926a8917f9d4e95ac3e",
+    "data_sha256": "660bf0409cd6aeb5cb6e8d116121ef2ade17cd08af283e3206cc47e211a09d05"
+  },
+  {
+    "run": "seyong-y1_bigram_line_D0_s20261119",
+    "file": "val_scores.npy",
+    "lines": 23000,
+    "order_sha256": "6989033864134fb6b8fc14429b26537425511c83ee5edfbc17cac4830e0b052d",
+    "score_sha256": "c98948859b52a61aa2a8121b2b046509b7ccc2a8d8db3c8465a668dcafcc8c91",
+    "data_sha256": "70433384dca8148b8b9e5f8c83fd52622d124046e77731dcd0e85b0033d6971b"
+  },
+  {
+    "run": "seyong-y1_bigram_line_D0_s20261119",
+    "file": "test_scores.npy",
+    "lines": 23028,
+    "order_sha256": "334b19ef262e9bd0f94081bb6d6f9802f90979522a382add9306f92f1b6a0dac",
+    "score_sha256": "e29edc6ad0e236cbf48f5e280cbeec44bbb9d40ee4c51a48fdeb05a87c226bad",
+    "data_sha256": "e6ee4567b5a623a6dfc138c5c3541acc64c9a3a2f839500d91af3306b4cc7adc"
+  },
+  {
+    "run": "seyong-y1_bigram_line_D0_s20261119",
+    "file": "val_layout_scores.npy",
+    "lines": 13796,
+    "order_sha256": "2fef9260bdc8d6192ce60f6179dfd0a6e74dc0cff4c206278edb26d784f0085e",
+    "score_sha256": "fa4c55e09b074b62e87ea950b8381ee18bbbb6f81eed6122d6bd74db880c742b",
+    "data_sha256": "397b8057a6c6d0bef9152ee7051e8e69ba2ad9618f1728e8f7ac1f447d65e1e2"
+  },
+  {
+    "run": "seyong-y1_bigram_line_D0_s20261119",
+    "file": "test_layout_scores.npy",
+    "lines": 13912,
+    "order_sha256": "f3ca53ccdb162476a2635e06c715e5a49157ba06a186bb9f88e15b15b857fa88",
+    "score_sha256": "a06fe1aec1f85977f21648a76577535c7fcd8a89db71d45c62cf981a41ea9138",
+    "data_sha256": "660bf0409cd6aeb5cb6e8d116121ef2ade17cd08af283e3206cc47e211a09d05"
+  }
+]

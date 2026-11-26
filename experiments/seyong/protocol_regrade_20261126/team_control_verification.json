@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "reference_run": "klue-roberta_line_D0_s1",
+  "team_commit": "99eaeb4",
+  "raw_T1_T2_and_HMM_reproduced_exactly": true,
+  "reference_T1_test_f1": 0.6821,
+  "reference_T2_test_f1": {
+    "contig3": 0.6169,
+    "contig5": 0.7049,
+    "scatter3": 0.6094,
+    "single1": 0.3371
+  },
+  "evaluator_sha256": "cfee3470f5f33febaba0e7e27258fc23e5727c099b11305e6241db218016fb3e"
+}

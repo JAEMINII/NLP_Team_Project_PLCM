@@ -1,0 +1,42 @@
+﻿세용 Protocol 재채점 결과
+
+기준: 제공된 Protocol (2).md (2026-11-23 작성). 기존 Protocol.md와 내용·바이트가 같다.
+팀 비교용 채점기: jaemin 99eaeb4의 experiments/jaemin/evaluate_run.py를 수정 없이 실행했다.
+팀원이 공개한 klue-roberta_line_D0_s1 결과를 동일한 자료로 다시 계산하여 raw·HMM의 T1·T2 결과가 모두 정확히 재현됨을 확인했다.
+
+완료 범위
+기존 D0·시드 20261119의 줄 로지스틱 회귀와 Y1 PPL을 팀 공통 방식으로 재채점했다.
+T1 validation 23,000줄 / test 23,028줄 전부 평가. 원문 동일 AI 줄 304개 / 310개도 포함했다.
+T2 validation 916기사행·13,796줄, test 912기사행·13,912줄을 팀 Drive 원본 순서로 평가했다.
+네 점수 파일(val_scores.npy, test_scores.npy, val_layout_scores.npy, test_layout_scores.npy)을 각 실행에 저장했다.
+기존 T1 배열은 바이트 단위로 보존했다. T2용으로 모델을 같은 고정 설정으로 복원했고 T1 예측 최대 오차는 두 모델 모두 0이었다.
+
+제출용 결과는 최종_팀공통_비교표.csv의 후처리 없는 raw 값이다.
+형태소 1~2gram 로지스틱 회귀: test AI F1 0.5431, AUROC 0.7085, human 기사 줄 오탐률 38.0%; T2 contig3 0.4337, scatter3 0.4331.
+사람 bigram PPL: test AI F1 0.4786, AUROC 0.4579, human 기사 줄 오탐률 99.2%; T2 contig3 0.3278, scatter3 0.3304.
+
+이전 방식과의 차이
+처음 v1은 validation Macro-F1으로 기준값을 고르고 원문 동일 AI 줄을 평가에서도 제외했다.
+이번은 validation AI 줄 F1, 197개 분위수 후보, 모든 평가 줄 포함, 원래 CSV 줄 순서를 사용했다.
+11월 23일 자체 T1 재평가는 이미 위 대부분을 반영했으므로 T1 F1·AUROC는 이번에도 0.5431/0.7085 및 0.4786/0.4579로 유지된다.
+경계 정의는 팀 코드에 맞췄다. 가장자리 AI 줄은 사람 줄과 실제로 이웃한 AI 줄이다. 기사 첫·마지막 AI 줄을 기계적으로 두 가장자리에 포함하지 않는다.
+따라서 부분 재작성의 edge AI는 1,200줄, inner AI는 1,500줄이며 이전 자체 정의의 1,800/900과 다르다.
+
+원본 Protocol 문구와 최신 팀 코드의 차이
+원본에는 AUROC 동점에 정렬 순서의 서열을 준다고 쓰여 있으나, 최신 팀 채점기는 평균 순위를 사용하도록 수정되어 있다.
+팀 제출용 결과는 최신 팀 코드와 동일하게 계산했다. 문서 문구 그대로의 서열 AUROC는 AUROC_원본문구_팀코드_대조.csv에 보조 기록했다.
+원본 Protocol 파일은 바꾸지 않았다. 점수 방향을 test에 맞춰 뒤집지도 않았다.
+
+해석과 남은 범위
+기사용 Y2 KNN을 줄 모델로 재학습한 것은 아니다. 기존 문서 AUROC 0.512를 줄 AUROC와 비교하지 않는다.
+HMM_보조결과.csv는 주 비교표와 분리한다. HMM은 연속 구조를 활용하므로 T1 증가만으로 줄 자체의 탐지력이 좋아졌다고 해석하지 않는다.
+PPL의 -NLL은 보정된 AI log-odds가 아니므로 공통 코드가 자동 계산한 PPL+HMM은 특히 참고로만 취급한다.
+T2는 같은 기사에 대한 통제 평가다. 생성 코드가 각 배치에서 고르는 AI 위치는 달라 내용까지 완전히 고정한 순열 실험은 아니다.
+D1 재학습, 시드 3개의 평균·표준편차, 생성 모델 제외 학습은 이번 기존 실행 재채점에 포함하지 않았다.
+기존 test를 다시 평가했으므로 이 결과는 회고적 재평가이며 새 독립 평가라고 주장하지 않는다.
+
+재실행
+numpy가 설치된 Python에서 다음과 같이 실행한다.
+python evaluation/evaluate_run.py PLCM_runs/seyong-week12_logistic_line_D0_s20261119 DATA_DIR
+DATA_DIR에는 원본 train/validation/test CSV와 layout/plcm_v8_layout_validation.csv, layout/plcm_v8_layout_test.csv가 필요하다.
+기사 CSV와 토큰 캐시는 공유 ZIP에 포함하지 않았다. 점수 배열과 채점 코드·검증 기록만 포함했다.

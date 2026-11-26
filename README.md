@@ -76,9 +76,9 @@
 
 ## 3. 모델 실험
 
-> 지금까지 팀원 네 명의 실험 결과는 [Experiments.md](Experiments.md)에 모아 두었습니다. 현재 최고는 KLUE-RoBERTa 기사 전체 입력 모델이고, test AI 줄 F1은 0.863입니다.
+> 팀원 네 명의 기존 실험 종합은 [Experiments.md](Experiments.md)에 있습니다. 세용의 최신 결과는 [11월 26일 팀 공통 채점기의 T1·T2 재채점](experiments/seyong/protocol_regrade_20261126/README.md)에서 확인할 수 있습니다.
 
-세용의 [전체 데이터 Y1–Y3와 Week 12 추가 실험](experiments/seyong/README.md)은 `seyong` 브랜치에 보관합니다. 종합 문서는 세용의 이전 validation 실험과 현재 재평가를 구분해 기록합니다. [2차 공통 평가 규칙](Protocol.md)에 맞춘 세용 T1 결과는 [별도 기록](experiments/seyong/protocol_v2/README.md)에 둡니다.
+세용의 [전체 데이터 Y1–Y3와 Week 12 추가 실험](experiments/seyong/README.md)은 `seyong` 브랜치에 보관합니다. 최신 재채점 폴더에는 T1·T2 점수 배열 8개, 비교표, 공통 채점 코드, 독립 검증과 팀 기준 실행 재현 기록을 담았습니다. 기존 실험과 최신 재채점의 평가 조건도 함께 설명합니다.
 
 모든 모델은 **같은 분할, 같은 평가 지표**로 비교합니다. 판정 기준값(threshold)과 하이퍼파라미터는 validation에서만 정하고, test는 마지막에 한 번만 씁니다. 주 지표는 **줄 단위 AI F1**이며, 위치별(초반/중간/끝/전체)·생성 모델별 결과도 함께 봅니다.
 

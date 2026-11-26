@@ -1,0 +1,64 @@
+{
+  "run_name": "seyong-y1_bigram_line_D0_s20261119",
+  "seed": 20261119,
+  "training_data": "D0 original train",
+  "evaluation_data": "T1 and shared team T2; regraded with exact team evaluator",
+  "T2_status": "scored_shared_team_layout_validation_and_test",
+  "D1_status": "not_retrained; requested regrading of existing D0 methods",
+  "cpu_only": true,
+  "gpu": "none",
+  "model_file_saved": false,
+  "test_reuse_caveat": "retrospective T1 re-evaluation; this test split was inspected in earlier experiments",
+  "protocol_sha256": "7b8b91541dab0dc74a9a92f9c93ad5b40edbc6cda8e9f180b03923e45d24ea1c",
+  "provenance": {
+    "csv_sha256": {
+      "plcm_v8_train.csv": "5fbbace8709d614f112257082ac3c453988844b55a1d273bd00b906aec62ce97",
+      "plcm_v8_validation.csv": "70433384dca8148b8b9e5f8c83fd52622d124046e77731dcd0e85b0033d6971b",
+      "plcm_v8_test.csv": "e6ee4567b5a623a6dfc138c5c3541acc64c9a3a2f839500d91af3306b4cc7adc"
+    },
+    "okt_cache_key": "3e9be5327e9ebf0b80952a572dc06ab8bea5e43f6a8391c529f8a87fa8deb37c",
+    "train_lines": 107459,
+    "train_lines_used": 106211,
+    "train_unchanged_ai_lines_excluded": 1248,
+    "validation_lines_scored": 23000,
+    "test_lines_scored": 23028
+  },
+  "method": "Y1 train-human-only add-1 bigram LM",
+  "train_human_articles": 1400,
+  "fit_seconds": 1.3946481000020867,
+  "validation_infer_seconds": 1.714735000001383,
+  "test_infer_seconds": 1.9373307999994722,
+  "score": "-mean_NLL; higher means lower PPL and more AI-like under fixed original direction",
+  "input": "one line scored with own BOS/EOS; article-trained human LM; no neighboring line or position",
+  "supervision": "human train articles only",
+  "max_input_length": "all Okt tokens in one line",
+  "protocol_sha256_at_model_run": "ac220c54dbd87d18abcff8d4ff5de8af52e093cd0be3791e10ea57de18d270e9",
+  "protocol_adjustment_after_scoring": "AUROC tie wording corrected to average ranks; existing scores and sklearn roc_auc_score unchanged",
+  "protocol_file": "Protocol_사용원본.md",
+  "published_T1_arrays_preserved": true,
+  "reconstructed_T1_max_abs_error": {
+    "validation": 0.0,
+    "test": 0.0
+  },
+  "reconstruction_and_T2_seconds": 7.628265100000135,
+  "scoring_changes_only": true,
+  "model_weights_refitted_to_frozen_config_for_T2": true,
+  "model_config_selection": "frozen previous validation choice; no test/T2 tuning",
+  "data_manifest": {
+    "validation": {
+      "download_id": "1wcrz9SvERA8riuP5BSknUZTvuiOd3j_B",
+      "rows": 916,
+      "lines": 13796,
+      "source_articles": 229,
+      "sha256": "397b8057a6c6d0bef9152ee7051e8e69ba2ad9618f1728e8f7ac1f447d65e1e2"
+    },
+    "test": {
+      "download_id": "1U8obuaykMThMN2noCzbUBoUBspl44wN_",
+      "rows": 912,
+      "lines": 13912,
+      "source_articles": 228,
+      "sha256": "660bf0409cd6aeb5cb6e8d116121ef2ade17cd08af283e3206cc47e211a09d05"
+    }
+  },
+  "T2_tokenizer_key": "3e9be5327e9ebf0b80952a572dc06ab8bea5e43f6a8391c529f8a87fa8deb37c"
+}
