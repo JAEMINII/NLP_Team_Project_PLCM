@@ -34,6 +34,28 @@ def para(text, size=20, bold=False, italic=False, align="both", before=0, after=
             f'{ind}<w:jc w:val="{align}"/></w:pPr>{runs(text, size, bold, italic)}</w:p>')
 
 
+FIG_DIR = os.path.join(HERE, "..", "figures")
+MEDIA = []        # (zip name, source path)
+
+
+def figure(name, width_frac=1.0):
+    """Inline PNG from docs/figures, width = width_frac x the full text width (both columns)."""
+    import struct
+    path = os.path.join(FIG_DIR, name + ".png")
+    w_px, h_px = struct.unpack(">II", open(path, "rb").read(24)[16:24])
+    MEDIA.append((f"media/image{len(MEDIA) + 1}.png", path)); k = len(MEDIA)
+    cx = int(9752 * 635 * width_frac); cy = int(cx * h_px / w_px)      # 9752 twips of text width, 635 EMU per twip
+    return (f'<w:p><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="40"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'
+            f'<wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{k}" name="Figure {k}"/>'
+            '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+            '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            f'<pic:nvPicPr><pic:cNvPr id="{k}" name="{name}.png"/><pic:cNvPicPr/></pic:nvPicPr>'
+            f'<pic:blipFill><a:blip r:embed="rIdImg{k}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+            f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+            '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>')
+
+
 def table(widths, rows):
     total = sum(widths); scale = 4560 / total            # column width of the two-column layout (twips)
     w = [int(x * scale) for x in widths]
@@ -87,26 +109,38 @@ for kind, *a in C:
         body.append(para(a[0], 17, bold=True, align="center", before=80, after=40, keep=True))
     elif kind == "table":
         body.append(table(*a))
+    elif kind == "fig":            # (png name in docs/figures, caption, width as a share of the full text width)
+        name, cap, frac = a
+        cap_p = para(cap, 17, align="center" if frac > 0.5 else "both", before=20, after=160)
+        if frac > 0.5:             # spans both columns: close the two-column section, figure in a one-column one
+            body += [sect(2), figure(name, frac), cap_p, sect(1)]
+        else:
+            body += [figure(name, frac), cap_p]
     elif kind == "ref":
         body.append(para(a[0], 16, align="left", after=40, hanging=284))
 body.append(sect(2, last=True))
 
 NS = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
-      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"')
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"')
 document = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {NS}><w:body>{"".join(body)}</w:body></w:document>'
 styles = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles {NS}><w:docDefaults><w:rPrDefault>{rpr(19)}</w:rPrDefault>'
           '<w:pPrDefault><w:pPr><w:spacing w:after="60"/></w:pPr></w:pPrDefault></w:docDefaults>'
           '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>')
 ctypes = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
           '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-          '<Default Extension="xml" ContentType="application/xml"/>'
+          '<Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>'
           '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
           '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>')
 rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
 doc_rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+            + "".join(f'<Relationship Id="rIdImg{k}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
+                      f'Target="{zn}"/>' for k, (zn, _) in enumerate(MEDIA, 1)) + '</Relationships>')
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("[Content_Types].xml", ctypes); z.writestr("_rels/.rels", rels)
     z.writestr("word/document.xml", document); z.writestr("word/styles.xml", styles); z.writestr("word/_rels/document.xml.rels", doc_rels)
+    for zn, src in MEDIA:
+        z.write(src, "word/" + zn)
 print("wrote", OUT)

@@ -23,11 +23,13 @@ add("p", "Document-level detection also turned out to be easy. We classified hum
          "strategies reached AUROC 0.996–1.000. Article length alone reached 0.588–0.949. Even after matching format and length "
          "and removing sentence length, digit and punctuation features, 16 features on part of speech, sentence endings and lexical "
          "diversity still gave AUROC 0.80 (gradient boosting). The two sources differ in length and format before style, so a model "
-         "can identify the source without learning style. Such data cannot separate good detection methods from weak ones.")
+         "can identify the source without learning style. Such data cannot separate good detection methods from weak ones (Figure 1).")
+add("fig", "difficulty_lede_vs_ours", "Figure 1. The same character n-gram detector reaches AUROC 0.9996 on document-level LEDE vs AI-Hub detection but only 0.730 on line-level detection in our test set (AI-line F1 0.559).", 0.47)
 add("h2", "1.2 Research questions and outline")
 add("p", "We therefore change the task: when an LLM rewrites some lines of a human article, find which lines were rewritten. "
          "Starting from the same source article and changing wording but not facts removes cues that come from source or content "
-         "differences, and leaves only the difference in the sentences themselves.")
+         "differences, and leaves only the difference in the sentences themselves (Figure 2).")
+add("fig", "task_line_level", "Figure 2. Task: given a human article in which some lines may have been rewritten by an LLM, the detector labels every line (1 = AI-rewritten, 0 = human).", 0.6)
 add("p", "We ask three questions. (1) Can n-gram representations and feature selection from the course find the small stylistic "
          "differences of partial rewriting? (2) Do language-model predictability (perplexity) or semantic similarity separate the "
          "two ways of writing? (3) When context improves detection, does the gain reflect linguistic signals in the line itself or "
@@ -65,7 +67,8 @@ add("h2", "3.2 Five rewrite types")
 add("p", "human articles are unchanged; full articles have every line rewritten; front, middle and end articles have three "
          "consecutive lines rewritten: the first three, the last three, or three lines starting at a random position between about "
          "one third and two thirds of the article. Each type has 2,000 articles (Table 1). Of 153,487 lines, 48,572 (31.6%) are AI "
-         "lines. In a partial rewrite only 3 of about 15 lines change, so the article as a whole is nearly identical to the original.")
+         "lines. In a partial rewrite only 3 of about 15 lines change, so the article as a whole is nearly identical to the original (Figure 3).")
+add("fig", "variant_types", "Figure 3. Five rewrite types, 2,000 articles each. front, middle and end rewrite three consecutive lines; full rewrites every line; human is unchanged.", 0.6)
 add("cap", "Table 1. Rewrite types")
 add("table", [2300, 3100, 1500, 1700], [["Type", "Rewritten lines", "Articles", "AI lines"],
      ["human", "none", "2,000", "0%"], ["full", "all", "2,000", "100%"], ["front", "first 3", "2,000", "19.5%"],
@@ -201,12 +204,13 @@ add("p", "We fine-tuned KLUE-RoBERTa-base [5, 6]. The line model classifies the 
 add("h2", "6.2 Results")
 add("p", "With the same single line as input, the encoder (0.682) is 0.123 above the best classical method (0.559) (Table 8). Wider "
          "context helps further, up to 0.861 for the whole article, with a standard deviation of 0.005 over three seeds; the human "
-         "false-positive rate falls from 18.2% to 6.5%. Using only the two preceding lines, as commercial detectors do, gives 0.763, "
+         "false-positive rate falls from 18.2% to 6.5% (Figure 4). Using only the two preceding lines, as commercial detectors do, gives 0.763, "
          "below ±1 line (0.794) with the same number of context lines: the following context matters too.")
 add("cap", "Table 8. Test results by input (KLUE-RoBERTa-base)")
 add("table", [3500, 1500, 1700, 1900], [["Input", "F1", "AUROC", "Human FP"], ["Best classical (TF-IDF + LR)", "0.559", "0.730", "—"],
      ["Target line only", "0.682", "0.851", "18.2%"], ["2 preceding lines + target", "0.763", "0.914", "11.5%"], ["±1 line", "0.794", "0.932", "8.6%"],
      ["±2 lines", "0.824", "0.946", "7.1%"], ["Whole article (3 seeds)", "**0.861**", "**0.961**", "**6.5%**"]])
+add("fig", "encoder_context_bars", "Figure 4. Changing one thing at a time: the model (Step 3) and how much of the article it reads (Step 4). Test AI-line F1; squares show the model input (dark = target line).", 1.0)
 add("h2", "6.3 Comparison with other models")
 add("p", "Under the same protocol, KoELECTRA-small with whole-article input reached 0.810, and Kanana-2 1.3B with LoRA [9] (18.7M "
          "trained parameters, one epoch) reached 0.800; Kanana is a decoder, so each line sees only the preceding context. Without "
@@ -218,12 +222,9 @@ add("p", "Under the same protocol, KoELECTRA-small with whole-article input reac
 add("h1", "7. Where the Context Gain Comes From")
 add("h2", "7.1 Layout-controlled test")
 add("p", "Partial rewrites change three contiguous lines and full rewrites change every line, so a context model can learn that AI "
-         "lines are neighbours. On T2 we compared the same three AI lines placed contiguously and scattered (Table 9). The line-only "
+         "lines are neighbours. On T2 we compared the same three AI lines placed contiguously and scattered (Figure 5). The line-only "
          "model barely changed (−0.008), while every context model lost 0.25–0.29.")
-add("cap", "Table 9. T2 test F1 by layout (threshold fixed on T1 validation)")
-add("table", [2900, 2000, 2000, 1500], [["Model", "Contiguous 3", "Scattered 3", "Drop"], ["Target line only", "0.617", "0.609", "−0.008"],
-     ["±1 line", "0.645", "0.361", "−0.283"], ["±2 lines", "0.586", "0.299", "−0.286"], ["Whole article (3 seeds)", "0.592", "0.340", "−0.251"],
-     ["Target line + HMM", "0.615", "0.344", "−0.271"]])
+add("fig", "layout_test_bars", "Figure 5. The same three AI lines placed contiguously or scattered (T2 test, 228 articles). Bold: drop from contiguous to scattered. Whole article: mean of 3 seeds. Threshold fixed on T1 validation.", 1.0)
 add("p", "To test the cause we added an HMM as a reference. It treats the line model’s scores as observations of two hidden states, "
          "human and AI, with transition probabilities counted on training labels; its temperature and threshold are set on validation. "
          "It never reads the neighbouring text; it only adds the rule that neighbouring lines tend to share a label. Still, it raised "
@@ -234,35 +235,35 @@ add("h2", "7.2 Layout augmentation")
 add("p", "To reduce the reliance on layout we built augmented training sets from train articles only. D1 (+2,246 articles) inserts "
          "1–5 AI lines into the original, contiguously or apart. D2 (+6,629) adds 4,383 such articles and 2,246 full articles in "
          "which 1–4 lines were turned back to the original. The original training set is D0.")
-add("cap", "Table 10. Results by training data (whole-article model, test)")
-add("table", [2200, 1300, 1300, 1350, 1300, 1150], [["Train", "T1 F1", "Middle", "Contig. 3", "Scatt. 3", "FP"],
-     ["D0 (3 seeds)", "0.861", "0.637", "0.592", "0.340", "6.5%"], ["D1", "0.860", "0.663", "0.640", "0.471", "5.8%"],
-     ["D2 (2 seeds)", "0.825", "0.674", "0.669", "0.537", "8.1%"]])
-add("p", "D1 kept T1 performance and raised scattered-layout F1 from 0.340 to 0.471 (Table 10). D2 raised it to 0.537 but lost 0.036 on "
-         "T1 and increased false positives: more augmentation brings larger gains and larger costs. The scattered layout stays below "
+add("fig", "augment_bars", "Figure 6. Whole-article model trained on D0, D1 and D2 (test). Dashed line: the target-line-only model on the scattered layout (0.609).", 1.0)
+add("p", "D1 kept T1 performance and raised scattered-layout F1 from 0.340 to 0.471, with a human false-positive rate of 5.8% (Figure 6). D2 raised it to 0.537 but lost 0.036 on "
+         "T1 and raised false positives from 6.5% to 8.1%: more augmentation brings larger gains and larger costs. The scattered layout stays below "
          "the line-only model (0.609), so the problem is reduced, not solved. The line model did not change with D2 (0.682 → 0.684).")
 add("h2", "7.3 Unseen providers")
 add("p", "We removed one provider’s AI articles from training (human articles kept) and evaluated on that provider’s test articles, "
          "with the threshold chosen on validation without that provider. F1 fell from 0.875 to 0.688 for GPT (−0.186), from 0.876 to "
          "0.803 for Claude (−0.073) and from 0.880 to 0.720 for Gemini (−0.160), while the other providers stayed at 0.854–0.874. "
          "The detector partly memorises each provider’s style. Removing GPT also removes 56% of the AI training articles, so its drop "
-         "mixes two causes; Gemini is only 12% and still drops sharply.")
+         "mixes two causes; Gemini is only 12% and still drops sharply (Figure 7).")
+add("fig", "holdout_bars", "Figure 7. F1 on one provider's test articles when that provider is seen in training or held out. Thresholds are chosen on validation without the held-out provider.", 0.68)
 add("h2", "7.4 What gives AI lines away")
 add("p", "We compared the 21,513 lines of human training articles with the 20,575 lines of full rewrites (lines identical to the "
          "original excluded). Both cover every line position, so positional effects such as lead or quotation lines do not enter. "
          "We computed log-odds z-scores with an informative Dirichlet prior [8] (α₀ = 1000, words seen at least 30 times) and "
-         "counted occurrences per 1,000 lines (Table 11).")
-add("cap", "Table 11. Occurrences per 1,000 lines (train, human vs full)")
+         "counted occurrences per 1,000 lines (Figure 8, Table 9).")
+add("fig", "lang_words", "Figure 8. Words most typical of human lines (left) and AI lines (right): log-odds z-score, human articles vs full rewrites (train).", 1.0)
+add("cap", "Table 9. Occurrences per 1,000 lines (train, human vs full)")
 add("table", [3000, 1500, 1500, 2600], [["Expression", "Human", "AI", "Ratio"], ["관계자 (an official)", "27.9", "15.7", "human 1.8×"],
      ["따르면 (according to)", "24.1", "15.1", "human 1.6×"], ["ends in 말했다/밝혔다 (said)", "109.1", "76.3", "human 1.4×"],
      ["여러 (several)", "4.6", "18.1", "AI 3.9×"], ["뒤 (after)", "8.3", "28.2", "AI 3.4×"], ["가운데 (amid)", "12.8", "28.5", "AI 2.2×"],
      ["line has a digit", "510.5", "509.4", "same"]])
 add("p", "AI keeps the numbers, that is the facts, and changes how they are told: source attributions are 1.4–1.8 times rarer, and "
          "words that link events (뒤, 가운데) or generalise (여러) are 2.2–3.9 times more frequent. Providers also have their own "
-         "habits: Gemini starts 43.3 lines per 1,000 with ‘아울러’ (additionally), 12 times the human rate of 3.5, which fits its large "
+         "habits: Gemini starts 43.3 lines per 1,000 with ‘아울러’ (additionally), 12 times the human rate of 3.5 (Figure 9), which fits its large "
          "drop in Section 7.3. These readings come from frequency differences; we did not verify them line by line against the "
          "originals. Comparing partial rewrites instead would mix in position: AI lines then look three characters longer, but with "
          "positions matched there is no difference (69.8 vs 69.7 characters).")
+add("fig", "lang_connectives", "Figure 9. Lines starting with 아울러 (additionally), per 1,000 lines, by generator (train).", 0.47)
 add("h2", "7.5 Input-removal test")
 add("p", "We feed the final model modified test articles (marker words removed, line-initial connectives removed, punctuation "
          "removed, line order shuffled) and measure the change in F1. Marker words are chosen on train only. " + WAIT)
@@ -272,14 +273,16 @@ add("h1", "8. Final Model")
 add("p", "The final model averages article models trained on different data and adds the HMM. The current ensemble has six "
          "KLUE-RoBERTa-base article models (D0 with three seeds, D1, D2 with two seeds), whose log-odds are averaged without weights. "
          "The ensemble alone reaches T1 F1 0.876; with the HMM it reaches 0.883 with a human false-positive rate of 3.9%. The "
-         "combination was chosen by validation F1. Final configuration with KLUE-RoBERTa-large: " + WAIT + ".")
+         "combination was chosen by validation F1 (Figure 10). Final configuration with KLUE-RoBERTa-large: " + WAIT + ".")
 add("p", "The HMM gives the best result on contiguous edits but lowers scattered-layout F1 from 0.430 to 0.268. We therefore report "
          "both a setting that assumes contiguous edits (ensemble + HMM) and one that does not (ensemble only).")
+add("fig", "final_steps_bars", "Figure 10. Test AI-line F1 from the best classical method to the current final model. Ensemble: mean log-odds of six KLUE-RoBERTa-base article models; HMM settings chosen on validation.", 1.0)
 add("p", "Most remaining errors are in middle articles. Grouping AI lines by character similarity to the original line they replaced, "
          "lines that differ strongly from the original (similarity below 0.5) are recalled at 0.75 in middle articles but 0.95 in full "
          "articles, and lines nearly identical to the original (0.95 or above) are only 4% of middle AI lines. Position between human "
-         "lines, not closeness to the original, explains most misses. A logistic regression on hand-made features (marker words, "
+         "lines, not closeness to the original, explains most misses (Figure 11). A logistic regression on hand-made features (marker words, "
          "endings, connectives, length, position, article-level word balance) reached only test F1 0.559.")
+add("fig", "similarity_bars", "Figure 11. Recall of AI lines by character similarity to the original line they replaced, in full and middle articles (6-model ensemble, test).", 1.0)
 
 # ------------------------------------------------------------------ 9
 add("h1", "9. Conclusion and Limitations")
