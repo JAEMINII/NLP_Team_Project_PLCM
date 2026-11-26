@@ -13,6 +13,9 @@ T2 sets -> {val,test}_layout_scores.npy), --eval_only (load <out>/model_state.pt
 articles stay; validation and test are scored in full so the held-out provider can be evaluated separately).
 --perturb_dir D also scores every D/<name>.csv (perturbed copies of the test set from final_analysis.py
 perturb_build) -> perturb_<name>_scores.npy; works with --eval_only on a trained model.
+--head ctx replaces the linear head: each line representation is joined with its difference from the window mean
+(how the line differs from the rest of the article) and passed through a 1-layer BiLSTM over the window's lines
+(line order learned with the encoder instead of the HMM added afterwards); --head_lr sets the head's learning rate.
 Usage: !python klue_roberta_article.py --seed 20261120 --out /content/drive/MyDrive/PLCM_runs/klue_article
 """
 import argparse, csv, glob, json, os, random, subprocess, time
@@ -35,6 +38,8 @@ ap.add_argument("--layout_dir", default=None)
 ap.add_argument("--eval_only", action="store_true")
 ap.add_argument("--exclude_provider", choices=["openai", "anthropic", "google"], default=None)
 ap.add_argument("--perturb_dir", default=None)
+ap.add_argument("--head", choices=["linear", "ctx"], default="linear")
+ap.add_argument("--head_lr", type=float, default=None)
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
 IDS = {"train": "161S2yEVWt9pDvX6v9fTbLBjhg_lyVXMl", "validation": "1RdhPHjXfBz6Vf9p1ibpWKcIPYLEnOcCa",
@@ -90,7 +95,13 @@ print({s: (len(data[s]), len(W[s])) for s in W}, vars(args), flush=True)
 class Tagger(nn.Module):
     def __init__(self):
         super().__init__()
-        self.enc = AutoModel.from_pretrained(args.model); self.head = nn.Linear(self.enc.config.hidden_size, 1)
+        self.enc = AutoModel.from_pretrained(args.model); H = self.enc.config.hidden_size
+        if args.head == "ctx":   # line vs window mean (contrast) + a BiLSTM over the window's lines, learned with the encoder
+            self.drop = nn.Dropout(0.1)
+            self.lstm = nn.LSTM(2 * H, 256, batch_first=True, bidirectional=True)
+            self.head = nn.Linear(512, 1)
+        else:
+            self.head = nn.Linear(H, 1)
 
     def forward(self, ids, mask, tl, nlines):
         h = self.enc(input_ids=ids, attention_mask=mask).last_hidden_state.float()     # B x T x H
@@ -99,6 +110,14 @@ class Tagger(nn.Module):
         sums = torch.zeros(B * maxl + 1, H, device=ids.device).index_add_(0, seg.view(-1), h.view(-1, H))
         cnt = torch.zeros(B * maxl + 1, device=ids.device).index_add_(0, seg.view(-1), torch.ones(B * T, device=ids.device))
         rep = (sums[:-1] / cnt[:-1].clamp(min=1)[:, None]).view(B, maxl, H)
+        if args.head == "ctx":
+            valid = (torch.arange(maxl, device=ids.device)[None, :] < nlines[:, None]).float()      # B x maxl
+            mean = (rep * valid[..., None]).sum(1) / valid.sum(1, keepdim=True).clamp(min=1)       # B x H
+            x = self.drop(torch.cat([rep, rep - mean[:, None, :]], -1))
+            packed = nn.utils.rnn.pack_padded_sequence(x, nlines.cpu(), batch_first=True, enforce_sorted=False)
+            out, _ = self.lstm(packed)
+            rep = nn.utils.rnn.pad_packed_sequence(out, batch_first=True, total_length=maxl)[0].float()
+            rep = self.drop(rep)
         return self.head(rep).squeeze(-1)                                                # B x maxl logits
 
 
@@ -116,7 +135,9 @@ def batchify(ws, split):
 
 dev = "cuda"
 model = Tagger().to(dev)
-opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
+enc_p = list(model.enc.parameters()); enc_ids = {id(p) for p in enc_p}
+head_p = [p for p in model.parameters() if id(p) not in enc_ids]
+opt = torch.optim.AdamW([{"params": enc_p, "lr": args.lr}, {"params": head_p, "lr": args.head_lr or args.lr}], weight_decay=0.01)
 nb = (len(W["train"]) + args.batch - 1) // args.batch; steps = nb * args.epochs
 sch = get_linear_schedule_with_warmup(opt, int(0.06 * steps), steps)
 scaler = torch.amp.GradScaler("cuda")
