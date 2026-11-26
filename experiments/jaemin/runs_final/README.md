@@ -18,3 +18,18 @@ Ensembles were added afterwards from the stored scores with `ensemble_runs.py` (
 The ensemble + HMM has the best T1 validation F1 (0.878). The HMM imposes contiguous AI spans, so it lowers scattered-layout F1.
 
 Zero-shot Qwen2.5-1.5B (perplexity, Binoculars) is at chance (AUROC 0.49-0.53). The Kanana-2 zero-shot run failed (`trust_remote_code=True` missing) and was not repeated.
+
+## KLUE-RoBERTa-large (`large_final_kaggle.ipynb`, D1, lr 1e-5, batch 4)
+
+| run | val F1 | T1 F1 | middle F1 | human FP | T2 contig3 | T2 scatter3 | val F1 +HMM | T1 F1 +HMM | FP +HMM |
+|---|---|---|---|---|---|---|---|---|---|
+| large s1 | 0.876 | 0.875 | 0.716 | 0.054 | 0.693 | 0.478 | **0.891** | **0.891** | 0.034 |
+| large s2 | 0.807 | 0.825 | 0.573 | 0.054 | 0.553 | 0.369 | 0.812 | 0.826 | 0.054 |
+| ensemble large s1+s2 | 0.872 | 0.878 | 0.693 | 0.044 | 0.663 | 0.453 | 0.883 | 0.884 | 0.029 |
+| ensemble base6 + large s1 | 0.878 | 0.882 | 0.703 | 0.045 | 0.660 | 0.428 | 0.885 | 0.889 | 0.045 |
+| ensemble base6 + large s1+s2 | 0.876 | 0.880 | 0.694 | 0.048 | 0.662 | 0.433 | 0.885 | 0.888 | 0.037 |
+| ensemble base D1 + large s1+s2 | 0.873 | 0.878 | 0.688 | 0.039 | 0.679 | 0.463 | 0.886 | 0.887 | 0.032 |
+
+The two large seeds differ by 0.05 (s2 trained less well; validation shows it). By validation F1, large s1 + HMM is the
+best single configuration (T1 0.891); the 8-model ensemble + HMM (0.888) does not depend on one seed.
+`results/large/perturb_s{1,2}.md`: input-removal test (experiment I) on each large model.
