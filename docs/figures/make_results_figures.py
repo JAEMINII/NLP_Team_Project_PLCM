@@ -598,7 +598,36 @@ def clues_vs_encoder_bars():
     save("clues_vs_encoder_bars", b, w=Wc, h=Hc + 60)
 
 
-for f in (classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
+# slide 13: input-removal test on the KLUE-RoBERTa-large article model (D1, seed 1), test, validation threshold.
+# runs_final/results/large/perturb_s1.md. (label lines, share of test lines changed, F1, middle F1)
+PERTURB = [(["Original", "test"], None, 0.875, 0.716), (["No line-start", "connectives"], 0.106, 0.872, 0.709),
+           (["No AI-ward", "words"], 0.167, 0.834, 0.654), (["No human-ward", "words"], 0.382, 0.856, 0.705),
+           (["No marker", "words (both)"], 0.488, 0.804, 0.644), (["No", "punctuation"], 0.564, 0.817, 0.654),
+           (["Lines", "shuffled"], 1.0, 0.802, 0.548)]
+
+
+def perturb_bars():
+    Wc, Hc = 1600, 600
+    L, R, T, B, lo, hi = 100, 1570, 110, 440, 0.4, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    legend(b, L + 10, 30, [(MODEL_C, "all test lines"), (SCAT_C, "middle-inserted articles only")], 380)
+    axes(b, L, R, T, B, (0.4, 0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    gw = (R - L) / len(PERTURB); bw = 78
+    for i, (lines, share, f1v, mid) in enumerate(PERTURB):
+        cx = L + gw * (i + 0.5)
+        bars_with_values(b, cx, bw, 8, [f1v, mid], [MODEL_C, SCAT_C], Y, B, 20)
+        if i:
+            b.append(text(cx, Y(f1v) - 44, f"−{PERTURB[0][2] - f1v:.3f}", 23, INK, "middle", "bold"))
+        for j, ln in enumerate(lines):
+            b.append(text(cx, B + 36 + j * 26, ln, 21, INK, "middle"))
+        b.append(text(cx, B + 92, "—" if share is None else f"{share:.0%} of lines changed", 18, MUTED, "middle"))
+    b.append(f'<line x1="{L + gw:.1f}" x2="{L + gw:.1f}" y1="{T - 10}" y2="{B + 100}" stroke="{EDGE}" stroke-width="1.5" stroke-dasharray="6 6"/>')
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("perturb_bars", b, w=Wc, h=Hc)
+
+
+for f in (perturb_bars, classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
           lang_connectives, context_direction_bars, augment_bars, holdout_bars, final_steps_bars, similarity_bars,
           feature_selection_bars, lang_findings, lang_rate_table, clues_vs_encoder_bars):
     f()
