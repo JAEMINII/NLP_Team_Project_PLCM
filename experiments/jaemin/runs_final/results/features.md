@@ -31,3 +31,5 @@ Groups are added greedily by validation AUROC; test F1 uses the validation thres
 | punct: quote | -0.114 |
 | word 여러 (AI-ward) | 0.113 |
 | position: first line | 0.098 |
+
+Overlapping features share their weight and can get opposite signs (for example the word 말했다 and the ending 말했다.); read them together, and read weights by feature group rather than one by one.

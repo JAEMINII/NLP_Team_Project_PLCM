@@ -323,7 +323,9 @@ def perturb_eval(runs, pdir, run, out):
     text = (f"## Experiment I: what the model relies on (`{run}`, test, threshold {th:.3f} from validation)\n\n"
             + md_table(["test input", "lines changed", "F1", "AUROC", "middle F1", "F1 change"], rows)
             + "\n\nRemoved AI-ward words: " + ", ".join(rep["ai_ward_words"])
-            + "\n\nRemoved human-ward words: " + ", ".join(rep["human_ward_words"]) + "\n")
+            + "\n\nRemoved human-ward words: " + ", ".join(rep["human_ward_words"])
+            + "\n\nThe marker words are chosen by log-odds only, so they include function words (이, 그, 등, 위한, ...). "
+            "Dropping them removes more than style words and changes many lines (see 'lines changed').\n")
     os.makedirs(out, exist_ok=True); open(os.path.join(out, "perturb.md"), "w", encoding="utf-8").write(text)
     print(text)
 
@@ -389,7 +391,9 @@ def feature_model(data, out):
             "Groups are added greedily by validation AUROC; test F1 uses the validation threshold.\n\n"
             + md_table(["step", "feature group added", "validation AUROC", "test F1", "test AUROC"], rows)
             + "\n\n### Largest weights of the full model (standardised features; positive = AI-ward)\n\n"
-            + md_table(["feature", "weight"], [[n, float(v)] for n, v in top]) + "\n")
+            + md_table(["feature", "weight"], [[n, float(v)] for n, v in top])
+            + "\n\nOverlapping features share their weight and can get opposite signs (for example the word 말했다 and the"
+            " ending 말했다.); read them together, and read weights by feature group rather than one by one.\n")
     os.makedirs(out, exist_ok=True); open(os.path.join(out, "features.md"), "w", encoding="utf-8").write(text)
     print(text)
 
