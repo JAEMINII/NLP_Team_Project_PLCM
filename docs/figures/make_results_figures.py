@@ -611,7 +611,7 @@ def perturb_bars():
     L, R, T, B, lo, hi = 100, 1570, 110, 440, 0.4, 0.9
     Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
     b = []
-    legend(b, L + 10, 30, [(MODEL_C, "all test lines"), (SCAT_C, "middle-inserted articles only")], 380)
+    legend(b, L + 10, 30, [(MODEL_C, "all test lines"), (SCAT_C, "AI lines hidden mid-article (middle articles)")], 380)
     axes(b, L, R, T, B, (0.4, 0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
     gw = (R - L) / len(PERTURB); bw = 78
     for i, (lines, share, f1v, mid) in enumerate(PERTURB):
