@@ -111,12 +111,13 @@ def classical_bars():
 
 
 # ---------------------------------------------------------------- slide 8: step 3 (encoder) and step 4 (context)
-# (label lines, test AI-line F1, lines visible on each side of the target; 99 = whole article). klue_roberta_analysis.md 6.4
+# (label lines, test AI-line F1, lines visible on each side of the target; 99 = whole article).
+# Final Kaggle runs (runs_final/results/summary.md); whole article = mean of 3 seeds (0.861 ± 0.005)
 CTX = [(["Best classical", "(TF-IDF + LR)"], 0.559, 0),
-       (["Target line", "only"], 0.683, 0),
-       (["± 1 line"], 0.797, 1),
-       (["± 2 lines"], 0.822, 2),
-       (["Whole", "article"], 0.863, 99)]
+       (["Target line", "only"], 0.682, 0),
+       (["± 1 line"], 0.794, 1),
+       (["± 2 lines"], 0.824, 2),
+       (["Whole", "article"], 0.861, 99)]
 CTX_LIGHT, EDGE, MODEL_C = "#9ec3ef", "#c9c7bf", "#2a8c82"
 
 
