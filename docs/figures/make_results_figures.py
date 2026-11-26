@@ -505,36 +505,29 @@ def feature_selection_bars():
     save("feature_selection_bars", b, w=Wc, h=Hc)
 
 
-# slide 12 right column: findings of the language analysis as three cards (colour bar = group colour in the charts)
-FINDINGS = [(HUMAN_C, "Human: who said it", [("말했다", "said"), ("관계자는", "an official"), ("통해", "through")],
-             "facts are attributed to a source"),
-            (AI_C, "AI: how it happened", [("뒤", "after"), ("가운데", "amid"), ("여러", "several")],
-             ["events are linked into one smooth story,", "details made general"]),
-            ("#4285f4", "Each LLM: its own habit", None, None)]
+# slide 12 right column: findings of the language analysis, one plain black text block per image
+FINDINGS = [("lang_finding_human", "Human: who said it", [("말했다", "said"), ("관계자는", "an official"), ("통해", "through")],
+             ["→ facts are attributed to a source"]),
+            ("lang_finding_ai", "AI: how it happened", [("뒤", "after"), ("가운데", "amid"), ("여러", "several")],
+             ["→ events are linked into one smooth story,", "    details made general"]),
+            ("lang_finding_llm", "Each LLM: its own habit", None,
+             ["Gemini starts lines with <tspan font-weight=\"bold\">아울러</tspan>", "12× more often than humans"])]
 
 
 def lang_findings():
-    Wc, Hc = 760, 760
-    b = []
-    y = 20
-    for col, head, words, note in FINDINGS:
-        h = (170 if isinstance(note, str) else 204) if words else 170
-        b.append(f'<rect x="10" y="{y}" width="{Wc - 20}" height="{h}" rx="14" fill="#f6f5f1"/>')
-        b.append(f'<rect x="10" y="{y}" width="12" height="{h}" rx="6" fill="{col}"/>')
-        b.append(f'<text x="48" y="{y + 50}" font-size="34" font-weight="bold" fill="{col if col != HUMAN_C else INK}" {FKO}>{head}</text>')
+    Wc = 720
+    for name, head, words, lines in FINDINGS:
+        b = [f'<text x="10" y="44" font-size="34" font-weight="bold" fill="{INK}" {FKO}>{head}</text>']
+        y = 44
         if words:
-            parts = "".join(f'<tspan font-weight="bold" fill="{INK}">{k}</tspan><tspan font-size="24" fill="{SEC}"> {e}</tspan>'
-                            + ('<tspan fill="#b5b2a8">  ·  </tspan>' if i < len(words) - 1 else "") for i, (k, e) in enumerate(words))
-            b.append(f'<text x="48" y="{y + 102}" font-size="32" {FKO}>{parts}</text>')
-            for j, ln in enumerate([note] if isinstance(note, str) else note):
-                b.append(f'<text x="{48 if j == 0 else 82}" y="{y + 148 + j * 34}" font-size="26" fill="{SEC}" {FKO}>{"→ " if j == 0 else ""}{ln}</text>')
-        else:
-            b.append(f'<text x="48" y="{y + 102}" font-size="30" fill="{INK}" {FKO}>Gemini starts lines with '
-                     f'<tspan font-weight="bold">아울러</tspan></text>')
-            b.append(f'<text x="48" y="{y + 146}" font-size="30" fill="{INK}" {FKO}><tspan font-weight="bold" fill="{col}">12×</tspan>'
-                     f' more often than humans</text>')
-        y += h + 24
-    save("lang_findings", b, w=Wc, h=y)
+            y += 54
+            parts = "".join(f'<tspan font-weight="bold">{k}</tspan><tspan font-size="24"> {e}</tspan>' + ("<tspan>    </tspan>" if i < len(words) - 1 else "")
+                            for i, (k, e) in enumerate(words))
+            b.append(f'<text x="10" y="{y}" font-size="32" fill="{INK}" xml:space="preserve" {FKO}>{parts}</text>')
+        for ln in lines:
+            y += 44
+            b.append(f'<text x="10" y="{y}" font-size="28" fill="{INK}" xml:space="preserve" {FKO}>{ln}</text>')
+        save(name, b, w=Wc, h=y + 20)
 
 
 for f in (classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
