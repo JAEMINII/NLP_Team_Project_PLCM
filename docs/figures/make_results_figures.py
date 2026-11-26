@@ -175,9 +175,9 @@ def axes(b, L, R, T, B, ticks, Y, label):
     b.append(text(34, (T + B) / 2, label, 22, SEC, "middle", extra=f'transform="rotate(-90 34 {(T + B) / 2:.1f})"'))
 
 
-# (label lines, test AI-line F1, outlined = HMM). klue_roberta_analysis.md 6.4
-HINT = [(["Target line", "only"], 0.683, False), (["Target line", "+ HMM"], 0.832, True),
-        (["± 1 line"], 0.797, False), (["± 2 lines"], 0.822, False), (["Whole", "article"], 0.863, False)]
+# (label lines, test AI-line F1, outlined = HMM). Final Kaggle runs; whole article = mean of 3 seeds
+HINT = [(["Target line", "only"], 0.682, False), (["Target line", "+ HMM"], 0.831, True),
+        (["± 1 line"], 0.794, False), (["± 2 lines"], 0.824, False), (["Whole", "article"], 0.861, False)]
 
 
 def hmm_hint_bars():
@@ -201,11 +201,12 @@ def hmm_hint_bars():
     save("hmm_hint_bars", b, w=Wc, h=Hc)
 
 
-# (label lines, contiguous F1, scattered F1). runs/scatter_test/summary.json, 237 test articles x 2 layouts
-# drop = f1_drop_scatter_vs_contig as stored (4 decimals), shown rounded half up
-LAYOUT = [(["Target line", "only"], 0.6240, 0.6146, "0.0094"), (["± 1 line"], 0.6691, 0.3796, "0.2895"),
-          (["± 2 lines"], 0.6121, 0.3112, "0.3009"), (["Whole", "article"], 0.6244, 0.3645, "0.2599"),
-          (["Target line", "+ HMM"], 0.6201, 0.3567, "0.2634")]
+# (label lines, contiguous F1, scattered F1, drop). Final T2 test set (228 articles, each in both layouts),
+# metrics.json T2_test f1_by_kind contig3 / scatter3 (4 decimals); whole article = mean of 3 seeds
+# (contig3 0.6023 0.5775 0.5949, scatter3 0.3480 0.3466 0.3263). Drop from the 4-decimal values, shown rounded half up.
+LAYOUT = [(["Target line", "only"], 0.6169, 0.6094, "0.0075"), (["± 1 line"], 0.6446, 0.3612, "0.2834"),
+          (["± 2 lines"], 0.5857, 0.2993, "0.2864"), (["Whole", "article"], 0.5916, 0.3403, "0.2513"),
+          (["Target line", "+ HMM"], 0.6146, 0.3436, "0.2710")]
 SCAT_C = "#a9d6cf"
 
 

@@ -11,22 +11,22 @@
 <line x1="100" x2="980" y1="70.0" y2="70.0" stroke="#e1e0d9" stroke-width="1.5"/>
 <text x="86.0" y="78.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.9</text>
 <text x="34.0" y="250.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 34 250.0)">AI-line F1 (test)</text>
-<path d="M136.0,430 V270.3 Q136.0,265.3 141.0,265.3 H235.0 Q240.0,265.3 240.0,270.3 V430 Z" fill="#2a8c82"/>
-<text x="188.0" y="253.3" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.683</text>
+<path d="M136.0,430 V271.2 Q136.0,266.2 141.0,266.2 H235.0 Q240.0,266.2 240.0,271.2 V430 Z" fill="#2a8c82"/>
+<text x="188.0" y="254.2" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.682</text>
 <text x="188.0" y="468.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Target line</text>
 <text x="188.0" y="496.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >only</text>
-<path d="M312.0,430 V136.2 Q312.0,131.2 317.0,131.2 H411.0 Q416.0,131.2 416.0,136.2 V430 Z" fill="#d5ebe8" stroke="#2a8c82" stroke-width="2"/>
-<text x="364.0" y="119.2" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.832</text>
+<path d="M312.0,430 V137.1 Q312.0,132.1 317.0,132.1 H411.0 Q416.0,132.1 416.0,137.1 V430 Z" fill="#d5ebe8" stroke="#2a8c82" stroke-width="2"/>
+<text x="364.0" y="120.1" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.831</text>
 <text x="364.0" y="468.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Target line</text>
 <text x="364.0" y="496.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >+ HMM</text>
-<path d="M488.0,430 V167.7 Q488.0,162.7 493.0,162.7 H587.0 Q592.0,162.7 592.0,167.7 V430 Z" fill="#2a8c82"/>
-<text x="540.0" y="150.7" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.797</text>
+<path d="M488.0,430 V170.4 Q488.0,165.4 493.0,165.4 H587.0 Q592.0,165.4 592.0,170.4 V430 Z" fill="#2a8c82"/>
+<text x="540.0" y="153.4" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.794</text>
 <text x="540.0" y="468.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >± 1 line</text>
-<path d="M664.0,430 V145.2 Q664.0,140.2 669.0,140.2 H763.0 Q768.0,140.2 768.0,145.2 V430 Z" fill="#2a8c82"/>
-<text x="716.0" y="128.2" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.822</text>
+<path d="M664.0,430 V143.4 Q664.0,138.4 669.0,138.4 H763.0 Q768.0,138.4 768.0,143.4 V430 Z" fill="#2a8c82"/>
+<text x="716.0" y="126.4" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.824</text>
 <text x="716.0" y="468.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >± 2 lines</text>
-<path d="M840.0,430 V108.3 Q840.0,103.3 845.0,103.3 H939.0 Q944.0,103.3 944.0,108.3 V430 Z" fill="#2a8c82"/>
-<text x="892.0" y="91.3" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.863</text>
+<path d="M840.0,430 V110.1 Q840.0,105.1 845.0,105.1 H939.0 Q944.0,105.1 944.0,110.1 V430 Z" fill="#2a8c82"/>
+<text x="892.0" y="93.1" font-size="24" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.861</text>
 <text x="892.0" y="468.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Whole</text>
 <text x="892.0" y="496.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >article</text>
 <line x1="452.0" x2="452.0" y1="50" y2="520" stroke="#c9c7bf" stroke-width="1.5"/>
