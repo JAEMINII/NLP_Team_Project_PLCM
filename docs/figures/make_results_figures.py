@@ -530,8 +530,47 @@ def lang_findings():
         save(name, b, w=Wc, h=y + 20)
 
 
+# slide 12 table: occurrences per 1,000 lines, train split, human articles (21,513 lines) vs full AI rewrites
+# (20,575 changed lines). Counted with regexes: 관계자 / 따르면 / 여러 / 가운데 substring; 뒤 as a separate word;
+# said-type ending = line ends with 말했다|밝혔다|전했다|설명했다|강조했다|덧붙였다; digit = any 0-9.
+# (group, word, meaning, human, AI)
+RATES = [("Source", "관계자", "an official", 27.9, 15.7), ("Source", "따르면", "according to", 24.1, 15.1),
+         ("Source", "…말했다 / 밝혔다", "…said / stated", 109.1, 76.3),
+         ("Retelling", "여러", "several", 4.6, 18.1), ("Retelling", "뒤", "after", 8.3, 28.2),
+         ("Retelling", "가운데", "amid", 12.8, 28.5),
+         ("Facts", "numbers", "line has a digit", 510.5, 509.4)]
+
+
+def lang_rate_table():
+    cols = [("", 20, "start"), ("Word", 190, "start"), ("Human", 720, "end"), ("AI", 870, "end"), ("Ratio", 1060, "end")]
+    rh, y, Wt = 58, 70, 1080
+    b = [f'<line x1="10" x2="{Wt}" y1="{y - 46}" y2="{y - 46}" stroke="{RULE}" stroke-width="3"/>']
+    for name, x, anc in cols:
+        b.append(f'<text x="{x}" y="{y - 10}" font-size="28" font-weight="bold" fill="{INK}" text-anchor="{anc}" {FKO}>{name}</text>')
+    b.append(f'<line x1="10" x2="{Wt}" y1="{y + 6}" y2="{y + 6}" stroke="{RULE}" stroke-width="1.5"/>')
+    y += rh
+    prev = None
+    for g, w, mean, h, a in RATES:
+        if prev and g != prev:
+            b.append(f'<line x1="10" x2="{Wt}" y1="{y - rh + 20}" y2="{y - rh + 20}" stroke="{GRID}" stroke-width="1.5"/>')
+            y += 8
+        if g != prev:
+            b.append(f'<text x="20" y="{y}" font-size="28" font-weight="bold" fill="{INK}" {FKO}>{g}</text>')
+        hi, lo = max(h, a), min(h, a)
+        ratio = "same" if hi / lo < 1.05 else f'{"human" if h > a else "AI"} {hi / lo:.1f}×'
+        b.append(f'<text x="190" y="{y}" font-size="28" fill="{INK}" {FKO}><tspan font-weight="bold">{w}</tspan>'
+                 f'<tspan font-size="22" fill="{SEC}">  {mean}</tspan></text>')
+        for x, v, big in ((720, h, h > a * 1.05), (870, a, a > h * 1.05)):
+            b.append(f'<text x="{x}" y="{y}" font-size="28" fill="{INK}" text-anchor="end" font-weight="{"bold" if big else "normal"}" {FKO}>{v:.1f}</text>')
+        b.append(f'<text x="1060" y="{y}" font-size="28" fill="{INK}" text-anchor="end" font-weight="bold" {FKO}>{ratio}</text>')
+        prev = g; y += rh
+    b.append(f'<line x1="10" x2="{Wt}" y1="{y - rh + 20}" y2="{y - rh + 20}" stroke="{RULE}" stroke-width="3"/>')
+    b.append(f'<text x="10" y="{y + 16}" font-size="21" fill="{MUTED}" {FKO}>per 1,000 lines; human articles vs full AI rewrites (train split)</text>')
+    save("lang_rate_table", b, w=Wt + 20, h=y + 34)
+
+
 for f in (classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
           lang_connectives, context_direction_bars, augment_bars, holdout_bars, final_steps_bars, similarity_bars,
-          feature_selection_bars, lang_findings):
+          feature_selection_bars, lang_findings, lang_rate_table):
     f()
 print("ok")

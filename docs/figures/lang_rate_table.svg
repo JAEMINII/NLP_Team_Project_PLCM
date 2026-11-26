@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="584" viewBox="0 0 1100 584">
+<rect width="1100" height="584" fill="#ffffff"/>
+<line x1="10" x2="1080" y1="24" y2="24" stroke="#1f1f1e" stroke-width="3"/>
+<text x="20" y="60" font-size="28" font-weight="bold" fill="#1f1f1e" text-anchor="start" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"></text>
+<text x="190" y="60" font-size="28" font-weight="bold" fill="#1f1f1e" text-anchor="start" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">Word</text>
+<text x="720" y="60" font-size="28" font-weight="bold" fill="#1f1f1e" text-anchor="end" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">Human</text>
+<text x="870" y="60" font-size="28" font-weight="bold" fill="#1f1f1e" text-anchor="end" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">AI</text>
+<text x="1060" y="60" font-size="28" font-weight="bold" fill="#1f1f1e" text-anchor="end" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">Ratio</text>
+<line x1="10" x2="1080" y1="76" y2="76" stroke="#1f1f1e" stroke-width="1.5"/>
+<text x="20" y="128" font-size="28" font-weight="bold" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">Source</text>
+<text x="190" y="128" font-size="28" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"><tspan font-weight="bold">관계자</tspan><tspan font-size="22" fill="#52514e">  an official</tspan></text>
+<text x="720" y="128" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">27.9</text>
+<text x="870" y="128" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">15.7</text>
+<text x="1060" y="128" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">human 1.8×</text>
+<text x="190" y="186" font-size="28" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"><tspan font-weight="bold">따르면</tspan><tspan font-size="22" fill="#52514e">  according to</tspan></text>
+<text x="720" y="186" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">24.1</text>
+<text x="870" y="186" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">15.1</text>
+<text x="1060" y="186" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">human 1.6×</text>
+<text x="190" y="244" font-size="28" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"><tspan font-weight="bold">…말했다 / 밝혔다</tspan><tspan font-size="22" fill="#52514e">  …said / stated</tspan></text>
+<text x="720" y="244" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">109.1</text>
+<text x="870" y="244" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">76.3</text>
+<text x="1060" y="244" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">human 1.4×</text>
+<line x1="10" x2="1080" y1="264" y2="264" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="20" y="310" font-size="28" font-weight="bold" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">Retelling</text>
+<text x="190" y="310" font-size="28" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"><tspan font-weight="bold">여러</tspan><tspan font-size="22" fill="#52514e">  several</tspan></text>
+<text x="720" y="310" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">4.6</text>
+<text x="870" y="310" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">18.1</text>
+<text x="1060" y="310" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">AI 3.9×</text>
+<text x="190" y="368" font-size="28" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"><tspan font-weight="bold">뒤</tspan><tspan font-size="22" fill="#52514e">  after</tspan></text>
+<text x="720" y="368" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">8.3</text>
+<text x="870" y="368" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">28.2</text>
+<text x="1060" y="368" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">AI 3.4×</text>
+<text x="190" y="426" font-size="28" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"><tspan font-weight="bold">가운데</tspan><tspan font-size="22" fill="#52514e">  amid</tspan></text>
+<text x="720" y="426" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">12.8</text>
+<text x="870" y="426" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">28.5</text>
+<text x="1060" y="426" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">AI 2.2×</text>
+<line x1="10" x2="1080" y1="446" y2="446" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="20" y="492" font-size="28" font-weight="bold" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">Facts</text>
+<text x="190" y="492" font-size="28" fill="#1f1f1e" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"><tspan font-weight="bold">numbers</tspan><tspan font-size="22" fill="#52514e">  line has a digit</tspan></text>
+<text x="720" y="492" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">510.5</text>
+<text x="870" y="492" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="normal" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">509.4</text>
+<text x="1060" y="492" font-size="28" fill="#1f1f1e" text-anchor="end" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">same</text>
+<line x1="10" x2="1080" y1="512" y2="512" stroke="#1f1f1e" stroke-width="3"/>
+<text x="10" y="566" font-size="21" fill="#898781" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">per 1,000 lines; human articles vs full AI rewrites (train split)</text>
+</svg>
