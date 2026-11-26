@@ -28,7 +28,8 @@
 <text x="372.0" y="118.5" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.872</text>
 <path d="M419.0,440 V241.1 Q419.0,236.1 424.0,236.1 H492.0 Q497.0,236.1 497.0,241.1 V440 Z" fill="#a9d6cf"/>
 <text x="458.0" y="226.1" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.709</text>
-<text x="415.0" y="84.5" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.003</text>
+<text x="372.0" y="92.5" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.003</text>
+<text x="458.0" y="200.1" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.007</text>
 <text x="415.0" y="476.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >No line-start</text>
 <text x="415.0" y="502.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >connectives</text>
 <text x="415.0" y="532.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >11% of lines changed</text>
@@ -36,7 +37,8 @@
 <text x="582.0" y="143.6" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.834</text>
 <path d="M629.0,440 V277.4 Q629.0,272.4 634.0,272.4 H702.0 Q707.0,272.4 707.0,277.4 V440 Z" fill="#a9d6cf"/>
 <text x="668.0" y="262.4" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.654</text>
-<text x="625.0" y="109.6" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.041</text>
+<text x="582.0" y="117.6" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.041</text>
+<text x="668.0" y="236.4" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.062</text>
 <text x="625.0" y="476.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >No AI-ward</text>
 <text x="625.0" y="502.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >words</text>
 <text x="625.0" y="532.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >17% of lines changed</text>
@@ -44,7 +46,8 @@
 <text x="792.0" y="129.0" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.856</text>
 <path d="M839.0,440 V243.7 Q839.0,238.7 844.0,238.7 H912.0 Q917.0,238.7 917.0,243.7 V440 Z" fill="#a9d6cf"/>
 <text x="878.0" y="228.7" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.705</text>
-<text x="835.0" y="95.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.019</text>
+<text x="792.0" y="103.0" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.019</text>
+<text x="878.0" y="202.7" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.011</text>
 <text x="835.0" y="476.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >No human-ward</text>
 <text x="835.0" y="502.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >words</text>
 <text x="835.0" y="532.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >38% of lines changed</text>
@@ -52,7 +55,8 @@
 <text x="1002.0" y="163.4" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.804</text>
 <path d="M1049.0,440 V284.0 Q1049.0,279.0 1054.0,279.0 H1122.0 Q1127.0,279.0 1127.0,284.0 V440 Z" fill="#a9d6cf"/>
 <text x="1088.0" y="269.0" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.644</text>
-<text x="1045.0" y="129.4" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.071</text>
+<text x="1002.0" y="137.4" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.071</text>
+<text x="1088.0" y="243.0" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.072</text>
 <text x="1045.0" y="476.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >No marker</text>
 <text x="1045.0" y="502.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >words (both)</text>
 <text x="1045.0" y="532.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >49% of lines changed</text>
@@ -60,7 +64,8 @@
 <text x="1212.0" y="154.8" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.817</text>
 <path d="M1259.0,440 V277.4 Q1259.0,272.4 1264.0,272.4 H1332.0 Q1337.0,272.4 1337.0,277.4 V440 Z" fill="#a9d6cf"/>
 <text x="1298.0" y="262.4" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.654</text>
-<text x="1255.0" y="120.8" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.058</text>
+<text x="1212.0" y="128.8" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.058</text>
+<text x="1298.0" y="236.4" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.062</text>
 <text x="1255.0" y="476.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >No</text>
 <text x="1255.0" y="502.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >punctuation</text>
 <text x="1255.0" y="532.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >56% of lines changed</text>
@@ -68,7 +73,8 @@
 <text x="1422.0" y="164.7" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.802</text>
 <path d="M1469.0,440 V347.3 Q1469.0,342.3 1474.0,342.3 H1542.0 Q1547.0,342.3 1547.0,347.3 V440 Z" fill="#a9d6cf"/>
 <text x="1508.0" y="332.3" font-size="20" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.548</text>
-<text x="1465.0" y="130.7" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.073</text>
+<text x="1422.0" y="138.7" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.073</text>
+<text x="1508.0" y="306.3" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >−0.168</text>
 <text x="1465.0" y="476.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Lines</text>
 <text x="1465.0" y="502.0" font-size="21" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >shuffled</text>
 <text x="1465.0" y="532.0" font-size="18" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >100% of lines changed</text>
