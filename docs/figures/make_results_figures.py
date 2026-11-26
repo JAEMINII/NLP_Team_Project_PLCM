@@ -332,7 +332,128 @@ def lang_connectives():
     save("lang_connectives", b, w=Wc, h=Hc)
 
 
+# ---------------------------------------------------------------- final runs (experiments/jaemin/runs_final, Kaggle)
+# results/summary.md and holdout.md; test AI-line F1, thresholds from validation
+
+
+def bars_with_values(b, cx, bw, gap, vals, colours, Y, B, size=21):
+    n = len(vals); x0 = cx - (n * bw + (n - 1) * gap) / 2
+    for j, (v, c) in enumerate(zip(vals, colours)):
+        x = x0 + j * (bw + gap)
+        b.append(vbar(x, Y(v), bw, B, c))
+        b.append(text(x + bw / 2, Y(v) - 10, f"{v:.3f}", size, INK, "middle"))
+
+
+def legend(b, x, y, items, step):
+    for c, t in items:
+        b.append(f'<rect x="{x}" y="{y}" width="24" height="24" rx="4" fill="{c}"/>'); b.append(text(x + 34, y + 20, t, 23, INK)); x += step
+
+
+# context direction: (label lines, F1, lines before, lines after)
+PREV = [(["Target line", "only"], 0.682, 0, 0), (["2 preceding lines", "(GPT-Killer style)"], 0.763, 2, 0),
+        (["± 1 line"], 0.794, 1, 1), (["± 2 lines"], 0.824, 2, 2)]
+
+
+def context_direction_bars():
+    Wc, Hc = 1400, 560
+    L, R, T, B, lo, hi = 100, 1370, 70, 400, 0.5, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    axes(b, L, R, T, B, (0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    gw = (R - L) / len(PREV); bw = 130
+    for i, (lines, v, before, after) in enumerate(PREV):
+        cx = L + gw * (i + 0.5)
+        b.append(vbar(cx - bw / 2, Y(v), bw, B, MODEL_C))
+        b.append(text(cx, Y(v) - 12, f"{v:.3f}", 24, INK, "middle", "bold"))
+        n, sq, gap = 9, 16, 4
+        x0 = cx - (n * (sq + gap) - gap) / 2
+        for j in range(n):
+            d = j - n // 2
+            fill, st = (BLUE, "") if d == 0 else ((CTX_LIGHT, "") if -before <= d <= after else ("#ffffff", f' stroke="{EDGE}" stroke-width="1.5"'))
+            b.append(f'<rect x="{x0 + j * (sq + gap):.1f}" y="{B + 24}" width="{sq}" height="{sq}" rx="3" fill="{fill}"{st}/>')
+        for j, ln in enumerate(lines):
+            b.append(text(cx, B + 82 + j * 28, ln, 23, INK, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("context_direction_bars", b, w=Wc, h=Hc)
+
+
+# training data: (name, T1 F1, middle F1, T2 contig3, T2 scatter3); D0 = 3 seeds, D2 = 2 seeds (means)
+AUG = [("D0  original train (7,000)", 0.861, 0.637, 0.592, 0.340),
+       ("D1  + 2,246 augmented", 0.860, 0.663, 0.640, 0.471),
+       ("D2  + 6,629 augmented", 0.825, 0.674, 0.669, 0.537)]
+AUG_C = ["#cfe8e4", "#7fc0b6", MODEL_C]
+
+
+def augment_bars():
+    Wc, Hc = 1600, 580
+    L, R, T, B, lo, hi = 100, 1570, 110, 450, 0.2, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    legend(b, L + 10, 30, [(c, a[0]) for c, a in zip(AUG_C, AUG)], 480)
+    axes(b, L, R, T, B, (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    groups = [(["Original test (T1)"], 1), (["T1: middle-inserted", "articles only"], 2),
+              (["Layout test:", "3 contiguous lines"], 3), (["Layout test:", "3 scattered lines"], 4)]
+    gw = (R - L) / len(groups); bw = 92
+    for i, (lines, k) in enumerate(groups):
+        cx = L + gw * (i + 0.5)
+        bars_with_values(b, cx, bw, 10, [a[k] for a in AUG], AUG_C, Y, B)
+        for j, ln in enumerate(lines):
+            b.append(text(cx, B + 38 + j * 28, ln, 22, INK, "middle"))
+    cx = L + gw * 3.5; y = Y(0.609)   # target-line-only model on the scattered layout, for reference
+    b.append(f'<line x1="{cx - 175:.1f}" x2="{cx + 175:.1f}" y1="{y:.1f}" y2="{y:.1f}" stroke="{SEC}" stroke-width="2" stroke-dasharray="7 6"/>')
+    b.append(text(cx, y - 12, "target line only: 0.609", 20, SEC, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("augment_bars", b, w=Wc, h=Hc)
+
+
+# (provider, F1 with the provider in training, F1 with it held out, drop from unrounded F1); test articles of that provider
+HOLD = [("GPT (OpenAI)", 0.875, 0.688, 0.186), ("Claude (Anthropic)", 0.876, 0.803, 0.073), ("Gemini (Google)", 0.880, 0.720, 0.160)]
+
+
+def holdout_bars():
+    Wc, Hc = 1400, 560
+    L, R, T, B, lo, hi = 100, 1370, 120, 450, 0.5, 0.95
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    legend(b, L + 10, 30, [(MODEL_C, "provider seen in training"), (SCAT_C, "provider held out from training")], 420)
+    axes(b, L, R, T, B, (0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    gw = (R - L) / len(HOLD); bw = 130
+    for i, (name, seen, unseen, drop) in enumerate(HOLD):
+        cx = L + gw * (i + 0.5)
+        bars_with_values(b, cx, bw, 12, [seen, unseen], [MODEL_C, SCAT_C], Y, B, 24)
+        b.append(text(cx, Y(seen) - 52, f"−{drop:.3f}", 26, INK, "middle", "bold"))
+        b.append(text(cx, B + 40, name, 24, INK, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("holdout_bars", b, w=Wc, h=Hc)
+
+
+# step summary: (label lines, test F1, grey = classical baseline). Ensemble = mean log-odds of the six
+# KLUE-RoBERTa-base article models (D0 x3, D1, D2 x2); HMM temperature and threshold chosen on validation.
+STAIRS = [(["Best classical", "TF-IDF + LR"], 0.559, True), (["Encoder", "target line only"], 0.682, False),
+          (["Encoder", "whole article"], 0.861, False), (["Ensemble", "of 6 models"], 0.876, False),
+          (["Ensemble", "+ HMM"], 0.883, False)]
+
+
+def final_steps_bars():
+    Wc, Hc = 1600, 560
+    L, R, T, B, lo, hi = 100, 1570, 80, 430, 0.5, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    axes(b, L, R, T, B, (0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    gw = (R - L) / len(STAIRS); bw = 140
+    for i, (lines, v, grey) in enumerate(STAIRS):
+        cx = L + gw * (i + 0.5)
+        b.append(vbar(cx - bw / 2, Y(v), bw, B, GRAY_BAR if grey else MODEL_C))
+        b.append(text(cx, Y(v) - 12, f"{v:.3f}", 26, INK, "middle", "bold"))
+        if i:
+            b.append(text(cx, Y(v) - 46, f"+{v - STAIRS[i - 1][1]:.3f}", 22, SEC, "middle"))
+        b.append(text(cx, B + 40, lines[0], 24, INK, "middle", "bold"))
+        b.append(text(cx, B + 70, lines[1], 22, SEC, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("final_steps_bars", b, w=Wc, h=Hc)
+
+
 for f in (classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
-          lang_connectives):
+          lang_connectives, context_direction_bars, augment_bars, holdout_bars, final_steps_bars):
     f()
 print("ok")
