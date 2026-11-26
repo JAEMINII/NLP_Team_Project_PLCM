@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<rect width="1600" height="600" fill="#ffffff"/>
+<rect x="110" y="30" width="24" height="24" rx="4" fill="#2a8c82"/>
+<text x="144.0" y="50.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >fully rewritten articles</text>
+<rect x="530" y="30" width="24" height="24" rx="4" fill="#a9d6cf"/>
+<text x="564.0" y="50.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >AI lines inserted in the middle</text>
+<line x1="100" x2="1570" y1="430.0" y2="430.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="438.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.4</text>
+<line x1="100" x2="1570" y1="375.0" y2="375.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="383.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.5</text>
+<line x1="100" x2="1570" y1="320.0" y2="320.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="328.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.6</text>
+<line x1="100" x2="1570" y1="265.0" y2="265.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="273.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.7</text>
+<line x1="100" x2="1570" y1="210.0" y2="210.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="218.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.8</text>
+<line x1="100" x2="1570" y1="155.0" y2="155.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="163.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.9</text>
+<line x1="100" x2="1570" y1="100.0" y2="100.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="108.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >1.0</text>
+<text x="34.0" y="265.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 34 265.0)">recall of AI lines (test)</text>
+<path d="M122.0,430 V135.3 Q122.0,130.3 127.0,130.3 H237.0 Q242.0,130.3 242.0,135.3 V430 Z" fill="#2a8c82"/>
+<text x="182.0" y="120.3" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.945</text>
+<path d="M252.0,430 V244.1 Q252.0,239.1 257.0,239.1 H367.0 Q372.0,239.1 372.0,244.1 V430 Z" fill="#a9d6cf"/>
+<text x="312.0" y="229.1" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.747</text>
+<text x="247.0" y="468.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >&lt; 0.50</text>
+<text x="247.0" y="498.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >10% of middle AI lines</text>
+<path d="M416.0,430 V123.2 Q416.0,118.2 421.0,118.2 H531.0 Q536.0,118.2 536.0,123.2 V430 Z" fill="#2a8c82"/>
+<text x="476.0" y="108.2" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.967</text>
+<path d="M546.0,430 V244.7 Q546.0,239.7 551.0,239.7 H661.0 Q666.0,239.7 666.0,244.7 V430 Z" fill="#a9d6cf"/>
+<text x="606.0" y="229.7" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.746</text>
+<text x="541.0" y="468.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.50–0.70</text>
+<text x="541.0" y="498.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >23% of middle AI lines</text>
+<path d="M710.0,430 V129.8 Q710.0,124.8 715.0,124.8 H825.0 Q830.0,124.8 830.0,129.8 V430 Z" fill="#2a8c82"/>
+<text x="770.0" y="114.8" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.955</text>
+<path d="M840.0,430 V261.2 Q840.0,256.2 845.0,256.2 H955.0 Q960.0,256.2 960.0,261.2 V430 Z" fill="#a9d6cf"/>
+<text x="900.0" y="246.2" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.716</text>
+<text x="835.0" y="468.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.70–0.85</text>
+<text x="835.0" y="498.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >43% of middle AI lines</text>
+<path d="M1004.0,430 V140.8 Q1004.0,135.8 1009.0,135.8 H1119.0 Q1124.0,135.8 1124.0,140.8 V430 Z" fill="#2a8c82"/>
+<text x="1064.0" y="125.8" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.935</text>
+<path d="M1134.0,430 V327.2 Q1134.0,322.2 1139.0,322.2 H1249.0 Q1254.0,322.2 1254.0,327.2 V430 Z" fill="#a9d6cf"/>
+<text x="1194.0" y="312.2" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.596</text>
+<text x="1129.0" y="468.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.85–0.95</text>
+<text x="1129.0" y="498.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >19% of middle AI lines</text>
+<path d="M1298.0,430 V167.7 Q1298.0,162.7 1303.0,162.7 H1413.0 Q1418.0,162.7 1418.0,167.7 V430 Z" fill="#2a8c82"/>
+<text x="1358.0" y="152.7" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.886</text>
+<path d="M1428.0,430 V357.4 Q1428.0,352.4 1433.0,352.4 H1543.0 Q1548.0,352.4 1548.0,357.4 V430 Z" fill="#a9d6cf"/>
+<text x="1488.0" y="342.4" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.541</text>
+<text x="1423.0" y="468.0" font-size="23" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >≥ 0.95</text>
+<text x="1423.0" y="498.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >4% of middle AI lines</text>
+<text x="835.0" y="542.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >character similarity between the AI line and the original line it replaced</text>
+<line x1="100" x2="1570" y1="430" y2="430" stroke="#898781" stroke-width="2"/>
+</svg>

@@ -454,7 +454,58 @@ def final_steps_bars():
     save("final_steps_bars", b, w=Wc, h=Hc)
 
 
+# experiment K (runs_final/results/editdist.md): recall of AI lines by character similarity to the original line,
+# 6-model ensemble, test. (bin label, recall full rewrites, recall middle-inserted, share of middle AI lines in bin)
+SIM = [("&lt; 0.50", 0.945, 0.747, 10), ("0.50–0.70", 0.967, 0.746, 23), ("0.70–0.85", 0.955, 0.716, 43),
+       ("0.85–0.95", 0.935, 0.596, 19), ("≥ 0.95", 0.886, 0.541, 4)]
+
+
+def similarity_bars():
+    Wc, Hc = 1600, 580
+    L, R, T, B, lo, hi = 100, 1570, 100, 430, 0.4, 1.0
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    legend(b, L + 10, 30, [(MODEL_C, "fully rewritten articles"), (SCAT_C, "AI lines inserted in the middle")], 420)
+    axes(b, L, R, T, B, (0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0), Y, "recall of AI lines (test)")
+    gw = (R - L) / len(SIM); bw = 120
+    for i, (lab, full, mid, share) in enumerate(SIM):
+        cx = L + gw * (i + 0.5)
+        bars_with_values(b, cx, bw, 10, [full, mid], [MODEL_C, SCAT_C], Y, B, 22)
+        b.append(text(cx, B + 38, lab, 23, INK, "middle", "bold"))
+        b.append(text(cx, B + 68, f"{share}% of middle AI lines", 20, SEC, "middle"))
+    b.append(text((L + R) / 2, B + 112, "character similarity between the AI line and the original line it replaced", 22, SEC, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("similarity_bars", b, w=Wc, h=Hc + 20)
+
+
+# experiment J (runs_final/results/features.md): feature groups added greedily by validation AUROC; test F1
+FSEL = [("Article", "context", 0.518), ("+ Position", "", 0.535), ("+ Marker", "words", 0.547), ("+ Length", "", 0.552),
+        ("+ Sentence", "ending", 0.555), ("+ Connective", "", 0.557), ("+ Punctuation", "", 0.559)]
+
+
+def feature_selection_bars():
+    Wc, Hc = 1600, 560
+    L, R, T, B, lo, hi = 100, 1570, 60, 430, 0.5, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    axes(b, L, R, T, B, (0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    for v, lab in ((0.861, "encoder, whole article 0.861"), (0.682, "encoder, target line only 0.682")):
+        b.append(f'<line x1="{L}" x2="{R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{MODEL_C}" stroke-width="2.5" stroke-dasharray="9 7"/>')
+        b.append(text(R - 6, Y(v) + 30, lab, 22, MODEL_C, "end", "bold"))
+    gw = (R - L) / len(FSEL); bw = 120
+    for i, (l1, l2, v) in enumerate(FSEL):
+        cx = L + gw * (i + 0.5)
+        b.append(vbar(cx - bw / 2, Y(v), bw, B, GRAY_BAR))
+        b.append(text(cx, Y(v) - 12, f"{v:.3f}", 22, INK, "middle", "bold"))
+        b.append(text(cx, B + 38, l1, 22, INK, "middle"))
+        if l2:
+            b.append(text(cx, B + 66, l2, 22, INK, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("feature_selection_bars", b, w=Wc, h=Hc)
+
+
 for f in (classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
-          lang_connectives, context_direction_bars, augment_bars, holdout_bars, final_steps_bars):
+          lang_connectives, context_direction_bars, augment_bars, holdout_bars, final_steps_bars, similarity_bars,
+          feature_selection_bars):
     f()
 print("ok")
