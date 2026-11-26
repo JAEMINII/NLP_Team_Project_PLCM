@@ -625,7 +625,33 @@ def perturb_bars():
     save("perturb_bars", b, w=Wc, h=Hc)
 
 
-for f in (perturb_bars, classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
+# slide 13 (replaces perturb_bars on the slide): are the clues enough? Test AI-line F1, T1.
+# clues only = logistic regression on hand-made features (runs_final/results/features.md);
+# model = KLUE-RoBERTa-large article model, D1, seed 1 (results/large/perturb_s1.md)
+CLUE_TEST = [(["Clues only", "hand-made features"], 0.559, GRAY_BAR), (["Model", "original text"], 0.875, MODEL_C),
+             (["Model", "clue words removed"], 0.804, SCAT_C), (["Model", "lines shuffled"], 0.802, SCAT_C)]
+
+
+def clue_test_bars():
+    Wc, Hc = 1400, 560
+    L, R, T, B, lo, hi = 100, 1370, 60, 420, 0.4, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    axes(b, L, R, T, B, (0.4, 0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    gw = (R - L) / len(CLUE_TEST); bw = 160
+    for i, (lines, v, c) in enumerate(CLUE_TEST):
+        cx = L + gw * (i + 0.5)
+        b.append(vbar(cx - bw / 2, Y(v), bw, B, c))
+        b.append(text(cx, Y(v) - 12, f"{v:.3f}", 28, INK, "middle", "bold"))
+        b.append(text(cx, B + 40, lines[0], 25, INK, "middle", "bold"))
+        b.append(text(cx, B + 70, lines[1], 22, SEC, "middle"))
+    b.append(f'<line x1="{L + gw:.1f}" x2="{L + gw:.1f}" y1="{T - 10}" y2="{B + 85}" stroke="{EDGE}" stroke-width="1.5" stroke-dasharray="6 6"/>')
+    b.append(text(R, B + 120, "Model: KLUE-RoBERTa-large (best single model). Clue words: 40 marker words chosen on the train split.", 18, MUTED, "end"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("clue_test_bars", b, w=Wc, h=Hc)
+
+
+for f in (clue_test_bars, perturb_bars, classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
           lang_connectives, context_direction_bars, augment_bars, holdout_bars, final_steps_bars, similarity_bars,
           feature_selection_bars, lang_findings, lang_rate_table, clues_vs_encoder_bars):
     f()

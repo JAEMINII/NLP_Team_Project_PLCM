@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560">
+<rect width="1400" height="560" fill="#ffffff"/>
+<line x1="100" x2="1370" y1="420.0" y2="420.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="428.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.4</text>
+<line x1="100" x2="1370" y1="348.0" y2="348.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="356.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.5</text>
+<line x1="100" x2="1370" y1="276.0" y2="276.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="284.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.6</text>
+<line x1="100" x2="1370" y1="204.0" y2="204.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="212.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.7</text>
+<line x1="100" x2="1370" y1="132.0" y2="132.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="140.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.8</text>
+<line x1="100" x2="1370" y1="60.0" y2="60.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="68.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.9</text>
+<text x="34.0" y="240.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 34 240.0)">AI-line F1 (test)</text>
+<path d="M178.8,420 V310.5 Q178.8,305.5 183.8,305.5 H333.8 Q338.8,305.5 338.8,310.5 V420 Z" fill="#b5b2a8"/>
+<text x="258.8" y="293.5" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.559</text>
+<text x="258.8" y="460.0" font-size="25" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Clues only</text>
+<text x="258.8" y="490.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >hand-made features</text>
+<path d="M496.2,420 V83.0 Q496.2,78.0 501.2,78.0 H651.2 Q656.2,78.0 656.2,83.0 V420 Z" fill="#2a8c82"/>
+<text x="576.2" y="66.0" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.875</text>
+<text x="576.2" y="460.0" font-size="25" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Model</text>
+<text x="576.2" y="490.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >original text</text>
+<path d="M813.8,420 V134.1 Q813.8,129.1 818.8,129.1 H968.8 Q973.8,129.1 973.8,134.1 V420 Z" fill="#a9d6cf"/>
+<text x="893.8" y="117.1" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.804</text>
+<text x="893.8" y="460.0" font-size="25" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Model</text>
+<text x="893.8" y="490.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >clue words removed</text>
+<path d="M1131.2,420 V135.6 Q1131.2,130.6 1136.2,130.6 H1286.2 Q1291.2,130.6 1291.2,135.6 V420 Z" fill="#a9d6cf"/>
+<text x="1211.2" y="118.6" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.802</text>
+<text x="1211.2" y="460.0" font-size="25" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Model</text>
+<text x="1211.2" y="490.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >lines shuffled</text>
+<line x1="417.5" x2="417.5" y1="50" y2="505" stroke="#c9c7bf" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="1370.0" y="540.0" font-size="18" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Model: KLUE-RoBERTa-large (best single model). Clue words: 40 marker words chosen on the train split.</text>
+<line x1="100" x2="1370" y1="420" y2="420" stroke="#898781" stroke-width="2"/>
+</svg>
