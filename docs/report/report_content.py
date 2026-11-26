@@ -107,7 +107,10 @@ add("p", "A shared checker verified line counts, leaked strings such as titles o
          "generation failures). Of the 8,000 AI rewrites, 4,982 passed every check; the 3,018 that kept a review flag were included "
          "after discussion.")
 add("p", "Within rewritten spans, 1,862 AI lines are character-identical to the original. Their label records a generation step, but "
-         "their text does not differ. These lines are excluded from the training loss and kept in validation and test.")
+         "their text does not differ. About 90% of them contain quotation marks, against about 25% of other lines: the generators "
+         "mostly kept direct quotes unchanged. These lines are excluded from the training loss and kept in validation and test, so "
+         "that evaluation labels follow the same definition as the dataset. A text-only detector cannot separate them, so keeping "
+         "them can only lower the reported recall and F1.")
 add("h2", "3.6 Splits")
 add("p", "Articles are split into train 7,000, validation 1,500 and test 1,500, with the same type proportions and generator mix in "
          "each split. The detector sees only the article body, never the rewritten positions, the generator or review information. "
