@@ -1,0 +1,4 @@
+klue-roberta-large_ctxhead_D1_s1
+klue-roberta_article_D0_s1
+klue-roberta-large_ctxhead_D1_s2
+klue-roberta_ctxhead_D1_s2

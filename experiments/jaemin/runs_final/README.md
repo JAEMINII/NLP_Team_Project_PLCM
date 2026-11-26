@@ -33,3 +33,22 @@ Zero-shot Qwen2.5-1.5B (perplexity, Binoculars) is at chance (AUROC 0.49-0.53). 
 The two large seeds differ by 0.05 (s2 trained less well; validation shows it). By validation F1, large s1 + HMM is the
 best single configuration (T1 0.891); the 8-model ensemble + HMM (0.888) does not depend on one seed.
 `results/large/perturb_s{1,2}.md`: input-removal test (experiment I) on each large model.
+
+## Context-contrast + BiLSTM head (`--head ctx`, `ctxhead_kaggle.ipynb`, D1)
+
+Same encoder, data and evaluation; only the output layer changes (line vs window mean, BiLSTM over lines).
+
+| setting | T1 F1 | middle F1 | human FP | T2 scatter3 | T1 F1 +HMM |
+|---|---|---|---|---|---|
+| base, linear head (1 seed) | 0.860 | 0.663 | 0.058 | 0.471 | 0.872 |
+| base, ctx head (2 seeds) | 0.872 ± 0.002 | 0.711 | 0.061 | 0.452 | 0.881 |
+| large, linear head (3 seeds) | 0.860 ± 0.025 | 0.671 | 0.057 | 0.449 | 0.870 |
+| large, ctx head (2 seeds) | **0.887 ± 0.001** | **0.743** | **0.047** | **0.512** | **0.903** |
+
+## Final model (`ensemble_final`)
+
+Chosen on T1 validation F1 with HMM (0.905): mean log-odds of large ctx s1, large ctx s2, base ctx s2 and large linear s3,
+selected greedily among the ctxhead notebook's runs. T1 test F1 0.894 (raw), **0.910 with HMM**, AUROC 0.978,
+middle F1 0.755 (raw), human FP 2.7% (HMM), T2 scatter3 0.512 (raw) / 0.253 (HMM).
+Close alternatives: greedy over all 13 runs (`ensemble_selected_all`, validation 0.903 → test 0.907) and the two
+large ctx models (`ensemble_large_ctx2`, 0.904 → 0.908).
