@@ -312,9 +312,9 @@ CONN = [("Human", HUMAN_C, 3.5, 15.6), ("GPT Sol", "#10a37f", 2.3, 3.5), ("GPT L
 
 
 def lang_connectives():
-    Wc, Hc = 1600, 520
+    Wc, Hc = 800, 520
     b = []
-    for p, (word, gloss, col, hi) in enumerate((("아울러", "additionally", 2, 48), ("특히", "especially", 3, 20))):
+    for p, (word, gloss, col, hi) in enumerate((("아울러", "additionally", 2, 48),)):   # 특히 panel dropped for the slides
         L, R, T, B = 110 + p * 790, 760 + p * 790, 90, 400
         Y = lambda v: B - v / hi * (B - T)
         b.append(f'<text x="{L}" y="45" font-size="30" fill="{INK}" font-weight="bold" {FKO}>“{word}…”'

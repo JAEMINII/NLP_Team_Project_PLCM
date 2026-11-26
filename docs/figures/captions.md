@@ -27,4 +27,4 @@ Drawn by `make_results_figures.py`. All numbers are test-set results with thresh
 | 9 (right) | `layout_test_bars` | **Contiguity test.** AI-line F1 on 228 test articles, each shown with three AI lines placed contiguously and scattered. Bold: drop from contiguous to scattered. Whole article: mean of 3 seeds. |
 | 10 | `llm_lora_bars` | **LLM + LoRA vs. encoders.** Test AI-line F1. Kanana-2 1.3B is fine-tuned with LoRA (19M trained parameters, 1 epoch). KoELECTRA and Kanana: Minseo's final runs; KLUE-RoBERTa: earlier runs, to be replaced by the final notebook. |
 | 11 (top) | `lang_words` | **Words that give AI lines away.** Log-odds z-score of words in fully AI-rewritten articles vs. human articles (train split, words seen at least 30 times); both cover every line position. |
-| 11 (bottom) | `lang_connectives` | **Each generator has its own habits.** Lines starting with 아울러 ("additionally") or 특히 ("especially"), per 1,000 lines. |
+| 11 (bottom) | `lang_connectives` | **Each generator has its own habits.** Lines starting with 아울러 ("additionally"), per 1,000 lines. |

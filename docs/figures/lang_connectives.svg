@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">
-<rect width="1600" height="520" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+<rect width="800" height="520" fill="#ffffff"/>
 <text x="110" y="45" font-size="30" fill="#1f1f1e" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">“아울러…”<tspan font-size="22" font-weight="normal" fill="#52514e"> additionally</tspan></text>
 <line x1="110" x2="760" y1="400.0" y2="400.0" stroke="#e1e0d9" stroke-width="1.5"/>
 <text x="98.0" y="407.0" font-size="19" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0</text>
@@ -39,44 +39,5 @@
 <text x="713.6" y="428.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Gemini</text>
 <text x="713.6" y="451.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Argon</text>
 <line x1="110" x2="760" y1="400" y2="400" stroke="#898781" stroke-width="2"/>
-<text x="900" y="45" font-size="30" fill="#1f1f1e" font-weight="bold" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">“특히…”<tspan font-size="22" font-weight="normal" fill="#52514e"> especially</tspan></text>
-<line x1="900" x2="1550" y1="400.0" y2="400.0" stroke="#e1e0d9" stroke-width="1.5"/>
-<text x="888.0" y="407.0" font-size="19" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0</text>
-<line x1="900" x2="1550" y1="322.5" y2="322.5" stroke="#e1e0d9" stroke-width="1.5"/>
-<text x="888.0" y="329.5" font-size="19" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >5</text>
-<line x1="900" x2="1550" y1="245.0" y2="245.0" stroke="#e1e0d9" stroke-width="1.5"/>
-<text x="888.0" y="252.0" font-size="19" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >10</text>
-<line x1="900" x2="1550" y1="167.5" y2="167.5" stroke="#e1e0d9" stroke-width="1.5"/>
-<text x="888.0" y="174.5" font-size="19" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >15</text>
-<line x1="900" x2="1550" y1="90.0" y2="90.0" stroke="#e1e0d9" stroke-width="1.5"/>
-<text x="888.0" y="97.0" font-size="19" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >20</text>
-<path d="M917.6,400 V163.2 Q917.6,158.2 922.6,158.2 H970.2 Q975.2,158.2 975.2,163.2 V400 Z" fill="#8a877e"/>
-<text x="946.4" y="149.2" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >15.6</text>
-<text x="946.4" y="428.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Human</text>
-<path d="M1010.5,400 V350.8 Q1010.5,345.8 1015.5,345.8 H1063.1 Q1068.1,345.8 1068.1,350.8 V400 Z" fill="#10a37f"/>
-<text x="1039.3" y="336.8" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >3.5</text>
-<text x="1039.3" y="428.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >GPT</text>
-<text x="1039.3" y="451.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Sol</text>
-<path d="M1103.4,400 V358.5 Q1103.4,353.5 1108.4,353.5 H1155.9 Q1160.9,353.5 1160.9,358.5 V400 Z" fill="#10a37f"/>
-<text x="1132.1" y="344.5" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >3.0</text>
-<text x="1132.1" y="428.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >GPT</text>
-<text x="1132.1" y="451.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Luna</text>
-<path d="M1196.2,400 V319.8 Q1196.2,314.8 1201.2,314.8 H1248.8 Q1253.8,314.8 1253.8,319.8 V400 Z" fill="#10a37f"/>
-<text x="1225.0" y="305.8" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >5.5</text>
-<text x="1225.0" y="428.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >GPT</text>
-<text x="1225.0" y="451.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Astra</text>
-<path d="M1289.1,400 V358.5 Q1289.1,353.5 1294.1,353.5 H1341.6 Q1346.6,353.5 1346.6,358.5 V400 Z" fill="#d97757"/>
-<text x="1317.9" y="344.5" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >3.0</text>
-<text x="1317.9" y="428.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Claude</text>
-<text x="1317.9" y="451.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Sonnet</text>
-<path d="M1381.9,400 V347.6 Q1381.9,342.6 1386.9,342.6 H1434.5 Q1439.5,342.6 1439.5,347.6 V400 Z" fill="#d97757"/>
-<text x="1410.7" y="333.6" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >3.7</text>
-<text x="1410.7" y="428.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Claude</text>
-<text x="1410.7" y="451.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Opus</text>
-<path d="M1474.8,400 V163.2 Q1474.8,158.2 1479.8,158.2 H1527.4 Q1532.4,158.2 1532.4,163.2 V400 Z" fill="#4285f4"/>
-<text x="1503.6" y="149.2" font-size="19" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >15.6</text>
-<text x="1503.6" y="428.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Gemini</text>
-<text x="1503.6" y="451.0" font-size="18" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Argon</text>
-<line x1="900" x2="1550" y1="400" y2="400" stroke="#898781" stroke-width="2"/>
 <text x="34.0" y="245.0" font-size="19" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 34 245)">lines starting with the word, per 1,000</text>
 </svg>
