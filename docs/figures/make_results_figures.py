@@ -429,16 +429,17 @@ def holdout_bars():
     save("holdout_bars", b, w=Wc, h=Hc)
 
 
-# step summary: (label lines, test F1, grey = classical baseline). Ensemble = mean log-odds of the six
-# KLUE-RoBERTa-base article models (D0 x3, D1, D2 x2); HMM temperature and threshold chosen on validation.
+# step summary: (label lines, test F1, grey = classical baseline). runs_final README:
+# whole article = base, 3 seeds; new head = KLUE-RoBERTa-large with the ctx head (D1, 2 seeds, mean);
+# final = validation-selected ensemble (large ctx x2, base ctx, large linear) + HMM, chosen on validation.
 STAIRS = [(["Best classical", "TF-IDF + LR"], 0.559, True), (["Encoder", "target line only"], 0.682, False),
-          (["Encoder", "whole article"], 0.861, False), (["Ensemble", "of 6 models"], 0.876, False),
-          (["Ensemble", "+ HMM"], 0.883, False)]
+          (["Encoder", "whole article"], 0.861, False), (["Large + new head", "contrast + BiLSTM"], 0.887, False),
+          (["Final", "ensemble + HMM"], 0.910, False)]
 
 
 def final_steps_bars():
     Wc, Hc = 1600, 560
-    L, R, T, B, lo, hi = 100, 1570, 80, 430, 0.5, 0.9
+    L, R, T, B, lo, hi = 100, 1570, 80, 430, 0.5, 0.95
     Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
     b = []
     axes(b, L, R, T, B, (0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
@@ -646,12 +647,39 @@ def clue_test_bars():
         b.append(text(cx, B + 40, lines[0], 25, INK, "middle", "bold"))
         b.append(text(cx, B + 70, lines[1], 22, SEC, "middle"))
     b.append(f'<line x1="{L + gw:.1f}" x2="{L + gw:.1f}" y1="{T - 10}" y2="{B + 85}" stroke="{EDGE}" stroke-width="1.5" stroke-dasharray="6 6"/>')
-    b.append(text(R, B + 120, "Model: KLUE-RoBERTa-large (best single model). Clue words: 40 marker words chosen on the train split.", 18, MUTED, "end"))
+    b.append(text(R, B + 120, "Model: KLUE-RoBERTa-large article model (linear head, seed 1). Clue words: 40 marker words chosen on the train split.", 18, MUTED, "end"))
     b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
     save("clue_test_bars", b, w=Wc, h=Hc)
 
 
-for f in (clue_test_bars, perturb_bars, classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
+# slide 14: the new head (line vs article mean + BiLSTM) against the linear head, same encoder, data (D1) and
+# evaluation. Seed means (base linear 1 seed, base ctx 2, large linear 3, large ctx 2). (group, metric index)
+HEAD = {"base": {"linear": (0.860, 0.663), "ctx": (0.872, 0.711)},
+        "large": {"linear": (0.860, 0.671), "ctx": (0.887, 0.743)}}
+
+
+def head_effect_bars():
+    Wc, Hc = 1400, 580
+    L, R, T, B, lo, hi = 100, 1370, 110, 440, 0.5, 0.95
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    legend(b, L + 10, 30, [(SCAT_C, "linear head"), (MODEL_C, "new head (contrast + BiLSTM)")], 300)
+    axes(b, L, R, T, B, (0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    groups = [("base", 0, ["KLUE-RoBERTa-base", "all test lines"]), ("base", 1, ["KLUE-RoBERTa-base", "AI lines hidden mid-article"]),
+              ("large", 0, ["KLUE-RoBERTa-large", "all test lines"]), ("large", 1, ["KLUE-RoBERTa-large", "AI lines hidden mid-article"])]
+    gw = (R - L) / len(groups); bw = 100
+    for i, (m, k, lines) in enumerate(groups):
+        cx = L + gw * (i + 0.5)
+        bars_with_values(b, cx, bw, 10, [HEAD[m]["linear"][k], HEAD[m]["ctx"][k]], [SCAT_C, MODEL_C], Y, B, 22)
+        b.append(text(cx, B + 38, lines[0], 22, INK, "middle", "bold"))
+        b.append(text(cx, B + 66, lines[1], 20, SEC, "middle"))
+    b.append(f'<line x1="{L + gw * 2:.1f}" x2="{L + gw * 2:.1f}" y1="{T - 10}" y2="{B + 80}" stroke="{EDGE}" stroke-width="1.5" stroke-dasharray="6 6"/>')
+    b.append(text(R, B + 115, "Seed means; large linear head 0.825–0.879 over 3 seeds, new head 0.886 / 0.888.", 18, MUTED, "end"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("head_effect_bars", b, w=Wc, h=Hc)
+
+
+for f in (head_effect_bars, clue_test_bars, perturb_bars, classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
           lang_connectives, context_direction_bars, augment_bars, holdout_bars, final_steps_bars, similarity_bars,
           feature_selection_bars, lang_findings, lang_rate_table, clues_vs_encoder_bars):
     f()

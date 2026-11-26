@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="580" viewBox="0 0 1400 580">
+<rect width="1400" height="580" fill="#ffffff"/>
+<rect x="110" y="30" width="24" height="24" rx="4" fill="#a9d6cf"/>
+<text x="144.0" y="50.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >linear head</text>
+<rect x="410" y="30" width="24" height="24" rx="4" fill="#2a8c82"/>
+<text x="444.0" y="50.0" font-size="23" fill="#1f1f1e" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >new head (contrast + BiLSTM)</text>
+<line x1="100" x2="1370" y1="440.0" y2="440.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="448.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.5</text>
+<line x1="100" x2="1370" y1="366.7" y2="366.7" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="374.7" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.6</text>
+<line x1="100" x2="1370" y1="293.3" y2="293.3" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="301.3" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.7</text>
+<line x1="100" x2="1370" y1="220.0" y2="220.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="228.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.8</text>
+<line x1="100" x2="1370" y1="146.7" y2="146.7" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="154.7" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.9</text>
+<text x="34.0" y="275.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 34 275.0)">AI-line F1 (test)</text>
+<path d="M153.8,440 V181.0 Q153.8,176.0 158.8,176.0 H248.8 Q253.8,176.0 253.8,181.0 V440 Z" fill="#a9d6cf"/>
+<text x="203.8" y="166.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.860</text>
+<path d="M263.8,440 V172.2 Q263.8,167.2 268.8,167.2 H358.8 Q363.8,167.2 363.8,172.2 V440 Z" fill="#2a8c82"/>
+<text x="313.8" y="157.2" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.872</text>
+<text x="258.8" y="478.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >KLUE-RoBERTa-base</text>
+<text x="258.8" y="506.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >all test lines</text>
+<path d="M471.2,440 V325.5 Q471.2,320.5 476.2,320.5 H566.2 Q571.2,320.5 571.2,325.5 V440 Z" fill="#a9d6cf"/>
+<text x="521.2" y="310.5" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.663</text>
+<path d="M581.2,440 V290.3 Q581.2,285.3 586.2,285.3 H676.2 Q681.2,285.3 681.2,290.3 V440 Z" fill="#2a8c82"/>
+<text x="631.2" y="275.3" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.711</text>
+<text x="576.2" y="478.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >KLUE-RoBERTa-base</text>
+<text x="576.2" y="506.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >AI lines hidden mid-article</text>
+<path d="M788.8,440 V181.0 Q788.8,176.0 793.8,176.0 H883.8 Q888.8,176.0 888.8,181.0 V440 Z" fill="#a9d6cf"/>
+<text x="838.8" y="166.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.860</text>
+<path d="M898.8,440 V161.2 Q898.8,156.2 903.8,156.2 H993.8 Q998.8,156.2 998.8,161.2 V440 Z" fill="#2a8c82"/>
+<text x="948.8" y="146.2" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.887</text>
+<text x="893.8" y="478.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >KLUE-RoBERTa-large</text>
+<text x="893.8" y="506.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >all test lines</text>
+<path d="M1106.2,440 V319.6 Q1106.2,314.6 1111.2,314.6 H1201.2 Q1206.2,314.6 1206.2,319.6 V440 Z" fill="#a9d6cf"/>
+<text x="1156.2" y="304.6" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.671</text>
+<path d="M1216.2,440 V266.8 Q1216.2,261.8 1221.2,261.8 H1311.2 Q1316.2,261.8 1316.2,266.8 V440 Z" fill="#2a8c82"/>
+<text x="1266.2" y="251.8" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.743</text>
+<text x="1211.2" y="478.0" font-size="22" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >KLUE-RoBERTa-large</text>
+<text x="1211.2" y="506.0" font-size="20" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >AI lines hidden mid-article</text>
+<line x1="735.0" x2="735.0" y1="100" y2="520" stroke="#c9c7bf" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="1370.0" y="555.0" font-size="18" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >Seed means; large linear head 0.825–0.879 over 3 seeds, new head 0.886 / 0.888.</text>
+<line x1="100" x2="1370" y1="440" y2="440" stroke="#898781" stroke-width="2"/>
+</svg>
