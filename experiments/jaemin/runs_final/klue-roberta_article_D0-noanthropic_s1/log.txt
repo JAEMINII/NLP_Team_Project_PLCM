@@ -1,0 +1,59 @@
+{'train': (5250, 9360), 'validation': (1500, 2640), 'test': (1500, 2724), 'validation_layout': (916, 1598), 'test_layout': (912, 1662)} {'seed': 20261120, 'out': '/kaggle/working/PLCM_runs/klue-roberta_article_D0-noanthropic_s1', 'model': 'klue/roberta-base', 'epochs': 3, 'lr': 3e-05, 'batch': 8, 'maxlen': 512, 'line_max': 128, 'span_loss': 0.0, 'train_csv': None, 'layout_dir': '/tmp/plcm/data', 'eval_only': False, 'exclude_provider': 'anthropic'}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2678.41it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: klue/roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+train windows 9360, steps 3510
+/tmp/plcm/klue_roberta_article.py:141: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); scaler.step(opt); scaler.update(); sch.step(); step += 1
+ep 0 step 100/3510 loss 0.5748 23s
+ep 0 step 200/3510 loss 0.6914 46s
+ep 0 step 300/3510 loss 0.4404 69s
+ep 0 step 400/3510 loss 0.2899 92s
+ep 0 step 500/3510 loss 0.3331 115s
+ep 0 step 600/3510 loss 0.1711 138s
+ep 0 step 700/3510 loss 0.3205 161s
+ep 0 step 800/3510 loss 0.5034 184s
+ep 0 step 900/3510 loss 0.2950 207s
+ep 0 step 1000/3510 loss 0.5276 231s
+ep 0 step 1100/3510 loss 0.9662 254s
+saved checkpoint after epoch 0
+ep 1 step 1200/3510 loss 0.3354 279s
+ep 1 step 1300/3510 loss 0.0613 302s
+ep 1 step 1400/3510 loss 0.1718 325s
+ep 1 step 1500/3510 loss 0.1136 349s
+ep 1 step 1600/3510 loss 0.1646 372s
+ep 1 step 1700/3510 loss 0.1971 395s
+ep 1 step 1800/3510 loss 0.2449 419s
+ep 1 step 1900/3510 loss 0.0602 442s
+ep 1 step 2000/3510 loss 0.0859 465s
+ep 1 step 2100/3510 loss 0.3208 489s
+ep 1 step 2200/3510 loss 0.1480 512s
+ep 1 step 2300/3510 loss 0.2390 535s
+saved checkpoint after epoch 1
+ep 2 step 2400/3510 loss 0.1275 560s
+ep 2 step 2500/3510 loss 0.1523 584s
+ep 2 step 2600/3510 loss 0.0083 607s
+ep 2 step 2700/3510 loss 0.0255 630s
+ep 2 step 2800/3510 loss 0.0776 654s
+ep 2 step 2900/3510 loss 0.4664 677s
+ep 2 step 3000/3510 loss 0.0872 700s
+ep 2 step 3100/3510 loss 0.0379 724s
+ep 2 step 3200/3510 loss 0.0639 747s
+ep 2 step 3300/3510 loss 0.2260 770s
+ep 2 step 3400/3510 loss 0.0138 794s
+ep 2 step 3500/3510 loss 0.0546 817s
+saved checkpoint after epoch 2
+saved T2 layout scores
+REPORT_JSON {"args": {"seed": 20261120, "out": "/kaggle/working/PLCM_runs/klue-roberta_article_D0-noanthropic_s1", "model": "klue/roberta-base", "epochs": 3, "lr": 3e-05, "batch": 8, "maxlen": 512, "line_max": 128, "span_loss": 0.0, "train_csv": null, "layout_dir": "/tmp/plcm/data", "eval_only": false, "exclude_provider": "anthropic"}, "threshold_from_validation": 0.5841304883360863, "validation_f1_auc": [0.8261, 0.9435], "test_f1_auc": [0.8262, 0.9468], "train_minutes": 14.7}

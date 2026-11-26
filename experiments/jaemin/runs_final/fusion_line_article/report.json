@@ -1,0 +1,13 @@
+{
+ "line_run": "klue-roberta_line_D0_s1",
+ "article_run": "klue-roberta_article_D0_s1",
+ "fitted_on": "T1 validation (out-of-fold scores saved for val)",
+ "weights_on_standardised_features": {
+  "intercept": -1.4848,
+  "line-only logit": 0.4338,
+  "article logit": 2.6066,
+  "log line length": -0.0023,
+  "relative position": 0.0258,
+  "first/last line": 0.1224
+ }
+}

@@ -1,0 +1,49 @@
+The repository kakaocorp/kanana-2-1.3b-base contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/kakaocorp/kanana-2-1.3b-base .
+ You can inspect the repository content at https://hf.co/kakaocorp/kanana-2-1.3b-base.
+You can avoid this prompt in future by passing the argument `trust_remote_code=True`.
+
+Do you wish to run the custom code? [y/N] [transformers] You are using a model of type `kanana2_tiny` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] The explicitly set RoPE scaling factor (config.rope_parameters['factor'] = 40.0) does not match the ratio implicitly set by other parameters (implicit factor = post-yarn context length / pre-yarn context length = config.max_position_embeddings / config.rope_parameters['original_max_position_embeddings'] = 8.0). Using the explicit factor (40.0) in YaRN. This may cause unexpected behaviour in model usage, please correct the 'original_max_position_embeddings' fields in the model config.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+The repository kakaocorp/kanana-2-1.3b-base contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/kakaocorp/kanana-2-1.3b-base .
+ You can inspect the repository content at https://hf.co/kakaocorp/kanana-2-1.3b-base.
+You can avoid this prompt in future by passing the argument `trust_remote_code=True`.
+
+Do you wish to run the custom code? [y/N] Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/transformers/dynamic_module_utils.py", line 763, in resolve_trust_remote_code
+    answer = input(
+        f"{error_message} You can inspect the repository content at https://hf.co/{model_name}.\n"
+        f"You can avoid this prompt in future by passing the argument `trust_remote_code=True`.\n\n"
+        f"Do you wish to run the custom code? [y/N] "
+    )
+EOFError: EOF when reading a line
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/plcm/zeroshot_scores.py", line 38, in <module>
+    obs = load_lm(args.observer)
+  File "/tmp/plcm/zeroshot_scores.py", line 37, in <lambda>
+    load_lm = lambda m: AutoModelForCausalLM.from_pretrained(m, torch_dtype=torch.float16).to(dev).eval()
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py", line 345, in from_pretrained
+    config, kwargs = AutoConfig.from_pretrained(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/configuration_auto.py", line 409, in from_pretrained
+    trust_remote_code = resolve_trust_remote_code(
+        trust_remote_code, pretrained_model_name_or_path, has_local_code, has_remote_code, upstream_repo
+    )
+  File "/usr/local/lib/python3.13/dist-packages/transformers/dynamic_module_utils.py", line 775, in resolve_trust_remote_code
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: The repository kakaocorp/kanana-2-1.3b-base contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/kakaocorp/kanana-2-1.3b-base .
+ You can inspect the repository content at https://hf.co/kakaocorp/kanana-2-1.3b-base.
+Please pass the argument `trust_remote_code=True` to allow custom code to be run.

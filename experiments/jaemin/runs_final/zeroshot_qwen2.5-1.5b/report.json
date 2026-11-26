@@ -1,0 +1,21 @@
+{
+ "args": {
+  "name": "qwen2.5-1.5b",
+  "observer": "Qwen/Qwen2.5-1.5B",
+  "performer": "Qwen/Qwen2.5-1.5B-Instruct",
+  "layout_dir": "/tmp/plcm/data",
+  "out": "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b",
+  "maxlen": 1024,
+  "line_max": 128,
+  "batch": 16
+ },
+ "runs": [
+  "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b_bino_ctx",
+  "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b_bino_line",
+  "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b_ppl_ctx",
+  "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b_ppl_line"
+ ],
+ "minutes": 72.3,
+ "nonfinite_line_stats": 0,
+ "note": "zero-shot: no training; threshold chosen on T1 validation by evaluate_run.py"
+}

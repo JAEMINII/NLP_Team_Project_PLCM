@@ -1,0 +1,113 @@
+{'train': (13629, 24487), 'validation': (1500, 2640), 'test': (1500, 2724), 'validation_layout': (916, 1598), 'test_layout': (912, 1662)} {'seed': 20261121, 'out': '/kaggle/working/PLCM_runs/klue-roberta_article_D2_s2', 'model': 'klue/roberta-base', 'epochs': 3, 'lr': 3e-05, 'batch': 8, 'maxlen': 512, 'line_max': 128, 'span_loss': 0.0, 'train_csv': '/tmp/plcm/data/plcm_v8_train_D2.csv', 'layout_dir': '/tmp/plcm/data', 'eval_only': False, 'exclude_provider': None}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2694.03it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: klue/roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+train windows 24487, steps 9183
+ep 0 step 100/9183 loss 0.8705 23s
+ep 0 step 200/9183 loss 0.7133 46s
+ep 0 step 300/9183 loss 0.5566 68s
+ep 0 step 400/9183 loss 0.6595 91s
+ep 0 step 500/9183 loss 0.7848 114s
+ep 0 step 600/9183 loss 0.2731 137s
+ep 0 step 700/9183 loss 0.4652 161s
+ep 0 step 800/9183 loss 0.3770 184s
+ep 0 step 900/9183 loss 0.4486 207s
+ep 0 step 1000/9183 loss 0.4393 230s
+ep 0 step 1100/9183 loss 0.4260 253s
+ep 0 step 1200/9183 loss 0.2400 277s
+ep 0 step 1300/9183 loss 0.2801 300s
+ep 0 step 1400/9183 loss 0.3216 323s
+ep 0 step 1500/9183 loss 0.4369 347s
+ep 0 step 1600/9183 loss 0.2961 370s
+ep 0 step 1700/9183 loss 0.4276 394s
+ep 0 step 1800/9183 loss 0.5089 417s
+ep 0 step 1900/9183 loss 0.2414 440s
+ep 0 step 2000/9183 loss 0.2276 464s
+ep 0 step 2100/9183 loss 0.2425 487s
+ep 0 step 2200/9183 loss 0.2515 511s
+ep 0 step 2300/9183 loss 0.4032 534s
+ep 0 step 2400/9183 loss 0.3969 557s
+ep 0 step 2500/9183 loss 0.3984 581s
+ep 0 step 2600/9183 loss 0.1840 604s
+ep 0 step 2700/9183 loss 0.2486 628s
+ep 0 step 2800/9183 loss 0.5312 651s
+ep 0 step 2900/9183 loss 0.2601 675s
+ep 0 step 3000/9183 loss 0.2578 698s
+saved checkpoint after epoch 0
+ep 1 step 3100/9183 loss 0.1564 723s
+ep 1 step 3200/9183 loss 0.0586 746s
+ep 1 step 3300/9183 loss 0.3078 769s
+ep 1 step 3400/9183 loss 0.2511 793s
+ep 1 step 3500/9183 loss 0.3357 816s
+ep 1 step 3600/9183 loss 0.1444 840s
+ep 1 step 3700/9183 loss 0.3130 863s
+ep 1 step 3800/9183 loss 0.2113 887s
+ep 1 step 3900/9183 loss 0.1934 910s
+ep 1 step 4000/9183 loss 0.2938 933s
+ep 1 step 4100/9183 loss 0.2191 957s
+ep 1 step 4200/9183 loss 0.1108 980s
+ep 1 step 4300/9183 loss 0.1602 1004s
+ep 1 step 4400/9183 loss 0.2938 1027s
+ep 1 step 4500/9183 loss 0.0941 1050s
+ep 1 step 4600/9183 loss 0.3520 1074s
+ep 1 step 4700/9183 loss 0.1334 1097s
+ep 1 step 4800/9183 loss 0.2376 1121s
+ep 1 step 4900/9183 loss 0.1126 1144s
+ep 1 step 5000/9183 loss 0.1834 1168s
+ep 1 step 5100/9183 loss 0.0800 1191s
+ep 1 step 5200/9183 loss 0.1284 1214s
+ep 1 step 5300/9183 loss 0.2692 1238s
+ep 1 step 5400/9183 loss 0.2497 1261s
+ep 1 step 5500/9183 loss 0.0934 1285s
+ep 1 step 5600/9183 loss 0.0768 1308s
+ep 1 step 5700/9183 loss 0.0996 1332s
+ep 1 step 5800/9183 loss 0.1369 1355s
+ep 1 step 5900/9183 loss 0.3525 1378s
+ep 1 step 6000/9183 loss 0.2260 1402s
+ep 1 step 6100/9183 loss 0.1185 1425s
+saved checkpoint after epoch 1
+ep 2 step 6200/9183 loss 0.1191 1450s
+ep 2 step 6300/9183 loss 0.0963 1474s
+ep 2 step 6400/9183 loss 0.0966 1497s
+ep 2 step 6500/9183 loss 0.0876 1521s
+ep 2 step 6600/9183 loss 0.0839 1544s
+ep 2 step 6700/9183 loss 0.0883 1567s
+ep 2 step 6800/9183 loss 0.0288 1591s
+ep 2 step 6900/9183 loss 0.1804 1614s
+ep 2 step 7000/9183 loss 0.0177 1638s
+ep 2 step 7100/9183 loss 0.0308 1661s
+ep 2 step 7200/9183 loss 0.0366 1684s
+ep 2 step 7300/9183 loss 0.0349 1708s
+ep 2 step 7400/9183 loss 0.1599 1731s
+ep 2 step 7500/9183 loss 0.1184 1754s
+ep 2 step 7600/9183 loss 0.0680 1778s
+ep 2 step 7700/9183 loss 0.1094 1801s
+ep 2 step 7800/9183 loss 0.0750 1824s
+ep 2 step 7900/9183 loss 0.1237 1848s
+ep 2 step 8000/9183 loss 0.3284 1871s
+ep 2 step 8100/9183 loss 0.1078 1894s
+ep 2 step 8200/9183 loss 0.1355 1918s
+ep 2 step 8300/9183 loss 0.1045 1941s
+ep 2 step 8400/9183 loss 0.0272 1964s
+ep 2 step 8500/9183 loss 0.1546 1988s
+ep 2 step 8600/9183 loss 0.0807 2011s
+ep 2 step 8700/9183 loss 0.0804 2035s
+ep 2 step 8800/9183 loss 0.0907 2058s
+ep 2 step 8900/9183 loss 0.0382 2081s
+ep 2 step 9000/9183 loss 0.0363 2105s
+ep 2 step 9100/9183 loss 0.0824 2128s
+saved checkpoint after epoch 2
+saved T2 layout scores
+REPORT_JSON {"args": {"seed": 20261121, "out": "/kaggle/working/PLCM_runs/klue-roberta_article_D2_s2", "model": "klue/roberta-base", "epochs": 3, "lr": 3e-05, "batch": 8, "maxlen": 512, "line_max": 128, "span_loss": 0.0, "train_csv": "/tmp/plcm/data/plcm_v8_train_D2.csv", "layout_dir": "/tmp/plcm/data", "eval_only": false, "exclude_provider": null}, "threshold_from_validation": 0.48553768157959015, "validation_f1_auc": [0.8178, 0.9433], "test_f1_auc": [0.8258, 0.9477], "train_minutes": 36.8}

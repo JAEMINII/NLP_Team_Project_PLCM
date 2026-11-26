@@ -1,0 +1,84 @@
+{'train': (9246, 16557), 'validation': (1500, 2640), 'test': (1500, 2724), 'validation_layout': (916, 1598), 'test_layout': (912, 1662)} {'seed': 20261120, 'out': '/kaggle/working/PLCM_runs/klue-roberta_article_D1_s1', 'model': 'klue/roberta-base', 'epochs': 3, 'lr': 3e-05, 'batch': 8, 'maxlen': 512, 'line_max': 128, 'span_loss': 0.0, 'train_csv': '/tmp/plcm/data/plcm_v8_train_D1.csv', 'layout_dir': '/tmp/plcm/data', 'eval_only': False, 'exclude_provider': None}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 3489.69it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: klue/roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+train windows 16557, steps 6210
+ep 0 step 100/6210 loss 0.4494 23s
+ep 0 step 200/6210 loss 0.5913 46s
+ep 0 step 300/6210 loss 0.5763 68s
+ep 0 step 400/6210 loss 0.5017 91s
+ep 0 step 500/6210 loss 0.4555 114s
+ep 0 step 600/6210 loss 0.3289 137s
+ep 0 step 700/6210 loss 0.6018 160s
+ep 0 step 800/6210 loss 0.3742 184s
+ep 0 step 900/6210 loss 0.3489 207s
+ep 0 step 1000/6210 loss 0.3752 230s
+ep 0 step 1100/6210 loss 0.3620 254s
+ep 0 step 1200/6210 loss 0.3656 277s
+ep 0 step 1300/6210 loss 0.2647 301s
+ep 0 step 1400/6210 loss 0.2816 324s
+ep 0 step 1500/6210 loss 0.2823 348s
+ep 0 step 1600/6210 loss 0.2183 371s
+ep 0 step 1700/6210 loss 0.7676 395s
+ep 0 step 1800/6210 loss 0.2659 418s
+ep 0 step 1900/6210 loss 0.4162 441s
+ep 0 step 2000/6210 loss 0.1575 465s
+saved checkpoint after epoch 0
+ep 1 step 2100/6210 loss 0.1864 489s
+ep 1 step 2200/6210 loss 0.2566 513s
+ep 1 step 2300/6210 loss 0.1275 536s
+ep 1 step 2400/6210 loss 0.1702 560s
+ep 1 step 2500/6210 loss 0.4481 583s
+ep 1 step 2600/6210 loss 0.2091 606s
+ep 1 step 2700/6210 loss 0.1114 630s
+ep 1 step 2800/6210 loss 0.1652 653s
+ep 1 step 2900/6210 loss 0.2094 676s
+ep 1 step 3000/6210 loss 0.7019 700s
+ep 1 step 3100/6210 loss 0.0678 723s
+ep 1 step 3200/6210 loss 0.2486 747s
+ep 1 step 3300/6210 loss 0.1278 770s
+ep 1 step 3400/6210 loss 0.1816 793s
+ep 1 step 3500/6210 loss 0.3863 817s
+ep 1 step 3600/6210 loss 0.3029 840s
+ep 1 step 3700/6210 loss 0.2170 864s
+ep 1 step 3800/6210 loss 0.0932 887s
+ep 1 step 3900/6210 loss 0.1512 910s
+ep 1 step 4000/6210 loss 0.3347 934s
+ep 1 step 4100/6210 loss 0.0242 957s
+saved checkpoint after epoch 1
+ep 2 step 4200/6210 loss 0.1876 982s
+ep 2 step 4300/6210 loss 0.1091 1005s
+ep 2 step 4400/6210 loss 0.0597 1029s
+ep 2 step 4500/6210 loss 0.1984 1052s
+ep 2 step 4600/6210 loss 0.1261 1076s
+ep 2 step 4700/6210 loss 0.0715 1099s
+ep 2 step 4800/6210 loss 0.0886 1122s
+ep 2 step 4900/6210 loss 0.1040 1146s
+ep 2 step 5000/6210 loss 0.1672 1169s
+ep 2 step 5100/6210 loss 0.2855 1192s
+ep 2 step 5200/6210 loss 0.1509 1216s
+ep 2 step 5300/6210 loss 0.1829 1239s
+ep 2 step 5400/6210 loss 0.0488 1262s
+ep 2 step 5500/6210 loss 0.0542 1286s
+ep 2 step 5600/6210 loss 0.0575 1309s
+ep 2 step 5700/6210 loss 0.1140 1333s
+ep 2 step 5800/6210 loss 0.0901 1356s
+ep 2 step 5900/6210 loss 0.0264 1379s
+ep 2 step 6000/6210 loss 0.0733 1403s
+ep 2 step 6100/6210 loss 0.1171 1426s
+ep 2 step 6200/6210 loss 0.1205 1449s
+saved checkpoint after epoch 2
+saved T2 layout scores
+REPORT_JSON {"args": {"seed": 20261120, "out": "/kaggle/working/PLCM_runs/klue-roberta_article_D1_s1", "model": "klue/roberta-base", "epochs": 3, "lr": 3e-05, "batch": 8, "maxlen": 512, "line_max": 128, "span_loss": 0.0, "train_csv": "/tmp/plcm/data/plcm_v8_train_D1.csv", "layout_dir": "/tmp/plcm/data", "eval_only": false, "exclude_provider": null}, "threshold_from_validation": 0.48357186082750564, "validation_f1_auc": [0.85, 0.9579], "test_f1_auc": [0.8596, 0.9619], "train_minutes": 25.2}

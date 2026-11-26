@@ -1,0 +1,26 @@
+{
+ "args": {
+  "seed": 20261120,
+  "out": "/kaggle/working/PLCM_runs/klue-roberta_line_D2_s1",
+  "model": "klue/roberta-base",
+  "epochs": 2,
+  "lr": 2e-05,
+  "batch": 32,
+  "maxlen": 192,
+  "context": 0,
+  "context_side": "both",
+  "train_csv": "/tmp/plcm/data/plcm_v8_train_D2.csv",
+  "layout_dir": "/tmp/plcm/data",
+  "eval_only": false
+ },
+ "threshold_from_validation": 0.3160905468463898,
+ "validation_f1_auc": [
+  0.6799,
+  0.8483
+ ],
+ "test_f1_auc": [
+  0.6845,
+  0.8541
+ ],
+ "train_minutes": 35.3
+}

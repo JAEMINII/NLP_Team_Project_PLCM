@@ -1,0 +1,88 @@
+{'train': 13629, 'validation': 1500, 'test': 1500, 'validation_layout': 916, 'test_layout': 912} {'seed': 20261120, 'out': '/kaggle/working/PLCM_runs/klue-roberta_line_D2_s1', 'model': 'klue/roberta-base', 'epochs': 2, 'lr': 2e-05, 'batch': 32, 'maxlen': 192, 'context': 0, 'context_side': 'both', 'train_csv': '/tmp/plcm/data/plcm_v8_train_D2.csv', 'layout_dir': '/tmp/plcm/data', 'eval_only': False}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2611.27it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: klue/roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+train lines 206721, steps 12922
+ep 0 step 200/12922 loss 0.6715 31s
+ep 0 step 400/12922 loss 0.6187 63s
+ep 0 step 600/12922 loss 0.4158 94s
+ep 0 step 800/12922 loss 0.4967 125s
+ep 0 step 1000/12922 loss 0.4036 157s
+ep 0 step 1200/12922 loss 0.5997 188s
+ep 0 step 1400/12922 loss 0.4588 219s
+ep 0 step 1600/12922 loss 0.6062 250s
+ep 0 step 1800/12922 loss 0.3885 281s
+ep 0 step 2000/12922 loss 0.5259 313s
+ep 0 step 2200/12922 loss 0.4240 343s
+ep 0 step 2400/12922 loss 0.3718 375s
+ep 0 step 2600/12922 loss 0.5285 405s
+ep 0 step 2800/12922 loss 0.5616 437s
+ep 0 step 3000/12922 loss 0.4155 468s
+ep 0 step 3200/12922 loss 0.5104 499s
+ep 0 step 3400/12922 loss 0.4384 530s
+ep 0 step 3600/12922 loss 0.3770 562s
+ep 0 step 3800/12922 loss 0.4195 592s
+ep 0 step 4000/12922 loss 0.4592 624s
+ep 0 step 4200/12922 loss 0.5636 655s
+ep 0 step 4400/12922 loss 0.4368 686s
+ep 0 step 4600/12922 loss 0.3876 717s
+ep 0 step 4800/12922 loss 0.2324 749s
+ep 0 step 5000/12922 loss 0.3425 779s
+ep 0 step 5200/12922 loss 0.5737 811s
+ep 0 step 5400/12922 loss 0.5047 842s
+ep 0 step 5600/12922 loss 0.2238 874s
+ep 0 step 5800/12922 loss 0.3898 905s
+ep 0 step 6000/12922 loss 0.5155 936s
+ep 0 step 6200/12922 loss 0.1919 967s
+ep 0 step 6400/12922 loss 0.3517 999s
+saved checkpoint after epoch 0
+ep 1 step 6600/12922 loss 0.5261 1031s
+ep 1 step 6800/12922 loss 0.2679 1062s
+ep 1 step 7000/12922 loss 0.2026 1093s
+ep 1 step 7200/12922 loss 0.2196 1125s
+ep 1 step 7400/12922 loss 0.1908 1156s
+ep 1 step 7600/12922 loss 0.3309 1187s
+ep 1 step 7800/12922 loss 0.0739 1218s
+ep 1 step 8000/12922 loss 0.3075 1250s
+ep 1 step 8200/12922 loss 0.4482 1281s
+ep 1 step 8400/12922 loss 0.2699 1312s
+ep 1 step 8600/12922 loss 0.2490 1343s
+ep 1 step 8800/12922 loss 0.1350 1375s
+ep 1 step 9000/12922 loss 0.3851 1406s
+ep 1 step 9200/12922 loss 0.1771 1437s
+ep 1 step 9400/12922 loss 0.1397 1468s
+ep 1 step 9600/12922 loss 0.2066 1499s
+ep 1 step 9800/12922 loss 0.3890 1531s
+ep 1 step 10000/12922 loss 0.1579 1562s
+ep 1 step 10200/12922 loss 0.2299 1594s
+ep 1 step 10400/12922 loss 0.3011 1625s
+ep 1 step 10600/12922 loss 0.1208 1657s
+ep 1 step 10800/12922 loss 0.2141 1688s
+ep 1 step 11000/12922 loss 0.2484 1719s
+ep 1 step 11200/12922 loss 0.1457 1750s
+ep 1 step 11400/12922 loss 0.3108 1782s
+ep 1 step 11600/12922 loss 0.2906 1812s
+ep 1 step 11800/12922 loss 0.1234 1844s
+ep 1 step 12000/12922 loss 0.2004 1875s
+ep 1 step 12200/12922 loss 0.1247 1906s
+ep 1 step 12400/12922 loss 0.1703 1937s
+ep 1 step 12600/12922 loss 0.2016 1968s
+ep 1 step 12800/12922 loss 0.0702 1999s
+saved checkpoint after epoch 1
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.71it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.71it/s]
+saved T2 layout scores
+REPORT_JSON {"args": {"seed": 20261120, "out": "/kaggle/working/PLCM_runs/klue-roberta_line_D2_s1", "model": "klue/roberta-base", "epochs": 2, "lr": 2e-05, "batch": 32, "maxlen": 192, "context": 0, "context_side": "both", "train_csv": "/tmp/plcm/data/plcm_v8_train_D2.csv", "layout_dir": "/tmp/plcm/data", "eval_only": false}, "threshold_from_validation": 0.3160905468463898, "validation_f1_auc": [0.6799, 0.8483], "test_f1_auc": [0.6845, 0.8541], "train_minutes": 35.3}
