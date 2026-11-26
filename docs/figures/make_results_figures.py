@@ -617,9 +617,6 @@ def perturb_bars():
     for i, (lines, share, f1v, mid) in enumerate(PERTURB):
         cx = L + gw * (i + 0.5)
         bars_with_values(b, cx, bw, 8, [f1v, mid], [MODEL_C, SCAT_C], Y, B, 20)
-        if i:   # each bar's own drop from the original test, right above that bar's value
-            for v, base, x in ((f1v, PERTURB[0][2], cx - bw / 2 - 4), (mid, PERTURB[0][3], cx + bw / 2 + 4)):
-                b.append(text(x, Y(v) - 36, f"−{base - v:.3f}", 19, INK, "middle", "bold"))
         for j, ln in enumerate(lines):
             b.append(text(cx, B + 36 + j * 26, ln, 21, INK, "middle"))
         b.append(text(cx, B + 92, "—" if share is None else f"{share:.0%} of lines changed", 18, MUTED, "middle"))
