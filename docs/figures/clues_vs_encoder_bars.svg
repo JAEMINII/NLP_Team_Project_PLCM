@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+<rect width="1400" height="700" fill="#ffffff"/>
+<line x1="100" x2="1370" y1="400.0" y2="400.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="408.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.4</text>
+<line x1="100" x2="1370" y1="332.0" y2="332.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="340.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.5</text>
+<line x1="100" x2="1370" y1="264.0" y2="264.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="272.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.6</text>
+<line x1="100" x2="1370" y1="196.0" y2="196.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="204.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.7</text>
+<line x1="100" x2="1370" y1="128.0" y2="128.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="136.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.8</text>
+<line x1="100" x2="1370" y1="60.0" y2="60.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="86.0" y="68.0" font-size="21" fill="#898781" text-anchor="end" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >0.9</text>
+<text x="34.0" y="230.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" transform="rotate(-90 34 230.0)">AI-line F1 (test)</text>
+<path d="M226.7,400 V296.9 Q226.7,291.9 231.7,291.9 H391.7 Q396.7,291.9 396.7,296.9 V400 Z" fill="#b5b2a8"/>
+<text x="311.7" y="279.9" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.559</text>
+<text x="311.7" y="440.0" font-size="25" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Hand-made clues</text>
+<text x="311.7" y="470.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >+ logistic regression</text>
+<text x="311.7" y="512.0" font-size="20" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >sees:</text>
+<text x="311.7" y="538.0" font-size="19" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >marker words</text>
+<text x="311.7" y="560.0" font-size="19" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >sentence endings</text>
+<text x="311.7" y="582.0" font-size="19" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >connectives</text>
+<text x="311.7" y="604.0" font-size="19" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >length, punctuation</text>
+<text x="311.7" y="626.0" font-size="19" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >position</text>
+<text x="311.7" y="648.0" font-size="19" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >article word balance</text>
+<path d="M650.0,400 V213.2 Q650.0,208.2 655.0,208.2 H815.0 Q820.0,208.2 820.0,213.2 V400 Z" fill="#2a8c82"/>
+<text x="735.0" y="196.2" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.682</text>
+<text x="735.0" y="440.0" font-size="25" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Encoder</text>
+<text x="735.0" y="470.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >target line only</text>
+<text x="735.0" y="512.0" font-size="20" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >sees: the line's text</text>
+<path d="M1073.3,400 V91.5 Q1073.3,86.5 1078.3,86.5 H1238.3 Q1243.3,86.5 1243.3,91.5 V400 Z" fill="#2a8c82"/>
+<text x="1158.3" y="74.5" font-size="28" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >0.861</text>
+<text x="1158.3" y="440.0" font-size="25" fill="#1f1f1e" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Encoder</text>
+<text x="1158.3" y="470.0" font-size="22" fill="#52514e" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >whole article</text>
+<text x="1158.3" y="512.0" font-size="20" fill="#898781" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif" >sees: the whole article's text</text>
+<line x1="100" x2="1370" y1="400" y2="400" stroke="#898781" stroke-width="2"/>
+</svg>

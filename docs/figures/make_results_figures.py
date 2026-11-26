@@ -569,8 +569,37 @@ def lang_rate_table():
     save("lang_rate_table", b, w=Wt + 20, h=y + 34)
 
 
+# slide 13: all hand-made clues in one logistic regression (experiment J, test F1 0.559) vs the encoders.
+# (label lines, F1, grey = hand-made features, list of what the model sees)
+CLUES = [(["Hand-made clues", "+ logistic regression"], 0.559, True,
+          ["marker words", "sentence endings", "connectives", "length, punctuation", "position", "article word balance"]),
+         (["Encoder", "target line only"], 0.682, False, ["the line's text"]),
+         (["Encoder", "whole article"], 0.861, False, ["the whole article's text"])]
+
+
+def clues_vs_encoder_bars():
+    Wc, Hc = 1400, 640
+    L, R, T, B, lo, hi = 100, 1370, 60, 400, 0.4, 0.9
+    Y = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    b = []
+    axes(b, L, R, T, B, (0.4, 0.5, 0.6, 0.7, 0.8, 0.9), Y, "AI-line F1 (test)")
+    gw = (R - L) / len(CLUES); bw = 170
+    for i, (lines, v, grey, sees) in enumerate(CLUES):
+        cx = L + gw * (i + 0.5)
+        b.append(vbar(cx - bw / 2, Y(v), bw, B, GRAY_BAR if grey else MODEL_C))
+        b.append(text(cx, Y(v) - 12, f"{v:.3f}", 28, INK, "middle", "bold"))
+        b.append(text(cx, B + 40, lines[0], 25, INK, "middle", "bold"))
+        b.append(text(cx, B + 70, lines[1], 22, SEC, "middle"))
+        b.append(text(cx, B + 112, "sees: " + sees[0] if len(sees) == 1 else "sees:", 20, MUTED, "middle"))
+        if len(sees) > 1:
+            for j, s in enumerate(sees):
+                b.append(text(cx, B + 138 + j * 22, s, 19, MUTED, "middle"))
+    b.append(f'<line x1="{L}" x2="{R}" y1="{B}" y2="{B}" stroke="{MUTED}" stroke-width="2"/>')
+    save("clues_vs_encoder_bars", b, w=Wc, h=Hc + 60)
+
+
 for f in (classical_bars, classical_table, encoder_context_bars, hmm_hint_bars, layout_test_bars, llm_bars, lang_words,
           lang_connectives, context_direction_bars, augment_bars, holdout_bars, final_steps_bars, similarity_bars,
-          feature_selection_bars, lang_findings, lang_rate_table):
+          feature_selection_bars, lang_findings, lang_rate_table, clues_vs_encoder_bars):
     f()
 print("ok")
