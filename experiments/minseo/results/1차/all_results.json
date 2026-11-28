@@ -1,0 +1,1447 @@
+{
+ "results": {
+  "ELECTRA (문맥 있음)": {
+   "section": "단독",
+   "validation": {
+    "f1": 0.7644,
+    "precision": 0.7472,
+    "recall": 0.7824,
+    "auroc": 0.911,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.076841,
+    "overall": {
+     "f1": 0.7671,
+     "precision": 0.7438,
+     "recall": 0.792,
+     "auroc": 0.9152,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.1163,
+    "by_kind": {
+     "end": {
+      "f1": 0.6431,
+      "precision": 0.5761,
+      "recall": 0.7278,
+      "auroc": 0.8928,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.6812,
+      "precision": 0.604,
+      "recall": 0.7811,
+      "auroc": 0.911,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.9005,
+      "precision": 1.0,
+      "recall": 0.819,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.6372,
+      "precision": 0.5654,
+      "recall": 0.73,
+      "auroc": 0.8856,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.8322,
+      "precision": 0.8122,
+      "recall": 0.8532,
+      "auroc": 0.944,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.7763,
+      "precision": 0.7823,
+      "recall": 0.7704,
+      "auroc": 0.9072,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.7758,
+      "precision": 0.7729,
+      "recall": 0.7786,
+      "auroc": 0.9115,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.8611,
+      "precision": 0.842,
+      "recall": 0.881,
+      "auroc": 0.9424,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.8169,
+      "precision": 0.8,
+      "recall": 0.8345,
+      "auroc": 0.9259,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.7735,
+      "precision": 0.8103,
+      "recall": 0.7399,
+      "auroc": 0.8955,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 1
+  },
+  "GPT-2 (조건부 PPL)": {
+   "section": "단독",
+   "validation": {
+    "f1": 0.4801,
+    "precision": 0.3172,
+    "recall": 0.9865,
+    "auroc": 0.5446,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.212419,
+    "overall": {
+     "f1": 0.4814,
+     "precision": 0.318,
+     "recall": 0.99,
+     "auroc": 0.5874,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.971,
+    "by_kind": {
+     "end": {
+      "f1": 0.3248,
+      "precision": 0.1942,
+      "recall": 0.99,
+      "auroc": 0.536,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.3259,
+      "precision": 0.1952,
+      "recall": 0.9878,
+      "auroc": 0.536,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.9954,
+      "precision": 1.0,
+      "recall": 0.9908,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.3299,
+      "precision": 0.198,
+      "recall": 0.9878,
+      "auroc": 0.5278,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.5578,
+      "precision": 0.3875,
+      "recall": 0.9954,
+      "auroc": 0.6744,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.551,
+      "precision": 0.3824,
+      "recall": 0.9853,
+      "auroc": 0.5577,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.5452,
+      "precision": 0.3759,
+      "recall": 0.9915,
+      "auroc": 0.686,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.6181,
+      "precision": 0.4472,
+      "recall": 1.0,
+      "auroc": 0.5416,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.5702,
+      "precision": 0.4008,
+      "recall": 0.988,
+      "auroc": 0.5812,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.5744,
+      "precision": 0.4043,
+      "recall": 0.9916,
+      "auroc": 0.5765,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 12
+  },
+  "n-gram LM": {
+   "section": "단독",
+   "validation": {
+    "f1": 0.5135,
+    "precision": 0.4052,
+    "recall": 0.7007,
+    "auroc": 0.6614,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.297902,
+    "overall": {
+     "f1": 0.506,
+     "precision": 0.3958,
+     "recall": 0.7011,
+     "auroc": 0.654,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.4459,
+    "by_kind": {
+     "end": {
+      "f1": 0.3123,
+      "precision": 0.2193,
+      "recall": 0.5422,
+      "auroc": 0.5482,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.3152,
+      "precision": 0.2132,
+      "recall": 0.6044,
+      "auroc": 0.5477,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.8699,
+      "precision": 1.0,
+      "recall": 0.7697,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.3196,
+      "precision": 0.2167,
+      "recall": 0.6089,
+      "auroc": 0.5458,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.5483,
+      "precision": 0.4578,
+      "recall": 0.6835,
+      "auroc": 0.6578,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.556,
+      "precision": 0.4603,
+      "recall": 0.7019,
+      "auroc": 0.6471,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.5284,
+      "precision": 0.4198,
+      "recall": 0.7129,
+      "auroc": 0.6274,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.6018,
+      "precision": 0.5062,
+      "recall": 0.7419,
+      "auroc": 0.6118,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.5472,
+      "precision": 0.4542,
+      "recall": 0.6881,
+      "auroc": 0.6043,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.5974,
+      "precision": 0.5204,
+      "recall": 0.7012,
+      "auroc": 0.6848,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 6
+  },
+  "문체 피처": {
+   "section": "단독",
+   "validation": {
+    "f1": 0.5252,
+    "precision": 0.4249,
+    "recall": 0.6876,
+    "auroc": 0.6759,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.233352,
+    "overall": {
+     "f1": 0.5502,
+     "precision": 0.4389,
+     "recall": 0.7371,
+     "auroc": 0.7225,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.4001,
+    "by_kind": {
+     "end": {
+      "f1": 0.307,
+      "precision": 0.2204,
+      "recall": 0.5056,
+      "auroc": 0.5578,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.3164,
+      "precision": 0.2282,
+      "recall": 0.5156,
+      "auroc": 0.5702,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.9224,
+      "precision": 1.0,
+      "recall": 0.856,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.3242,
+      "precision": 0.224,
+      "recall": 0.5867,
+      "auroc": 0.5572,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.6226,
+      "precision": 0.5191,
+      "recall": 0.7775,
+      "auroc": 0.786,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.6343,
+      "precision": 0.5227,
+      "recall": 0.8066,
+      "auroc": 0.7599,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.5532,
+      "precision": 0.4857,
+      "recall": 0.6423,
+      "auroc": 0.6765,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.6933,
+      "precision": 0.6092,
+      "recall": 0.8044,
+      "auroc": 0.7586,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.6161,
+      "precision": 0.5199,
+      "recall": 0.7559,
+      "auroc": 0.721,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.5696,
+      "precision": 0.4961,
+      "recall": 0.6688,
+      "auroc": 0.6583,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 878
+  },
+  "형용사·부사 (데이터 χ² 목록)": {
+   "section": "단독",
+   "validation": {
+    "f1": 0.4791,
+    "precision": 0.315,
+    "recall": 0.9994,
+    "auroc": 0.4991,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.290846,
+    "overall": {
+     "f1": 0.4796,
+     "precision": 0.3154,
+     "recall": 1.0,
+     "auroc": 0.5445,
+     "lines": 23028
+    },
+    "human_fp_rate": 1.0,
+    "by_kind": {
+     "end": {
+      "f1": 0.3235,
+      "precision": 0.1929,
+      "recall": 1.0,
+      "auroc": 0.5514,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.3253,
+      "precision": 0.1942,
+      "recall": 1.0,
+      "auroc": 0.5077,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.3288,
+      "precision": 0.1968,
+      "recall": 1.0,
+      "auroc": 0.5511,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.554,
+      "precision": 0.3831,
+      "recall": 1.0,
+      "auroc": 0.5679,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.5527,
+      "precision": 0.3819,
+      "recall": 1.0,
+      "auroc": 0.5424,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.5353,
+      "precision": 0.3655,
+      "recall": 1.0,
+      "auroc": 0.5686,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.6181,
+      "precision": 0.4472,
+      "recall": 1.0,
+      "auroc": 0.5355,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.5712,
+      "precision": 0.3998,
+      "recall": 1.0,
+      "auroc": 0.5327,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.5754,
+      "precision": 0.4039,
+      "recall": 1.0,
+      "auroc": 0.5187,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 22
+  },
+  "형용사·부사 (GPT 자기 보고 목록)": {
+   "section": "단독",
+   "validation": {
+    "f1": 0.4797,
+    "precision": 0.3173,
+    "recall": 0.9832,
+    "auroc": 0.4732,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.228932,
+    "overall": {
+     "f1": 0.4814,
+     "precision": 0.3182,
+     "recall": 0.9884,
+     "auroc": 0.5221,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.975,
+    "by_kind": {
+     "end": {
+      "f1": 0.3253,
+      "precision": 0.1948,
+      "recall": 0.9856,
+      "auroc": 0.5134,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.3289,
+      "precision": 0.197,
+      "recall": 0.9956,
+      "auroc": 0.5196,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.9947,
+      "precision": 1.0,
+      "recall": 0.9895,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.3279,
+      "precision": 0.197,
+      "recall": 0.9789,
+      "auroc": 0.5037,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.5513,
+      "precision": 0.3836,
+      "recall": 0.9794,
+      "auroc": 0.5205,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.554,
+      "precision": 0.3843,
+      "recall": 0.9915,
+      "auroc": 0.5098,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.5363,
+      "precision": 0.3686,
+      "recall": 0.9842,
+      "auroc": 0.4916,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.6206,
+      "precision": 0.4524,
+      "recall": 0.9879,
+      "auroc": 0.5058,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.5718,
+      "precision": 0.4022,
+      "recall": 0.9891,
+      "auroc": 0.5343,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.5774,
+      "precision": 0.4077,
+      "recall": 0.989,
+      "auroc": 0.5095,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 22
+  },
+  "1. n-gram LM + ELECTRA": {
+   "section": "조합",
+   "validation": {
+    "f1": 0.7668,
+    "precision": 0.7441,
+    "recall": 0.791,
+    "auroc": 0.9112,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.374656,
+    "overall": {
+     "f1": 0.7715,
+     "precision": 0.7429,
+     "recall": 0.8023,
+     "auroc": 0.9158,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.1163,
+    "by_kind": {
+     "end": {
+      "f1": 0.6487,
+      "precision": 0.5802,
+      "recall": 0.7356,
+      "auroc": 0.8882,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.6772,
+      "precision": 0.5958,
+      "recall": 0.7844,
+      "auroc": 0.9067,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.909,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.6311,
+      "precision": 0.5558,
+      "recall": 0.73,
+      "auroc": 0.8802,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.8339,
+      "precision": 0.8113,
+      "recall": 0.8578,
+      "auroc": 0.9446,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.7838,
+      "precision": 0.7832,
+      "recall": 0.7845,
+      "auroc": 0.9062,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.7797,
+      "precision": 0.7759,
+      "recall": 0.7835,
+      "auroc": 0.9125,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.8599,
+      "precision": 0.8308,
+      "recall": 0.8911,
+      "auroc": 0.9414,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.8191,
+      "precision": 0.7963,
+      "recall": 0.8433,
+      "auroc": 0.923,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.7791,
+      "precision": 0.8082,
+      "recall": 0.752,
+      "auroc": 0.8996,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 7
+  },
+  "2. 문체 피처 + GPT-2": {
+   "section": "조합",
+   "validation": {
+    "f1": 0.5249,
+    "precision": 0.423,
+    "recall": 0.6914,
+    "auroc": 0.6747,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.227339,
+    "overall": {
+     "f1": 0.549,
+     "precision": 0.4354,
+     "recall": 0.7428,
+     "auroc": 0.7241,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.4088,
+    "by_kind": {
+     "end": {
+      "f1": 0.3069,
+      "precision": 0.2185,
+      "recall": 0.5156,
+      "auroc": 0.5554,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.3222,
+      "precision": 0.2311,
+      "recall": 0.5322,
+      "auroc": 0.5709,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.9242,
+      "precision": 1.0,
+      "recall": 0.8591,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.3226,
+      "precision": 0.2219,
+      "recall": 0.5911,
+      "auroc": 0.5561,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.6226,
+      "precision": 0.5191,
+      "recall": 0.7775,
+      "auroc": 0.7903,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.6294,
+      "precision": 0.5149,
+      "recall": 0.8094,
+      "auroc": 0.7614,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.5511,
+      "precision": 0.4839,
+      "recall": 0.6399,
+      "auroc": 0.6783,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.693,
+      "precision": 0.603,
+      "recall": 0.8145,
+      "auroc": 0.7551,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.6189,
+      "precision": 0.5188,
+      "recall": 0.7668,
+      "auroc": 0.7232,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.5702,
+      "precision": 0.4929,
+      "recall": 0.6761,
+      "auroc": 0.6614,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 890
+  },
+  "3. ELECTRA + GPT-2": {
+   "section": "조합",
+   "validation": {
+    "f1": 0.7644,
+    "precision": 0.7528,
+    "recall": 0.7764,
+    "auroc": 0.9092,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.399374,
+    "overall": {
+     "f1": 0.7688,
+     "precision": 0.7484,
+     "recall": 0.7903,
+     "auroc": 0.9157,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.1133,
+    "by_kind": {
+     "end": {
+      "f1": 0.6504,
+      "precision": 0.588,
+      "recall": 0.7278,
+      "auroc": 0.8927,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.6846,
+      "precision": 0.6106,
+      "recall": 0.7789,
+      "auroc": 0.9106,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.9002,
+      "precision": 1.0,
+      "recall": 0.8186,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.6322,
+      "precision": 0.5629,
+      "recall": 0.7211,
+      "auroc": 0.8837,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.8337,
+      "precision": 0.8172,
+      "recall": 0.8509,
+      "auroc": 0.9456,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.7753,
+      "precision": 0.7827,
+      "recall": 0.7681,
+      "auroc": 0.9063,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.7861,
+      "precision": 0.7875,
+      "recall": 0.7847,
+      "auroc": 0.9195,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.8619,
+      "precision": 0.8436,
+      "recall": 0.881,
+      "auroc": 0.9413,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.8187,
+      "precision": 0.8044,
+      "recall": 0.8334,
+      "auroc": 0.9247,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.7716,
+      "precision": 0.8125,
+      "recall": 0.7347,
+      "auroc": 0.8961,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 13
+  },
+  "ELECTRA 문맥 없음": {
+   "section": "문맥",
+   "validation": {
+    "f1": 0.6479,
+    "precision": 0.5999,
+    "recall": 0.7043,
+    "auroc": 0.8155,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": -0.593325,
+    "overall": {
+     "f1": 0.647,
+     "precision": 0.6051,
+     "recall": 0.6952,
+     "auroc": 0.8203,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.2159,
+    "by_kind": {
+     "end": {
+      "f1": 0.5219,
+      "precision": 0.4247,
+      "recall": 0.6767,
+      "auroc": 0.7911,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.57,
+      "precision": 0.4742,
+      "recall": 0.7144,
+      "auroc": 0.8506,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.8169,
+      "precision": 1.0,
+      "recall": 0.6904,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.5592,
+      "precision": 0.4576,
+      "recall": 0.7189,
+      "auroc": 0.8396,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.7313,
+      "precision": 0.7115,
+      "recall": 0.7523,
+      "auroc": 0.8548,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.6748,
+      "precision": 0.6748,
+      "recall": 0.6748,
+      "auroc": 0.8067,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.6938,
+      "precision": 0.6652,
+      "recall": 0.7251,
+      "auroc": 0.8358,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.7597,
+      "precision": 0.7515,
+      "recall": 0.7681,
+      "auroc": 0.8602,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.7066,
+      "precision": 0.6954,
+      "recall": 0.7182,
+      "auroc": 0.8316,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.661,
+      "precision": 0.6752,
+      "recall": 0.6473,
+      "auroc": 0.8005,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 1
+  },
+  "ELECTRA 줄 섞기 (test)": {
+   "section": "문맥",
+   "validation": {
+    "f1": 0.7644,
+    "precision": 0.7472,
+    "recall": 0.7824,
+    "auroc": 0.911,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.076841,
+    "overall": {
+     "f1": 0.6814,
+     "precision": 0.6627,
+     "recall": 0.7013,
+     "auroc": 0.8493,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.1194,
+    "by_kind": {
+     "end": {
+      "f1": 0.4368,
+      "precision": 0.3859,
+      "recall": 0.5033,
+      "auroc": 0.7284,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.4615,
+      "precision": 0.4134,
+      "recall": 0.5222,
+      "auroc": 0.7502,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.8977,
+      "precision": 1.0,
+      "recall": 0.8144,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.4515,
+      "precision": 0.4086,
+      "recall": 0.5044,
+      "auroc": 0.738,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.761,
+      "precision": 0.729,
+      "recall": 0.7959,
+      "auroc": 0.881,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.6894,
+      "precision": 0.694,
+      "recall": 0.685,
+      "auroc": 0.8318,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.6837,
+      "precision": 0.685,
+      "recall": 0.6825,
+      "auroc": 0.8254,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.7632,
+      "precision": 0.7663,
+      "recall": 0.7601,
+      "auroc": 0.8681,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.725,
+      "precision": 0.7173,
+      "recall": 0.7329,
+      "auroc": 0.8466,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.6888,
+      "precision": 0.7235,
+      "recall": 0.6572,
+      "auroc": 0.826,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 1
+  },
+  "GPT-2 줄 PPL (문맥 없음)": {
+   "section": "문맥",
+   "validation": {
+    "f1": 0.4784,
+    "precision": 0.3161,
+    "recall": 0.9832,
+    "auroc": 0.5324,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.233994,
+    "overall": {
+     "f1": 0.4809,
+     "precision": 0.3174,
+     "recall": 0.9924,
+     "auroc": 0.5682,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.9856,
+    "by_kind": {
+     "end": {
+      "f1": 0.3267,
+      "precision": 0.1954,
+      "recall": 0.9956,
+      "auroc": 0.5666,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.3248,
+      "precision": 0.1944,
+      "recall": 0.9878,
+      "auroc": 0.5362,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.997,
+      "precision": 1.0,
+      "recall": 0.9941,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.3289,
+      "precision": 0.1974,
+      "recall": 0.9856,
+      "auroc": 0.5353,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.5599,
+      "precision": 0.3902,
+      "recall": 0.9908,
+      "auroc": 0.6461,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.5527,
+      "precision": 0.3829,
+      "recall": 0.9926,
+      "auroc": 0.5182,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.5381,
+      "precision": 0.3686,
+      "recall": 0.9964,
+      "auroc": 0.6495,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.6262,
+      "precision": 0.4562,
+      "recall": 0.998,
+      "auroc": 0.5406,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.5704,
+      "precision": 0.4008,
+      "recall": 0.9891,
+      "auroc": 0.5499,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.5762,
+      "precision": 0.4059,
+      "recall": 0.9927,
+      "auroc": 0.5853,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 12
+  },
+  "GPT-2 줄 섞기 (test)": {
+   "section": "문맥",
+   "validation": {
+    "f1": 0.4801,
+    "precision": 0.3172,
+    "recall": 0.9865,
+    "auroc": 0.5446,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.212419,
+    "overall": {
+     "f1": 0.4809,
+     "precision": 0.317,
+     "recall": 0.9956,
+     "auroc": 0.5713,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.9791,
+    "by_kind": {
+     "end": {
+      "f1": 0.3243,
+      "precision": 0.1935,
+      "recall": 0.9989,
+      "auroc": 0.5484,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.3253,
+      "precision": 0.1944,
+      "recall": 0.9956,
+      "auroc": 0.5158,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.9975,
+      "precision": 1.0,
+      "recall": 0.995,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.3303,
+      "precision": 0.198,
+      "recall": 0.9956,
+      "auroc": 0.535,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.5602,
+      "precision": 0.3894,
+      "recall": 0.9977,
+      "auroc": 0.679,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.5507,
+      "precision": 0.3813,
+      "recall": 0.991,
+      "auroc": 0.5388,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.5395,
+      "precision": 0.3704,
+      "recall": 0.9927,
+      "auroc": 0.7009,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.6181,
+      "precision": 0.4472,
+      "recall": 1.0,
+      "auroc": 0.5498,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.5702,
+      "precision": 0.3993,
+      "recall": 0.9967,
+      "auroc": 0.5604,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.575,
+      "precision": 0.4037,
+      "recall": 0.9984,
+      "auroc": 0.5573,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 12
+  },
+  "3. ELECTRA + GPT-2 줄 섞기 (test)": {
+   "section": "문맥",
+   "validation": {
+    "f1": 0.7644,
+    "precision": 0.7528,
+    "recall": 0.7764,
+    "auroc": 0.9092,
+    "lines": 23000
+   },
+   "test": {
+    "threshold": 0.399374,
+    "overall": {
+     "f1": 0.6822,
+     "precision": 0.6639,
+     "recall": 0.7015,
+     "auroc": 0.8499,
+     "lines": 23028
+    },
+    "human_fp_rate": 0.1191,
+    "by_kind": {
+     "end": {
+      "f1": 0.438,
+      "precision": 0.387,
+      "recall": 0.5044,
+      "auroc": 0.7339,
+      "lines": 4665
+     },
+     "front": {
+      "f1": 0.4543,
+      "precision": 0.4089,
+      "recall": 0.5111,
+      "auroc": 0.7511,
+      "lines": 4634
+     },
+     "full": {
+      "f1": 0.8985,
+      "precision": 1.0,
+      "recall": 0.8157,
+      "auroc": null,
+      "lines": 4564
+     },
+     "human": {
+      "f1": null,
+      "precision": 0.0,
+      "recall": null,
+      "auroc": null,
+      "lines": 4591
+     },
+     "middle": {
+      "f1": 0.4572,
+      "precision": 0.4143,
+      "recall": 0.51,
+      "auroc": 0.7367,
+      "lines": 4574
+     }
+    },
+    "by_model": {
+     "claude-opus-5-5": {
+      "f1": 0.7571,
+      "precision": 0.7238,
+      "recall": 0.7936,
+      "auroc": 0.8854,
+      "lines": 1138
+     },
+     "claude-sonnet-5-5": {
+      "f1": 0.6934,
+      "precision": 0.6986,
+      "recall": 0.6883,
+      "auroc": 0.8317,
+      "lines": 4630
+     },
+     "gemini-4-argon-medium": {
+      "f1": 0.692,
+      "precision": 0.698,
+      "recall": 0.6861,
+      "auroc": 0.8362,
+      "lines": 2249
+     },
+     "gpt-6-astra": {
+      "f1": 0.7601,
+      "precision": 0.7601,
+      "recall": 0.7601,
+      "auroc": 0.8645,
+      "lines": 1109
+     },
+     "gpt-6-luna": {
+      "f1": 0.7206,
+      "precision": 0.7118,
+      "recall": 0.7297,
+      "auroc": 0.8445,
+      "lines": 4580
+     },
+     "gpt-6-sol": {
+      "f1": 0.6903,
+      "precision": 0.7269,
+      "recall": 0.6572,
+      "auroc": 0.827,
+      "lines": 4731
+     }
+    }
+   },
+   "n_features": 13
+  }
+ },
+ "skipped": []
+}
