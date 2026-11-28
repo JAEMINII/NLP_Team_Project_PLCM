@@ -19,11 +19,25 @@ def rpr(size=20, bold=False, italic=False):
             + ("<w:b/>" if bold else "") + ("<w:i/>" if italic else "") + f'<w:sz w:val="{size}"/><w:szCs w:val="{size}"/></w:rPr>')
 
 
-def runs(text, size=20, bold=False, italic=False):
+FOOTNOTES = []    # footnote texts; [[fn:...]] in body text becomes a Word footnote
+
+
+def _runs(text, size, bold, italic):
     out = []
     for i, part in enumerate(re.split(r"\*\*(.+?)\*\*", text)):
         if part:
             out.append(f'<w:r>{rpr(size, bold or i % 2 == 1, italic)}<w:t xml:space="preserve">{escape(part)}</w:t></w:r>')
+    return "".join(out)
+
+
+def runs(text, size=20, bold=False, italic=False):
+    out = []
+    for i, part in enumerate(re.split(r"\[\[fn:(.+?)\]\]", text)):
+        if i % 2 == 0:
+            out.append(_runs(part, size, bold, italic))
+        else:
+            FOOTNOTES.append(part); k = len(FOOTNOTES)
+            out.append(f'<w:r><w:rPr><w:vertAlign w:val="superscript"/><w:sz w:val="{size}"/></w:rPr><w:footnoteReference w:id="{k}"/></w:r>')
     return "".join(out)
 
 
@@ -126,20 +140,29 @@ document = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document 
 styles = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles {NS}><w:docDefaults><w:rPrDefault>{rpr(19)}</w:rPrDefault>'
           '<w:pPrDefault><w:pPr><w:spacing w:after="60"/></w:pPr></w:pPrDefault></w:docDefaults>'
           '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>')
+fn_xml = "".join(f'<w:footnote w:id="{k}"><w:p><w:pPr><w:spacing w:after="0"/><w:jc w:val="both"/></w:pPr>'
+                 f'<w:r><w:rPr><w:vertAlign w:val="superscript"/><w:sz w:val="16"/></w:rPr><w:footnoteRef/></w:r>'
+                 f'{_runs(" " + t, 16, False, False)}</w:p></w:footnote>' for k, t in enumerate(FOOTNOTES, 1))
+footnotes = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:footnotes {NS}>'
+             '<w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>'
+             '<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>'
+             + fn_xml + '</w:footnotes>')
 ctypes = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
           '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
           '<Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>'
           '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
-          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>')
+          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+          '<Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/></Types>')
 rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
 doc_rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
             '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+            '<Relationship Id="rIdFn" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/>'
             + "".join(f'<Relationship Id="rIdImg{k}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
                       f'Target="{zn}"/>' for k, (zn, _) in enumerate(MEDIA, 1)) + '</Relationships>')
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("[Content_Types].xml", ctypes); z.writestr("_rels/.rels", rels)
-    z.writestr("word/document.xml", document); z.writestr("word/styles.xml", styles); z.writestr("word/_rels/document.xml.rels", doc_rels)
+    z.writestr("word/document.xml", document); z.writestr("word/styles.xml", styles); z.writestr("word/footnotes.xml", footnotes); z.writestr("word/_rels/document.xml.rels", doc_rels)
     for zn, src in MEDIA:
         z.write(src, "word/" + zn)
 print("wrote", OUT)

@@ -11,7 +11,7 @@ add("meta", "Code and results: https://github.com/JAEMINII/NLP_Team_Project_PLCM
 add("abs", "**Abstract.** Rewriting only part of a text with an LLM has become common, yet most AI-generated text detection "
            "treats the task as document-level classification of a whole text as human or AI. In practice, human-written Korean "
            "news (AI-Hub) and LLM-generated news (LEDE) are separated with AUROC above 0.996 by a character n-gram classifier "
-           "alone, and article length alone reaches 0.95, which makes detection methods hard to compare. We build PLCM, a dataset "
+           "alone, and even after format and length are controlled, 16 stylistic features still reach 0.80, which makes detection methods hard to compare. We build PLCM, a dataset "
            "in which an LLM rewrote some lines of human-written articles while keeping the facts (10,000 articles, 153,487 lines, "
            "six generators from three providers), and study line-level detection: finding which lines were rewritten. "
            "Classical methods from the course (n-gram representations, feature selection, naive Bayes) stop at AUROC 0.71–0.73 "
@@ -36,12 +36,14 @@ add("p", "As large language models (LLMs) are widely used as writing tools, it h
          "which part of a human-written text the AI produced.")
 add("p", "Document-level detection also turned out to be relatively easy. We classified human-written Korean news (AI-Hub) "
          "against LLM-generated news (LEDE [2]) with character 2–4-grams and an SGD classifier with logistic loss. On a "
-         "separate evaluation panel, AUROC was 0.996–1.000 for all four LEDE generation strategies (ib, ng, we, sc). Moreover, "
-         "even after controlling format and article length and removing all sentence-length, digit and punctuation features, "
-         "16 features on part of speech, sentence endings and lexical diversity reached AUROC 0.80 (gradient boosting). Article "
-         "length alone as a feature reached AUROC 0.588–0.949. Articles from the two sources differ in length and format before "
-         "content, so a model can identify the source without learning style. Such data cannot compare detection methods "
-         "(Figure 1).")
+         "separate evaluation panel, AUROC was 0.996–1.000 for all four LEDE generation strategies (ib, ng, we, sc). Moreover, on the LEDE we-strategy data (11,396 pairs), after removing format markers, "
+         "matching the length of each human–AI pair from the same source and dropping sentence-length, digit and punctuation "
+         "features, 16 features on part-of-speech ratios, sentence endings, lexical diversity and connective and quotation "
+         "expressions still reached AUROC 0.80 (gradient boosting)[[fn:The 16 features: connective frequency, quotation-verb "
+         "frequency; ratios of nouns, proper nouns, verbs, adjectives, adverbs, conjunctive adverbs, particles, endings, foreign "
+         "words and Chinese characters; sentence endings per sentence; sentence-ending diversity; morpheme MATTR; content-word "
+         "MATTR. Code: experiments/minseo/초기 실험.py in the repository.]]. Because human and AI texts are already easy to "
+         "separate at document level, such data cannot compare detection methods (Figure 1).")
 add("fig", "difficulty_lede_vs_ours", "Figure 1. The same character n-gram detector reaches AUROC 0.9996 on document-level LEDE vs AI-Hub detection but only 0.730 on line-level detection in our test set (AI-line F1 0.559).", 0.47)
 add("h2", "1.2 Research questions and outline")
 add("p", "We therefore change the question and take line-level detection as the main task: when an LLM rewrites some lines of a "
