@@ -1,4 +1,4 @@
-"""Build docs/report/PLCM_report_draft.docx: two-column paper layout (Times New Roman + 바탕), stdlib only.
+"""Build docs/report_draft_en/PLCM_report_draft.docx: two-column paper layout (Times New Roman + 바탕), stdlib only.
 Usage: python make_report.py
 Text lives in report_content.py. Numbers come from experiments/jaemin/runs_final (jaemin branch) and the team's classical-method results.
 [결과기다리는중] marks results that are not in yet (KLUE-RoBERTa-large, input-removal test, final model).

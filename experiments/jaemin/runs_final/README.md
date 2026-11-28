@@ -1,6 +1,6 @@
 # Final runs (Kaggle T4 x2, `final_experiments_kaggle.ipynb`)
 
-Each folder holds per-line scores (`*_scores.npy`, CSV line order), `report.json`, `log.txt` and `metrics.json` from `evaluate_run.py` (threshold chosen on T1 validation, test used once). Model weights are not stored. `results/` holds the tables written by `final_analysis.py`: `summary.md` (A, B, C, F, H), `holdout.md` (D), `language.md` (E).
+Each folder holds per-line scores (`*_scores.npy`, CSV line order), `report.json`, `log.txt` and `metrics.json` from `evaluate_run.py` (threshold chosen on T1 validation; test is not used for any selection). Model weights are not stored. `results/` holds the tables written by `final_analysis.py`: `summary.md` (A, B, C, F, H), `holdout.md` (D), `language.md` (E).
 
 Ensembles were added afterwards from the stored scores with `ensemble_runs.py` (mean log-odds, no weights, no training).
 

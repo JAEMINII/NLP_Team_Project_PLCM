@@ -13,7 +13,7 @@
 1. 이 폴더(`실험_수업방법론`)를 `Team9/` 아래에 두면 `Team9/로데이터/DATASET/plcm_v8_*.csv`를 자동으로 읽는다.
 2. `pip install konlpy gensim scikit-learn scipy matplotlib` (konlpy는 Java 필요)
 3. `python 00_preprocess.py` → `cache/okt_tokens.pkl` 생성(약 6분, 한 번만)
-4. `S_seongmin.ipynb`(약 3분), `Y_seyong.ipynb`(약 4분) 실행 → `results/`에 표·그림 저장
+4. `S_seongmin.ipynb`(문서 단위, 보고서 미사용 → `other_experiments/seongmin/`)(약 3분), `Y_seyong.ipynb`(약 4분) 실행 → `results/`에 표·그림 저장
 
 ## 성민 — 세기 기반 (S1~S3)
 ### S1. 표현·단위 비교 (Multinomial NB 고정, 과제 A)

@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 LEDE_Kor/
 문서요약 텍스트/
-data_processed/strategies_disjoint/
-data_processed/paired_5000*.csv
-data_processed/strategy_panel.csv
-data_processed/ib_ngram/model.joblib
+**/data_processed/strategies_disjoint/
+**/data_processed/paired_5000*.csv
+**/data_processed/strategy_panel.csv
+**/data_processed/ib_ngram/model.joblib

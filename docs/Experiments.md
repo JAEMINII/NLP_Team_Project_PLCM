@@ -143,8 +143,8 @@ validation만 썼다. S1과 S2는 기사 단위(사람 기사 vs AI가 손댄 �
 | Y3 | LSA 벡터 t-SNE (유형별 150건) | 유형끼리 섞여 갈리지 않음 |
 
 - **Y1:** 가설("AI 글은 PPL이 낮다")과 반대로, AI 글의 PPL이 조금 더 높았다. train에서 이 방향을 확인한 뒤 뒤집어 적용했다.
-- **현재 `seyong` 브랜치:** [전체 10,000기사 Y1–Y3](experiments/seyong/y1_y2_y3_v1/README.md)와 [Week 12 수업 방법 추가 실험](experiments/seyong/week12_transfer/README.md)의 코드·노트북·결과가 올라와 있다. Y1–Y3 v1은 Test도 평가했으나 임계값을 validation **Macro-F1**으로 선택하고 동일 AI 줄을 줄 평가에서 제외해 2장 공통 표와 직접 비교할 수 없다. v1의 Test Y1 줄 AUROC는 고정된 원래 방향에서 0.450이며, 위 이전 validation 표의 0.553과 다른 설정이다.
-- **팀 공통 채점기 재채점 (2026-11-26, D0, 시드 20261119):** [별도 기록](experiments/seyong/protocol_regrade_20261126/README.md)에서 `jaemin` 99eaeb4의 `evaluate_run.py`를 수정 없이 적용했다. T1 test 23,028줄 전부를 평가하고 validation AI 줄 F1의 197개 분위수 후보로 기준값을 정했다. Week 12 형태소 로지스틱은 **AI 줄 F1 0.5431, AUROC 0.7085, human 기사 줄 오탐률 38.01%**, Y1 PPL은 **F1 0.4786, AUROC 0.4579, 오탐률 99.17%**다. T2 test contig3/scatter3 F1은 각각 **0.4337/0.4331**, **0.3278/0.3304**다. 팀의 공개 기준 실행을 같은 코드·자료로 정확히 재현했고, 기존 T1 배열은 보존했다. D1 재학습·시드 3개 반복은 이번 범위에 포함하지 않았다.
+- **현재 `seyong` 브랜치:** [전체 10,000기사 Y1–Y3](../experiments/seyong/y1_y2_y3_v1/README.md)와 [Week 12 수업 방법 추가 실험](../experiments/seyong/week12_transfer/README.md)의 코드·노트북·결과가 올라와 있다. Y1–Y3 v1은 Test도 평가했으나 임계값을 validation **Macro-F1**으로 선택하고 동일 AI 줄을 줄 평가에서 제외해 2장 공통 표와 직접 비교할 수 없다. v1의 Test Y1 줄 AUROC는 고정된 원래 방향에서 0.450이며, 위 이전 validation 표의 0.553과 다른 설정이다.
+- **팀 공통 채점기 재채점 (2026-11-26, D0, 시드 20261119):** [별도 기록](../experiments/seyong/protocol_regrade_20261126/README.md)에서 `jaemin` 99eaeb4의 `evaluate_run.py`를 수정 없이 적용했다. T1 test 23,028줄 전부를 평가하고 validation AI 줄 F1의 197개 분위수 후보로 기준값을 정했다. Week 12 형태소 로지스틱은 **AI 줄 F1 0.5431, AUROC 0.7085, human 기사 줄 오탐률 38.01%**, Y1 PPL은 **F1 0.4786, AUROC 0.4579, 오탐률 99.17%**다. T2 test contig3/scatter3 F1은 각각 **0.4337/0.4331**, **0.3278/0.3304**다. 팀의 공개 기준 실행을 같은 코드·자료로 정확히 재현했고, 기존 T1 배열은 보존했다. D1 재학습·시드 3개 반복은 이번 범위에 포함하지 않았다.
 
 ## 5. 비교할 때 주의할 점
 
