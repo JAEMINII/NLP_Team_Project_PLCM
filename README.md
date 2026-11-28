@@ -29,7 +29,7 @@ Team 9 (PLCM) · 문성민, 박세용, 임재민, 최민서 · 한양대학교 �
 | `docs/Experiments.md` | 팀원별 1차 실험 종합 (중간 기록) |
 | `docs/figures/` | 발표·보고서 그림과 그림 생성 코드 (`make_dataset_figures.py`, `make_results_figures.py`) |
 | `docs/team_proposal.*` | 초기 제안서 (문서 단위 탐지) |
-| `docs/report_draft_en/` | 영문 보고서 초안 (최종 결과 반영 전, 0.883 기준) |
+| `docs/report_en/` | 영문 보고서 (`PLCM_report_en.docx`, `.pdf`)와 생성 코드 (`python make_report.py`) |
 
 데이터 CSV(기사 본문 포함)는 AI-Hub 재배포 제한 때문에 저장소에 올리지 않았습니다. 팀 [Google Drive](https://drive.google.com/drive/folders/1SoxMtWy9KBAVrUR7IgLFanO5ptqPDx7B?hl=ko)에서 공유합니다. 저장소에는 줄별 점수(`*_scores.npy`, CSV 줄 순서), 지표(`metrics.json`)와 집계표만 있습니다.
 

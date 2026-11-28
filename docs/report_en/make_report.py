@@ -1,13 +1,12 @@
-"""Build docs/report_draft_en/PLCM_report_draft.docx: two-column paper layout (Times New Roman + 바탕), stdlib only.
+"""Build docs/report_en/PLCM_report_en.docx: two-column paper layout (Times New Roman + 바탕), stdlib only.
 Usage: python make_report.py
-Text lives in report_content.py. Numbers come from experiments/jaemin/runs_final (jaemin branch) and the team's classical-method results.
-[결과기다리는중] marks results that are not in yet (KLUE-RoBERTa-large, input-removal test, final model).
+Text lives in report_content.py (English version of the team's Korean report). Figures come from docs/figures.
 """
 import os, re, zipfile
 from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "PLCM_report_draft.docx")
+OUT = os.path.join(HERE, "PLCM_report_en.docx")
 
 from report_content import C  # the report text (English)
 
@@ -69,11 +68,11 @@ def table(widths, rows):
             b += [border.format("top", 8), border.format("bottom", 4)]
         if i == len(rows) - 1:
             b.append(border.format("bottom", 8))
-        out.append("<w:tr>" + ('<w:trPr><w:tblHeader/></w:trPr>' if i == 0 else ""))
+        out.append("<w:tr><w:trPr><w:cantSplit/>" + ("<w:tblHeader/>" if i == 0 else "") + "</w:trPr>")
         for j, cell in enumerate(row):
             al = "left" if j == 0 or len(cell) > 12 else "center"
             out.append(f'<w:tc><w:tcPr><w:tcW w:w="{w[j]}" w:type="dxa"/><w:tcBorders>{"".join(b)}</w:tcBorders></w:tcPr>'
-                       f'{para(cell, 16, bold=(i == 0), align=al, after=0)}</w:tc>')
+                       f'{para(cell, 16, bold=(i == 0), align=al, after=0, keep=(i < len(rows) - 1))}</w:tc>')
         out.append("</w:tr>")
     out.append("</w:tbl>")
     return "".join(out) + para("", 8, after=60)
