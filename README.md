@@ -4,6 +4,11 @@ Team 9 (PLCM) · 문성민, 박세용, 임재민, 최민서 · 한양대학교 �
 
 사람이 쓴 한국어 뉴스 기사의 일부 줄을 LLM이 사실은 유지한 채 고쳐 썼을 때, 어느 줄이 고쳐졌는지 찾는 줄 단위 탐지 프로젝트입니다. 데이터셋 PLCM v8(10,000편, 153,487줄, 3개 제공사의 6개 생성 모델)을 직접 구축했고, 고전적 텍스트 분석 기법부터 사전학습 인코더까지 비교했습니다.
 
+## 최종 제출물
+
+- [최종 보고서 (PDF)](final/Unstructured_Analysis_Team9_Final_Report.pdf)
+- [발표 자료 (PDF)](final/NLP_final_presentation_Team9.pdf)
+
 ## 주요 결과 (test, AI 줄 F1)
 
 | 방법 | F1 | 비고 |
@@ -22,6 +27,7 @@ Team 9 (PLCM) · 문성민, 박세용, 임재민, 최민서 · 한양대학교 �
 
 | 경로 | 내용 |
 |---|---|
+| `final/` | 최종 보고서와 발표 자료 (PDF) |
 | `experiments/` | 보고서에 들어간 실험의 코드와 결과 (팀원별 폴더) |
 | `other_experiments/` | 보고서에 넣지 않은 탐색 실험과 이전 버전 ([목록](other_experiments/README.md)) |
 | `docs/Dataset.md` | 데이터 수집·전처리·생성·검수 과정 |
@@ -29,7 +35,7 @@ Team 9 (PLCM) · 문성민, 박세용, 임재민, 최민서 · 한양대학교 �
 | `docs/Experiments.md` | 팀원별 1차 실험 종합 (중간 기록) |
 | `docs/figures/` | 발표·보고서 그림과 그림 생성 코드 (`make_dataset_figures.py`, `make_results_figures.py`) |
 | `docs/team_proposal.*` | 초기 제안서 (문서 단위 탐지) |
-| `docs/report_en/` | 영문 보고서 (`PLCM_report_en.docx`, `.pdf`)와 생성 코드 (`python make_report.py`) |
+| `docs/report_en/` | 영문 보고서 초안과 생성 코드 (`python make_report.py`). 최종본은 `final/`의 PDF |
 
 데이터 CSV(기사 본문 포함)는 AI-Hub 재배포 제한 때문에 저장소에 올리지 않았습니다. 팀 [Google Drive](https://drive.google.com/drive/folders/1SoxMtWy9KBAVrUR7IgLFanO5ptqPDx7B?hl=ko)에서 공유합니다. 저장소에는 줄별 점수(`*_scores.npy`, CSV 줄 순서), 지표(`metrics.json`)와 집계표만 있습니다.
 
