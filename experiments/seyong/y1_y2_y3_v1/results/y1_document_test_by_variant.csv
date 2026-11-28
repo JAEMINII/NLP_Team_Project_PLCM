@@ -1,0 +1,6 @@
+﻿experiment_id,threshold,split,variant_type,n,ai_prediction_rate,human_false_positive_rate,human_vs_variant_auroc
+Y1_document,-9.226254177363145,test,human,300,0.91,0.91,
+Y1_document,-9.226254177363145,test,full,300,0.8866666666666667,,0.36964444444444444
+Y1_document,-9.226254177363145,test,front,300,0.9333333333333333,,0.47036666666666666
+Y1_document,-9.226254177363145,test,middle,300,0.9,,0.4370777777777778
+Y1_document,-9.226254177363145,test,end,300,0.9133333333333333,,0.45020000000000004

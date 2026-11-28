@@ -1,0 +1,30 @@
+{
+  "candidates": [
+    {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "n_features": 26344,
+      "fit_seconds": 20.66855999999825,
+      "validation_infer_seconds": 0.7568281999992905,
+      "validation_ai_f1": 0.5243743089757764,
+      "validation_auroc": 0.6772481132078116,
+      "threshold": -0.6820939817785822
+    },
+    {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "n_features": 118964,
+      "fit_seconds": 41.519611600000644,
+      "validation_infer_seconds": 1.9593500000009954,
+      "validation_ai_f1": 0.5435536235074011,
+      "validation_auroc": 0.705879634612431,
+      "threshold": -0.9403302333804757
+    }
+  ],
+  "selected_index": 1,
+  "selection_metric": "validation AI-line F1, then AUROC, then simpler ngram"
+}

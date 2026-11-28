@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "large_array_elements": 20000000,
+  "large_array_bytes": 80000000,
+  "single_model_file": true,
+  "atomic_rename_loads": true,
+  "round_trip_vector_exact": true
+}

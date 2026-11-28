@@ -1,0 +1,12 @@
+{
+  "checkpoint_version": "full_y_oof_v1",
+  "status": "complete",
+  "fingerprint": "eb8301720a3e311a98550742a75eaf4a8e90f42a7206a019c951bff118ce4391",
+  "completed_at_utc": "2026-11-21T05:13:20+00:00",
+  "artifacts": {
+    "y1_document_scores.csv": "e60b2bbd5e15b7e3cbff1b8214865806948208d7bc940150fe8d0c6b7cee6135",
+    "y1_line_scores.csv": "bc9153172f7489997fd8b12e3ebb7f119b2c2c6251efa5a0528eaaeadf3b52eb",
+    "y2_best_knn_scores.csv": "5a2ce78b4e4eae189962c60959a6c30b9af659f8c8c19d8dabd1e987f3205bde",
+    "metadata.json": "471918dedc5f30e78662a50e3b0e7284f91e3774aba9b7c325c6caef37437aec"
+  }
+}

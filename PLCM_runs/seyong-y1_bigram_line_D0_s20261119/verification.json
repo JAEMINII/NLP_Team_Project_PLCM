@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "run": "seyong-y1_bigram_line_D0_s20261119",
+  "splits": {
+    "validation": {
+      "lines": 23000,
+      "ai_lines": 7248,
+      "unchanged_ai_lines_in_evaluation": 304,
+      "ai_f1": 0.4779132520487707,
+      "auroc": 0.463012423104477
+    },
+    "test": {
+      "lines": 23028,
+      "ai_lines": 7264,
+      "unchanged_ai_lines_in_evaluation": 310,
+      "ai_f1": 0.4786262331019364,
+      "auroc": 0.4578902907924932
+    }
+  },
+  "validation_threshold_reselected_independently": true,
+  "tied_score_auc_order_invariant": true,
+  "test_variant_f1_recomputed": 5,
+  "T2_D1_not_fabricated": true
+}

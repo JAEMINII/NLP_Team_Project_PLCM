@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "document_test_articles": 1500,
+  "line_test_eligible_rows": 22718,
+  "test_metrics_recomputed": 10,
+  "val_selection_checked": true,
+  "threshold_synthetic_cases": 30,
+  "original_test_ids_and_line_labels_checked": true,
+  "article_content_columns_absent": true,
+  "file_sha256": {
+    "document_test_scores.csv": "8b692d00e5a0b5fdd3f4bffa2ed009e8f4a7e9da5f6e08a171309e80f85a6c84",
+    "line_test_scores.csv": "aa4e5a8574340bca58a2347ac6a62fac0a989385cf08471150a2c929190ba851",
+    "document_validation_grid.csv": "a32b6a26d45457e213ae3afd0b69e3b1909719f7077c5d5bfc8e0dbc60b37462",
+    "line_validation_grid.csv": "2cb3f4566e06e4a26f15a23bef2e29b341c38112ad5deeef07d1889e86eddb82",
+    "document_test_comparison.csv": "95adf37add06f5ee6118c0babe5b1d337276093ce53634040d64b6ff36a49eea",
+    "line_test_comparison.csv": "88f01a0529e5c8b7f1e730917f6124709fb6fcacef5f4d0637b872c3ddc70409"
+  }
+}

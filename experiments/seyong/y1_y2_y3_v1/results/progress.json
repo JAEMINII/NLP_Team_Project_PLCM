@@ -1,0 +1,41 @@
+{
+  "stages": {
+    "DATA": {
+      "status": "complete",
+      "details": {
+        "documents": 10000,
+        "eligible_lines": 151625
+      }
+    },
+    "Y1": {
+      "status": "complete",
+      "details": "resumed verified saved outputs"
+    },
+    "Y2": {
+      "status": "complete",
+      "details": {
+        "saved_files": 17
+      }
+    },
+    "Y3": {
+      "status": "complete",
+      "details": {
+        "saved_files": 3
+      }
+    },
+    "OOF": {
+      "status": "complete",
+      "details": {
+        "saved_files": 33
+      }
+    },
+    "ANALYSIS": {
+      "status": "complete",
+      "details": {
+        "summary": "results/summary.json"
+      }
+    }
+  },
+  "updated_at_utc": "2026-11-21T05:27:34+00:00",
+  "current_stage": "ANALYSIS"
+}

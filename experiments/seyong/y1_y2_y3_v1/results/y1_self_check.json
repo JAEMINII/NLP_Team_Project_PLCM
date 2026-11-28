@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "threshold_equivalence_cases": 64,
+  "checks": [
+    "analytic additive-one probabilities and normalized rows",
+    "BOS context only and EOS included in NLL",
+    "OOV mapping and held-out scoring cannot mutate training state",
+    "empty input has valid EOS-only score",
+    "validation Macro F1 selection and deterministic tied-score threshold",
+    "cumulative threshold sweep equals exhaustive search with ties and adjacent floats"
+  ],
+  "syntax_checked": [
+    "perplexity.py",
+    "y1.py"
+  ],
+  "real_dataset_training_executed": false
+}

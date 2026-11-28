@@ -1,0 +1,150 @@
+{
+  "selection": {
+    "threshold": -0.9403302333804757,
+    "validation_ai_f1": 0.5435536235074011,
+    "quantile_candidates": 197,
+    "unique_thresholds": 197,
+    "tie_rule": "higher threshold"
+  },
+  "T1_validation": {
+    "n": 23000,
+    "n_ai": 7248,
+    "n_human": 15752,
+    "ai_f1": 0.5435536235074011,
+    "auroc": 0.705879634612431,
+    "ai_precision": 0.4520823798627002,
+    "ai_recall": 0.6814293598233996,
+    "human_false_positive_rate": 0.38001523616048755,
+    "tn": 9766,
+    "fp": 5986,
+    "fn": 2309,
+    "tp": 4939
+  },
+  "T1_test": {
+    "n": 23028,
+    "n_ai": 7264,
+    "n_human": 15764,
+    "ai_f1": 0.543093529121692,
+    "auroc": 0.7085245864245417,
+    "ai_precision": 0.45107854737416947,
+    "ai_recall": 0.6822687224669604,
+    "human_false_positive_rate": 0.38258056330880486,
+    "tn": 9733,
+    "fp": 6031,
+    "fn": 2308,
+    "tp": 4956
+  },
+  "T1_test_by_variant": {
+    "human": {
+      "n": 4591,
+      "n_ai": 0,
+      "n_human": 4591,
+      "ai_f1": 0.0,
+      "auroc": null,
+      "ai_precision": 0.0,
+      "ai_recall": 0.0,
+      "human_false_positive_rate": 0.38009148333696363,
+      "tn": 2846,
+      "fp": 1745,
+      "fn": 0,
+      "tp": 0
+    },
+    "full": {
+      "n": 4564,
+      "n_ai": 4564,
+      "n_human": 0,
+      "ai_f1": 0.8099087353324641,
+      "auroc": null,
+      "ai_precision": 1.0,
+      "ai_recall": 0.6805433829973707,
+      "human_false_positive_rate": null,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1458,
+      "tp": 3106
+    },
+    "front": {
+      "n": 4634,
+      "n_ai": 900,
+      "n_human": 3734,
+      "ai_f1": 0.4384404924760602,
+      "auroc": 0.7375424031422961,
+      "ai_precision": 0.316699604743083,
+      "ai_recall": 0.7122222222222222,
+      "human_false_positive_rate": 0.37038028923406535,
+      "tn": 2351,
+      "fp": 1383,
+      "fn": 259,
+      "tp": 641
+    },
+    "middle": {
+      "n": 4574,
+      "n_ai": 900,
+      "n_human": 3674,
+      "ai_f1": 0.4277495769881557,
+      "auroc": 0.7150117945926329,
+      "ai_precision": 0.3075425790754258,
+      "ai_recall": 0.7022222222222222,
+      "human_false_positive_rate": 0.3873162765378334,
+      "tn": 2251,
+      "fp": 1423,
+      "fn": 268,
+      "tp": 632
+    },
+    "end": {
+      "n": 4665,
+      "n_ai": 900,
+      "n_human": 3765,
+      "ai_f1": 0.39026039905309434,
+      "auroc": 0.6705371108159953,
+      "ai_precision": 0.2805055906660185,
+      "ai_recall": 0.6411111111111111,
+      "human_false_positive_rate": 0.3930942895086321,
+      "tn": 2285,
+      "fp": 1480,
+      "fn": 323,
+      "tp": 577
+    }
+  },
+  "T1_test_boundary": {
+    "adjacent_human_false_positive_rate": {
+      "n": 1200,
+      "rate": 0.37166666666666665
+    },
+    "far_human_false_positive_rate": {
+      "n": 9973,
+      "rate": 0.38503960693873457
+    },
+    "ai_span_edge_recall": {
+      "n": 1800,
+      "rate": 0.6761111111111111
+    },
+    "ai_span_inside_recall": {
+      "n": 900,
+      "rate": 0.7033333333333334
+    },
+    "definition": "partial articles only; adjacent human = immediately before/after 3-line mask; edge AI = first/last mask line; inside AI = middle mask line"
+  },
+  "baseline_all_ai_test_f1": 0.47959857388089266,
+  "T1_order": {
+    "validation_lines": 23000,
+    "test_lines": 23028,
+    "validation_source_order_sha256": "d15120491ab5cb092ca1f0c8a25fafd339e898265cf808eca11e8c31387f1a72",
+    "test_source_order_sha256": "299d8a968e81316aebe23a9ac19f315aef07344406c6c29445a3791d82dc60b1",
+    "validation_unchanged_ai_evaluated": 304,
+    "test_unchanged_ai_evaluated": 310
+  },
+  "T2": {
+    "status": "pending_team_layout_files",
+    "scores_fabricated": false
+  },
+  "D1": {
+    "status": "pending_team_augmented_training_data"
+  },
+  "auroc_ties": "sklearn.metrics.roc_auc_score; tied pairs receive half credit",
+  "protocol_sha256": "c39744969133f2f92eb60ce26b3e8921a70020b13b162a98fc2381fc89df9c09",
+  "score_file_sha256": {
+    "val_scores.npy": "806d4bd4d37e73fa8b47c784e7cc494c3fe1d4a716a801da2341f963bb14ea40",
+    "test_scores.npy": "540aff6125834f399f68c122e8d52ff096dd8741027cdacf4bf46610c8e8cdf2"
+  }
+}

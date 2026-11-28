@@ -1,0 +1,13 @@
+{
+  "representation": "fasttext_mean",
+  "n": 750,
+  "per_variant": 150,
+  "perplexity": 30,
+  "metric": "cosine",
+  "init": "pca",
+  "seed": 20261119,
+  "trustworthiness_neighbors": 10,
+  "trustworthiness": 0.9718248241434082,
+  "interpretation": "Neighborhood preservation only; not classification performance or a selection criterion",
+  "figure": "results/y3_tsne.png"
+}

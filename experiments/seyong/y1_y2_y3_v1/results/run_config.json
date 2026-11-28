@@ -1,0 +1,117 @@
+{
+  "seed": 20261119,
+  "versions": {
+    "python": "3.12.3",
+    "python_cache_tag": "cpython-312",
+    "numpy": "1.26.4",
+    "scipy": "1.13.0",
+    "pandas": "2.2.2",
+    "scikit-learn": "1.9.1",
+    "gensim": "4.4.0",
+    "konlpy": "0.6.0",
+    "JPype1": "1.7.1",
+    "matplotlib": "3.10.9",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.3.0"
+  },
+  "tokenization": {
+    "analyzer": "Okt.pos",
+    "norm": false,
+    "stem": false,
+    "all_pos": true,
+    "remove_punctuation": false,
+    "stopwords": [],
+    "sequence_unit": "each original line is tokenized independently",
+    "document_tokens": "concatenate the article's line token lists, in original order",
+    "cache_schema_version": 1
+  },
+  "tokenizer_runtime": {
+    "settings": {
+      "analyzer": "Okt.pos",
+      "norm": false,
+      "stem": false,
+      "all_pos": true,
+      "remove_punctuation": false,
+      "stopwords": [],
+      "sequence_unit": "each original line is tokenized independently",
+      "document_tokens": "concatenate the article's line token lists, in original order",
+      "cache_schema_version": 1
+    },
+    "python_cache_tag": "cpython-312",
+    "konlpy_version": "0.6.0",
+    "jpype_version": "1.7.1",
+    "konlpy_path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_pilot_1pct\\.venv\\Lib\\site-packages\\konlpy",
+    "jpype_path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_pilot_1pct\\.venv\\Lib\\site-packages\\jpype",
+    "native_path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_pilot_1pct\\.venv\\Lib\\site-packages\\_jpype.pyd",
+    "native_sha256": "678ce29713e081232537d3cd7ca9fa51fcbdc6c75b082c75df6e8f41daecc562",
+    "jpype_jar_path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_pilot_1pct\\.venv\\Lib\\site-packages\\org.jpype.jar",
+    "jpype_jar_sha256": "9108843b8dcd1d8bbd917cb9739ea16d9e99858ed9b79cf682fb24231540d63a",
+    "konlpy_jars": {
+      "java\\aho-corasick.jar": "6125665d002473e4bbc147cfad3cfb60557b507aa41408284672d56c8a3d83f4",
+      "java\\jhannanum-0.8.4.jar": "6167b92f7743fb6a5985bd354a8d8468192bb1de14973bafbad2aec0cf04391a",
+      "java\\kkma-2.0.jar": "f628c5fa20086f95f8a70147c0cdb715688844db63aa4693aa87ff526e3776a6",
+      "java\\komoran-3.0.jar": "63c3c1fd445e2c802647c05166b8357048ab40e2ea91ff7c9426c62fe01db34a",
+      "java\\open-korean-text-2.1.0.jar": "568fd66e85b849a18f838a9ff88b5e1c6c29b210fa36eb3b61865a736c7b3fe6",
+      "java\\scala-library-2.12.3.jar": "a8dd181a996dcc53a8c0bbb554bef7a1a9017ca09a377603167cf15444a85404",
+      "java\\shineware-common-1.0.jar": "0b69d8e245aa7dba166ed4b7727d816ac3982369950aea97a5297dc53dcadd3c",
+      "java\\shineware-ds-1.0.jar": "a572bd9f508abf04a0ecffbd79250107e088d44d5238b06021a1e2b7f0dc5419",
+      "java\\snakeyaml-1.12.jar": "0699c809d1644b6a8209e700763bf59497df3e63756bb22f52e331e2c7e750a8",
+      "java\\twitter-text-1.14.7.jar": "e81c89d9b3e1707294f7102a1af42438b72855078f9a3b8fea5d5fea82a79c68"
+    },
+    "java": {
+      "source_project": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_pilot_1pct",
+      "jvm_path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_pilot_1pct\\runtime\\java\\jdk-17.0.21+9-jre\\bin\\server\\jvm.dll",
+      "jre_root": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_pilot_1pct\\runtime\\java\\jdk-17.0.21+9-jre",
+      "jvm_sha256": "87e60f3b838034c0cdd354af4fe688b97ffdd93546b7480bce697f6926e34113",
+      "release_sha256": "3c1680ea0650df62f7afb958f7f6332cf17477cc1fecc85e837e578732b27391",
+      "release": "IMPLEMENTOR=\"Eclipse Adoptium\"\nIMPLEMENTOR_VERSION=\"Temurin-17.0.21+9\"\nJAVA_RUNTIME_VERSION=\"17.0.21+9\"\nJAVA_VERSION=\"17.0.21\"\nJAVA_VERSION_DATE=\"2026-10-20\"\nLIBC=\"default\"\nMODULES=\"java.base java.compiler java.datatransfer java.xml java.prefs java.desktop java.instrument java.logging java.management java.security.sasl java.naming java.rmi java.management.rmi java.net.http java.scripting java.security.jgss java.transaction.xa java.sql java.sql.rowset java.xml.crypto java.se java.smartcardio jdk.accessibility jdk.internal.jvmstat jdk.attach jdk.charsets jdk.compiler jdk.crypto.ec jdk.crypto.cryptoki jdk.crypto.mscapi jdk.dynalink jdk.internal.ed jdk.editpad jdk.hotspot.agent jdk.httpserver jdk.incubator.foreign jdk.incubator.vector jdk.internal.le jdk.internal.opt jdk.internal.vm.ci jdk.internal.vm.compiler jdk.internal.vm.compiler.management jdk.jartool jdk.javadoc jdk.jcmd jdk.management jdk.management.agent jdk.jconsole jdk.jdeps jdk.jdwp.agent jdk.jdi jdk.jfr jdk.jlink jdk.jpackage jdk.jshell jdk.jsobject jdk.jstatd jdk.localedata jdk.management.jfr jdk.naming.dns jdk.naming.rmi jdk.net jdk.nio.mapmode jdk.random jdk.sctp jdk.security.auth jdk.security.jgss jdk.unsupported jdk.unsupported.desktop jdk.xml.dom jdk.zipfs\"\nOS_ARCH=\"x86_64\"\nOS_NAME=\"Windows\"\nSOURCE=\".:git:551f220d8884\"\nBUILD_SOURCE=\"git:1cf43d7a3e77886bfea7d550a902e151a87d724d\"\nBUILD_SOURCE_REPO=\"https://github.com/adoptium/temurin-build.git\"\nSOURCE_REPO=\"https://github.com/adoptium/jdk17u.git\"\nFULL_VERSION=\"17.0.21+9\"\nSEMANTIC_VERSION=\"17.0.21+9\"\nBUILD_INFO=\"OS: Windows Server 2022 Version: 10.0\"\nJVM_VARIANT=\"Hotspot\"\nJVM_VERSION=\"17.0.21+9\"\nIMAGE_TYPE=\"JRE\"\n"
+    },
+    "tokenizer_key": "3e9be5327e9ebf0b80952a572dc06ab8bea5e43f6a8391c529f8a87fa8deb37c"
+  },
+  "token_cache": {
+    "path": "C:\\Users\\psy\\Documents\\ChatGPT\\비정형\\plcm_v8_full\\data\\okt_tokens.sqlite3",
+    "tokenizer_key": "3e9be5327e9ebf0b80952a572dc06ab8bea5e43f6a8391c529f8a87fa8deb37c",
+    "articles_reused": 10000,
+    "articles_tokenized": 0,
+    "elapsed_seconds": 5.266122100001667,
+    "resume_policy": "Versioned per-article SQLite entries; commit every 25 newly tokenized articles and on exit"
+  },
+  "n_documents": 10000,
+  "document_split_counts": {
+    "train": 7000,
+    "test": 1500,
+    "validation": 1500
+  },
+  "n_lines_total": 153487,
+  "n_lines_eligible": 151625,
+  "n_lines_excluded": 1862,
+  "line_idx_base": 0,
+  "unchanged_input_index_base": 0,
+  "line_counts": [
+    {
+      "split": "train",
+      "total": 107459,
+      "eligible": 106211,
+      "eligible_ai": 32812
+    },
+    {
+      "split": "validation",
+      "total": 23000,
+      "eligible": 22696,
+      "eligible_ai": 6944
+    },
+    {
+      "split": "test",
+      "total": 23028,
+      "eligible": 22718,
+      "eligible_ai": 6954
+    }
+  ],
+  "token_counts": {
+    "document": 4663191,
+    "line": 4663191
+  },
+  "quality_filter_applied": false,
+  "original_csvs_modified": false
+}
