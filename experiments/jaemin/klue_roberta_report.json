@@ -1,0 +1,141 @@
+{
+ "model": "klue/roberta-base",
+ "maxlen": 192,
+ "epochs": 2,
+ "lr": 2e-05,
+ "batch": 32,
+ "threshold": 0.43135526061058044,
+ "validation": {
+  "lines": 23000,
+  "accuracy": 0.8591,
+  "precision_ai": 0.7563,
+  "recall_ai": 0.8159,
+  "f1_ai": 0.785,
+  "auroc": 0.9246
+ },
+ "test": {
+  "lines": 23028,
+  "accuracy": 0.863,
+  "precision_ai": 0.7595,
+  "recall_ai": 0.8281,
+  "f1_ai": 0.7923,
+  "auroc": 0.9292
+ },
+ "test_excluding_unchanged_ai_lines": {
+  "lines": 22718,
+  "accuracy": 0.868,
+  "precision_ai": 0.7547,
+  "recall_ai": 0.8428,
+  "f1_ai": 0.7963,
+  "auroc": 0.9351
+ },
+ "test_by_variant": {
+  "end": {
+   "lines": 4665,
+   "accuracy": 0.8527,
+   "precision_ai": 0.5925,
+   "recall_ai": 0.7578,
+   "f1_ai": 0.665,
+   "auroc": 0.9062
+  },
+  "front": {
+   "lines": 4634,
+   "accuracy": 0.8746,
+   "precision_ai": 0.6405,
+   "recall_ai": 0.8078,
+   "f1_ai": 0.7145,
+   "auroc": 0.9215
+  },
+  "full": {
+   "lines": 4564,
+   "accuracy": 0.8582,
+   "precision_ai": 1.0,
+   "recall_ai": 0.8582,
+   "f1_ai": 0.9237,
+   "auroc": null
+  },
+  "human": {
+   "lines": 4591,
+   "accuracy": 0.8889,
+   "precision_ai": 0.0,
+   "recall_ai": 0,
+   "f1_ai": 0.0,
+   "auroc": null
+  },
+  "middle": {
+   "lines": 4574,
+   "accuracy": 0.8406,
+   "precision_ai": 0.5708,
+   "recall_ai": 0.7656,
+   "f1_ai": 0.654,
+   "auroc": 0.8919
+  }
+ },
+ "test_by_model": {
+  "claude-opus-5-5": {
+   "lines": 1138,
+   "accuracy": 0.8902,
+   "precision_ai": 0.8448,
+   "recall_ai": 0.8739,
+   "f1_ai": 0.8591,
+   "auroc": 0.9513
+  },
+  "claude-sonnet-5-5": {
+   "lines": 4630,
+   "accuracy": 0.8553,
+   "precision_ai": 0.803,
+   "recall_ai": 0.823,
+   "f1_ai": 0.8128,
+   "auroc": 0.9262
+  },
+  "gemini-4-argon-medium": {
+   "lines": 2249,
+   "accuracy": 0.8684,
+   "precision_ai": 0.8131,
+   "recall_ai": 0.8309,
+   "f1_ai": 0.8219,
+   "auroc": 0.927
+  },
+  "gpt-6-astra": {
+   "lines": 1109,
+   "accuracy": 0.8846,
+   "precision_ai": 0.8358,
+   "recall_ai": 0.9234,
+   "f1_ai": 0.8774,
+   "auroc": 0.9578
+  },
+  "gpt-6-luna": {
+   "lines": 4580,
+   "accuracy": 0.8668,
+   "precision_ai": 0.8168,
+   "recall_ai": 0.8596,
+   "f1_ai": 0.8377,
+   "auroc": 0.9373
+  },
+  "gpt-6-sol": {
+   "lines": 4731,
+   "accuracy": 0.8277,
+   "precision_ai": 0.7991,
+   "recall_ai": 0.7661,
+   "f1_ai": 0.7823,
+   "auroc": 0.9077
+  },
+  "human": {
+   "lines": 4591,
+   "accuracy": 0.8889,
+   "precision_ai": 0.0,
+   "recall_ai": 0,
+   "f1_ai": 0.0,
+   "auroc": null
+  }
+ },
+ "test_span_score": {
+  "human": 0.6303,
+  "all": 0.5998,
+  "middle": 0.4597,
+  "full": 0.9018,
+  "front": 0.5337,
+  "end": 0.4733
+ },
+ "train_minutes": 36.6
+}

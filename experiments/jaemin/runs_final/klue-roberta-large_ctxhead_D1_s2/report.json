@@ -1,0 +1,30 @@
+{
+ "args": {
+  "seed": 20261121,
+  "out": "/kaggle/working/PLCM_runs/klue-roberta-large_ctxhead_D1_s2",
+  "model": "klue/roberta-large",
+  "epochs": 3,
+  "lr": 1e-05,
+  "batch": 4,
+  "maxlen": 512,
+  "line_max": 128,
+  "span_loss": 0.0,
+  "train_csv": "/tmp/plcm/data/plcm_v8_train_D1.csv",
+  "layout_dir": "/tmp/plcm/data",
+  "eval_only": false,
+  "exclude_provider": null,
+  "perturb_dir": null,
+  "head": "ctx",
+  "head_lr": 0.001
+ },
+ "threshold_from_validation": 0.5004534115066054,
+ "validation_f1_auc": [
+  0.8809,
+  0.9701
+ ],
+ "test_f1_auc": [
+  0.8883,
+  0.9738
+ ],
+ "train_minutes": 100.7
+}

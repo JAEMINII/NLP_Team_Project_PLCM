@@ -1,0 +1,29 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:06<38:00,  6.77s/it]Loading weights:  47%|████▋     | 159/338 [00:06<00:05, 32.24it/s]Loading weights:  62%|██████▏   | 210/338 [00:08<00:03, 32.45it/s]Loading weights:  71%|███████   | 239/338 [00:09<00:02, 33.37it/s]Loading weights:  76%|███████▋  | 258/338 [00:09<00:02, 32.11it/s]Loading weights:  80%|████████  | 272/338 [00:10<00:02, 32.25it/s]Loading weights:  83%|████████▎ | 282/338 [00:10<00:01, 31.53it/s]Loading weights:  86%|████████▌ | 291/338 [00:11<00:01, 31.45it/s]Loading weights:  90%|████████▉ | 303/338 [00:11<00:01, 32.73it/s]Loading weights:  91%|█████████▏| 309/338 [00:11<00:00, 33.97it/s]Loading weights:  93%|█████████▎| 315/338 [00:11<00:00, 30.37it/s]Loading weights:  97%|█████████▋| 327/338 [00:12<00:00, 32.37it/s]Loading weights: 100%|██████████| 338/338 [00:12<00:00, 27.78it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:06<37:23,  6.66s/it]Loading weights:  47%|████▋     | 159/338 [00:06<00:05, 31.79it/s]Loading weights:  55%|█████▌    | 187/338 [00:07<00:04, 32.21it/s]Loading weights:  60%|██████    | 204/338 [00:08<00:03, 34.25it/s]Loading weights:  64%|██████▍   | 217/338 [00:08<00:03, 33.39it/s]Loading weights:  67%|██████▋   | 226/338 [00:08<00:03, 32.64it/s]Loading weights:  69%|██████▉   | 233/338 [00:09<00:03, 30.08it/s]Loading weights:  72%|███████▏  | 243/338 [00:09<00:02, 31.92it/s]Loading weights:  73%|███████▎  | 248/338 [00:09<00:02, 32.44it/s]Loading weights:  75%|███████▌  | 255/338 [00:09<00:02, 31.39it/s]Loading weights:  77%|███████▋  | 259/338 [00:10<00:02, 29.79it/s]Loading weights:  79%|███████▉  | 267/338 [00:10<00:02, 30.04it/s]Loading weights:  83%|████████▎ | 279/338 [00:10<00:01, 30.74it/s]Loading weights:  86%|████████▌ | 291/338 [00:10<00:01, 34.77it/s]Loading weights:  87%|████████▋ | 295/338 [00:11<00:01, 31.19it/s]Loading weights:  90%|████████▉ | 303/338 [00:11<00:01, 33.36it/s]Loading weights:  91%|█████████ | 307/338 [00:11<00:00, 32.76it/s]Loading weights:  93%|█████████▎| 315/338 [00:11<00:00, 30.62it/s]Loading weights:  97%|█████████▋| 327/338 [00:12<00:00, 32.85it/s]Loading weights: 100%|██████████| 338/338 [00:12<00:00, 27.81it/s]
+val: 1500 articles, 23000 lines, 1348s
+test: 1500 articles, 23028 lines, 2715s
+val_layout: 916 articles, 13796 lines, 3514s
+test_layout: 912 articles, 13912 lines, 4339s
+{
+ "args": {
+  "name": "qwen2.5-1.5b",
+  "observer": "Qwen/Qwen2.5-1.5B",
+  "performer": "Qwen/Qwen2.5-1.5B-Instruct",
+  "layout_dir": "/tmp/plcm/data",
+  "out": "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b",
+  "maxlen": 1024,
+  "line_max": 128,
+  "batch": 16
+ },
+ "runs": [
+  "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b_bino_ctx",
+  "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b_bino_line",
+  "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b_ppl_ctx",
+  "/kaggle/working/PLCM_runs/zeroshot_qwen2.5-1.5b_ppl_line"
+ ],
+ "minutes": 72.3,
+ "nonfinite_line_stats": 0,
+ "note": "zero-shot: no training; threshold chosen on T1 validation by evaluate_run.py"
+}

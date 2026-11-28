@@ -1,0 +1,35 @@
+{
+ "selection": "greedy on T1 validation F1, with replacement",
+ "steps": [
+  [
+   [
+    "klue-roberta-large_article_D1_s1"
+   ],
+   0.8755521278833345
+  ],
+  [
+   [
+    "klue-roberta-large_article_D1_s1",
+    "klue-roberta_article_D0_s2"
+   ],
+   0.8836584676279333
+  ],
+  [
+   [
+    "klue-roberta-large_article_D1_s1",
+    "klue-roberta_article_D0_s2",
+    "klue-roberta-large_article_D1_s1"
+   ],
+   0.8855079576526678
+  ],
+  [
+   [
+    "klue-roberta-large_article_D1_s1",
+    "klue-roberta_article_D0_s2",
+    "klue-roberta-large_article_D1_s1",
+    "klue-roberta_article_D0_s3"
+   ],
+   0.885788403561663
+  ]
+ ]
+}

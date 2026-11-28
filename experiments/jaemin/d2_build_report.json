@@ -1,0 +1,19 @@
+{
+ "original_articles": 7000,
+ "eligible_full_articles": 1125,
+ "skipped_full_articles": 275,
+ "augmented_articles": 6629,
+ "total_articles": 13629,
+ "augmented_share": 0.486,
+ "ai_line_ratio": 0.3721,
+ "augmented_kinds": {
+  "aug_revert": 2246,
+  "aug_splice_apart": 2169,
+  "aug_splice_contig": 2214
+ },
+ "settings": {
+  "seed": 20261125,
+  "min_aligned_similarity": 0.3,
+  "aug_per_article": 6
+ }
+}

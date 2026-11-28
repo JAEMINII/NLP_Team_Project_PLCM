@@ -1,0 +1,38 @@
+{
+ "T2_validation": {
+  "articles": 229,
+  "skipped_full_articles": 71,
+  "rows": 916,
+  "lines": 13796
+ },
+ "T2_test": {
+  "articles": 228,
+  "skipped_full_articles": 72,
+  "rows": 912,
+  "lines": 13912
+ },
+ "D1_train": {
+  "original_articles": 7000,
+  "augmented_articles": 2246,
+  "skipped_full_articles": 275,
+  "total_articles": 9246,
+  "ai_line_ratio": 0.2882,
+  "augmented_kinds": {
+   "aug_apart1": 222,
+   "aug_apart2": 225,
+   "aug_apart3": 245,
+   "aug_apart4": 257,
+   "aug_apart5": 218,
+   "aug_contig1": 197,
+   "aug_contig2": 207,
+   "aug_contig3": 224,
+   "aug_contig4": 227,
+   "aug_contig5": 224
+  }
+ },
+ "settings": {
+  "seed": 20261123,
+  "min_aligned_similarity": 0.3,
+  "aug_per_article": 2
+ }
+}

@@ -1,0 +1,64 @@
+{'train': (6299, 11239), 'validation': (1500, 2640), 'test': (1500, 2724), 'validation_layout': (916, 1598), 'test_layout': (912, 1662)} {'seed': 20261120, 'out': '/kaggle/working/PLCM_runs/klue-roberta_article_D0-nogoogle_s1', 'model': 'klue/roberta-base', 'epochs': 3, 'lr': 3e-05, 'batch': 8, 'maxlen': 512, 'line_max': 128, 'span_loss': 0.0, 'train_csv': None, 'layout_dir': '/tmp/plcm/data', 'eval_only': False, 'exclude_provider': 'google'}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2971.96it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: klue/roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+train windows 11239, steps 4215
+ep 0 step 100/4215 loss 0.5826 23s
+ep 0 step 200/4215 loss 0.4188 46s
+ep 0 step 300/4215 loss 0.4343 69s
+ep 0 step 400/4215 loss 0.7345 92s
+ep 0 step 500/4215 loss 0.5804 115s
+ep 0 step 600/4215 loss 0.2925 139s
+ep 0 step 700/4215 loss 0.4826 162s
+ep 0 step 800/4215 loss 0.2182 185s
+ep 0 step 900/4215 loss 0.4205 209s
+ep 0 step 1000/4215 loss 0.3069 232s
+ep 0 step 1100/4215 loss 0.1871 256s
+ep 0 step 1200/4215 loss 0.2804 280s
+ep 0 step 1300/4215 loss 0.2450 303s
+ep 0 step 1400/4215 loss 0.3673 327s
+saved checkpoint after epoch 0
+ep 1 step 1500/4215 loss 0.1647 351s
+ep 1 step 1600/4215 loss 0.1793 375s
+ep 1 step 1700/4215 loss 0.2713 399s
+ep 1 step 1800/4215 loss 0.1931 422s
+ep 1 step 1900/4215 loss 0.0921 446s
+ep 1 step 2000/4215 loss 0.7461 469s
+ep 1 step 2100/4215 loss 0.1701 493s
+ep 1 step 2200/4215 loss 0.1707 516s
+ep 1 step 2300/4215 loss 0.2547 540s
+ep 1 step 2400/4215 loss 0.0579 563s
+ep 1 step 2500/4215 loss 0.1829 587s
+ep 1 step 2600/4215 loss 0.3793 610s
+ep 1 step 2700/4215 loss 0.1610 634s
+ep 1 step 2800/4215 loss 0.1395 657s
+saved checkpoint after epoch 1
+ep 2 step 2900/4215 loss 0.0235 682s
+ep 2 step 3000/4215 loss 0.1510 706s
+ep 2 step 3100/4215 loss 0.0656 729s
+ep 2 step 3200/4215 loss 0.1800 753s
+ep 2 step 3300/4215 loss 0.1494 776s
+ep 2 step 3400/4215 loss 0.1200 800s
+ep 2 step 3500/4215 loss 0.0348 823s
+ep 2 step 3600/4215 loss 0.1968 847s
+ep 2 step 3700/4215 loss 0.0104 870s
+ep 2 step 3800/4215 loss 0.0399 894s
+ep 2 step 3900/4215 loss 0.2033 917s
+ep 2 step 4000/4215 loss 0.0107 941s
+ep 2 step 4100/4215 loss 0.1571 964s
+ep 2 step 4200/4215 loss 0.0447 988s
+saved checkpoint after epoch 2
+saved T2 layout scores
+REPORT_JSON {"args": {"seed": 20261120, "out": "/kaggle/working/PLCM_runs/klue-roberta_article_D0-nogoogle_s1", "model": "klue/roberta-base", "epochs": 3, "lr": 3e-05, "batch": 8, "maxlen": 512, "line_max": 128, "span_loss": 0.0, "train_csv": null, "layout_dir": "/tmp/plcm/data", "eval_only": false, "exclude_provider": "google"}, "threshold_from_validation": 0.41095155835151687, "validation_f1_auc": [0.8244, 0.9462], "test_f1_auc": [0.8435, 0.9532], "train_minutes": 17.6}
