@@ -13,6 +13,6 @@
   <rect x="330" y="530" width="940" height="76" rx="10" fill="#f2f4f7" stroke="#d5dbe3" stroke-width="2"/>
   <text x="800" y="580" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="36" fill="#111111">github.com/JAEMINII/NLP_Team_Project_PLCM</text>
 
-  <text x="800" y="700" text-anchor="middle" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="32" fill="#222222">Team 9 (PLCM) · 문성민 · 박세용 · 임재민 · 최민서</text>
-  <text x="800" y="748" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="24" fill="#777777">Unstructured Data Analysis · Hanyang University · Fall 2026</text>
+  <text x="800" y="700" text-anchor="middle" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="32" fill="#222222">Team 9 (PLCM): 문성민, 박세용, 임재민, 최민서</text>
+  <text x="800" y="748" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="24" fill="#777777">Unstructured Data Analysis, Hanyang University, Fall 2026</text>
 </svg>
