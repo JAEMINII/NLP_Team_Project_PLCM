@@ -1,6 +1,6 @@
 """Final-protocol line tagger for encoders (KoELECTRA) and decoders (Kanana-2 1.3B + LoRA). Colab / Kaggle GPU.
 
-One script for the 4 cells of Protocol.md section 3: {line only, whole article} x {D0, D1}.
+One script for the 4 cells of docs/Protocol.md section 3: {line only, whole article} x {D0, D1}.
 The input formats follow experiments/jaemin so results are comparable with KLUE-RoBERTa:
   --input line     target line only (= klue_roberta_line_v2.py --context 0).
                    encoder: [CLS] line [SEP] -> sequence-classification head (2 classes), as in jaemin / 01.
