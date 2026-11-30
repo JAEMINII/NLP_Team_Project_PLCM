@@ -103,7 +103,7 @@ human 기사가 빠지므로 전체 F1보다 높게 나온다. 생성 모델끼�
 - **후처리 비교:** 이웃 줄 평활화, 기사 내 점수 보정, HMM을 validation에서 비교했다. HMM이 가장 좋았고, test F1이 0.797에서 0.833으로 올랐다. 대신 middle이 0.668에서 0.569로 떨어졌다.
 - **실험 3 (11/21):** 문맥 범위(줄 하나 / 앞뒤 1줄 / 앞뒤 2줄 / 기사 전체), 사전학습 모델(KLUE-BERT, KoELECTRA-base), 구간 loss를 비교했다. validation으로 고른 최종 모델은 기사 전체 입력이고, test F1은 0.863이다. 구간 loss는 효과가 없었다(validation −0.006).
 
-### 민서: KoELECTRA · KoGPT2 · 수업 확률모형 · 문체 피처 (`minseo` 브랜치, `experiments/minseo/`)
+### 민서: KoELECTRA · Kanana · KoGPT2 · 수업 확률모형 · 문체 피처 (`experiments/minseo/`)
 
 - **1차 (11/20):** 2장 표의 민서 행이 1차 결과다.
   - KoELECTRA-small(앞뒤 1줄) test F1 0.767이 가장 높았다.
@@ -111,11 +111,15 @@ human 기사가 빠지므로 전체 F1보다 높게 나온다. 생성 모델끼�
   - 피처 모델과 조합은 validation으로 학습했다. validation 기사 5-fold로 기준값을 고르고, validation 전체로 다시 학습해 test에 적용했다.
 - **문맥 실험:** 줄 섞기 실험으로 모델이 옆 줄의 AI 말투에 기댄다는 것을 확인했다(3장 5번).
 - **형용사·부사 목록 비교:** GPT에게 물어 받은 "자주 쓰는 형용사·부사" 목록과 데이터에서 χ²로 뽑은 목록은 하나도 겹치지 않았다. 두 목록 모두 줄 단위 피처로는 쓸모가 거의 없었다(AUROC 0.52~0.54).
-- **2차 (코드만 올라옴, 아직 실행 전):**
-  - KoELECTRA 학습률 탐색
-  - 옆 줄 의존 보정 두 가지: 문맥 드롭아웃, 옆 줄 loss 가중치
-  - 진단 지표: 옆 줄 오탐률, 구간 가장자리 재현율
-  - 사람용·AI용 KoGPT2 로그비
+- **2차 (11/22):** 기록은 `experiments/minseo/1,2차 실험 결과.md`
+  - KoELECTRA 학습률은 문맥 있음·없음 모두 5e-5가 최적이었다(test F1 0.777 / 0.657). 문맥 없음 1e-4는 학습이 무너졌다.
+  - 문맥 모델은 판정이 옆 줄로 번진다. 옆 사람 줄 오탐률 28.3% vs 먼 사람 줄 10.7%, AI 구간 가장자리 재현율 67.3% vs 안쪽 80.8%. 문맥 없는 모델은 위치와 상관없이 비슷하다.
+  - 옆 줄 의존 보정 두 가지(문맥 드롭아웃, 옆 줄 loss 가중치)는 옆 줄 오탐을 약 3%p 줄이는 데 그쳤다.
+  - 사람용·AI용 KoGPT2 로그비는 단독 AUROC 0.779로 확률 모형 중 가장 높았다. KoELECTRA(문맥 있음)와 묶으면 test F1 0.787이다.
+- **최종 프로토콜 (11/25):** 기록은 `experiments/minseo/최종 실험 결과.md`. KoELECTRA-small과 Kanana-2 1.3B(LoRA)를 {줄 하나만, 기사 전체} × {D0, D1}, 시드 1로 평가했다.
+  - T1 test F1 (D0): KoELECTRA 줄 하나만 0.662 / 기사 전체 0.810, Kanana 0.669 / 0.800
+  - 기사 전체 모델은 흩어진 배치에서 떨어진다(contig3 - scatter3: KoELECTRA 0.214, Kanana 0.152). D1로 학습하면 scatter3 F1이 오른다(KoELECTRA 0.307 → 0.402, Kanana 0.376 → 0.464).
+  - 줄 하나만 입력에서는 모델 크기(14M vs 1.3B)가 거의 차이를 내지 않았다.
 - 민서는 줄 라벨 전이 확률(HMM 등)을 쓰지 않았다. AI 구간이 연속 3줄인 것을 데이터 설계 규칙으로 보기 때문이다(6장 참고).
 
 ### 성민: 수업 방법 (BOW, 피처 선택, 나이브 베이즈) (`seongmin` 브랜치, 저장소 루트)
@@ -174,7 +178,7 @@ validation만 썼다. S1과 S2는 기사 단위(사람 기사 vs AI가 손댄 �
 - **기사 전체 모델 검증:**
   - 옆 줄 오탐률과 줄 섞기 하락폭 측정(민서 2차 진단 지표와 같은 방식)
   - 시드를 하나 더 돌려 차이가 시드 차이보다 큰지 확인
-- **민서 2차:** 문맥 의존 보정과 KoGPT2 로그비 결과
+- **민서:** 2차와 최종 프로토콜 결과는 4장 민서 항목에 반영했다.
 - **세용:** 공통 채점기의 T1·T2 점수·지표와 검증 기록을 업로드했다. 후속 과제는 필요한 D1 재학습·다중 시드 반복·미관측 생성 모델 평가다. Y2를 줄 모델로 바꾸는 것은 별도 실험이다.
 
 ## 출처
@@ -182,7 +186,7 @@ validation만 썼다. S1과 S2는 기사 단위(사람 기사 vs AI가 손댄 �
 | 담당 | 브랜치 | 위치 | 기준 커밋 |
 |---|---|---|---|
 | 재민 | `jaemin` | `experiments/jaemin/klue_roberta_analysis.md` (0~6장), `runs/*/report.json` | `3e5bd78` |
-| 민서 | `minseo` | `experiments/minseo/README.md`, `results/1차/all_results.md` | `b866f5b` |
+| 민서 | `main` (`minseo`에서 합침) | `experiments/minseo/1,2차 실험 결과.md`, `최종 실험 결과.md`, `results/` | `a3b171d` |
 | 성민 | `seongmin` | `README.md`, `결과요약.md`, `S_seongmin.ipynb` (저장소 루트) | `874fdf0` |
 | 세용 (이전 validation) | `seongmin` (성민 문서에 포함) | 같은 문서의 Y1~Y3 | `874fdf0` |
 | 세용 (전체 실행·팀 T1·T2 재채점) | `seyong` | `experiments/seyong/protocol_regrade_20261126/` 및 기존 실행 | 현재 `seyong` 브랜치 |
