@@ -1,4 +1,4 @@
-"""Common evaluation script for the final protocol (Protocol.md, section 4 and 5). CPU only, no model.
+"""Common evaluation script for the final protocol (docs/Protocol.md, section 4 and 5). CPU only, no model.
 
 Input: one run folder holding the line scores of a model, in the line order of the original CSVs:
   val_scores.npy           T1 validation  (plcm_v8_validation.csv)

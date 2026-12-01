@@ -27,7 +27,7 @@ SPLITS = ("train", "validation", "test")
 DRIVE_IDS = {"train": "161S2yEVWt9pDvX6v9fTbLBjhg_lyVXMl",                 # D0
              "validation": "1RdhPHjXfBz6Vf9p1ibpWKcIPYLEnOcCa",            # T1 validation
              "test": "1wmnC8NCQ30Zl_RzawHql6dOVlXnW8k-3",                  # T1 test
-             # final protocol (Protocol.md): DATASET/New_test_dataset on the team Drive
+             # final protocol (docs/Protocol.md): DATASET/New_test_dataset on the team Drive
              "train_D1": "1ltcY5YiFqdDlhtLHJPFFxY3FgoLDUSUz",             # D1 = D0 + layout-mixed full articles
              "layout_validation": "1wcrz9SvERA8riuP5BSknUZTvuiOd3j_B",     # T2 validation
              "layout_test": "1U8obuaykMThMN2noCzbUBoUBspl44wN_"}           # T2 test
